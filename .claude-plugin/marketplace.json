@@ -1,0 +1,14 @@
+{
+  "name": "marketforge",
+  "description": "MarketForge's plugins. The DeeperPoint wiki engine: config-driven ingest, lint and query skills plus the validator, for every LLM-maintained wiki. Each wiki carries only its wiki.config.yaml.",
+  "owner": {
+    "name": "DeeperPoint"
+  },
+  "plugins": [
+    {
+      "name": "deeperpoint-wiki",
+      "source": "./plugins/deeperpoint-wiki",
+      "description": "The shared DeeperPoint wiki engine: config-driven ingest, lint and query skills plus the validator, for every LLM-maintained wiki. Each wiki carries only its wiki.config.yaml."
+    }
+  ]
+}

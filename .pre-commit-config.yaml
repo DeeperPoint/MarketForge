@@ -1,0 +1,28 @@
+# Keeps framework/ docs organized on every commit.
+# One-time setup:  pip install pre-commit pyyaml && pre-commit install
+#
+# On commit (when framework docs change):
+#   1. regenerate framework/README.md from frontmatter
+#   2. lint frontmatter + doc-to-doc link integrity (fails the commit on errors)
+#   3. run the publication guard on every commit (credentials, addresses, private references)
+repos:
+  - repo: local
+    hooks:
+      - id: framework-docs-index
+        name: Regenerate framework docs index
+        entry: python automation/src/docs/indexer.py
+        language: system
+        files: ^framework/.*\.md$
+        pass_filenames: false
+      - id: framework-docs-lint
+        name: Lint framework docs (frontmatter + links)
+        entry: python automation/src/docs/linter.py
+        language: system
+        files: ^(framework/|automation/src/docs/).*
+        pass_filenames: false
+      - id: publication-guard
+        name: Publication guard (credentials, addresses, private references)
+        entry: python automation/src/docs/guard.py
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,53 @@
+MarketForge is licensed in two parts.
+
+Copyright (c) 2026 Mustafa Uzumeri.
+
+
+1. Documentation: Creative Commons Attribution 4.0 International (CC BY 4.0)
+===========================================================================
+
+Applies to the guides, specifications, diagrams and other written material in
+this repository: every file that is not source code, including all Markdown
+and HTML documents under framework/, docs/ and verticals/, and the top-level
+README.md and BUILDING-A-TWIN.md.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, provide a link to the
+licence, and indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+Suggested credit: "MarketForge, by Mustafa Uzumeri / DeeperPoint
+(https://deeperpoint.com), licensed under CC BY 4.0."
+
+
+2. Source code: MIT License
+===========================
+
+Applies to the source code in this repository: plugins/ (the wiki engine),
+demo-ui/, automation/, and the configuration files that run them
+(.claude-plugin/, .github/workflows/, .pre-commit-config.yaml).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+The engines that MarketForge describes are separate repositories with their
+own licences: Cosolvent and CommonContext are MIT; ClientSynth is Apache 2.0
+with one condition (synthetic and real participants are never mixed).

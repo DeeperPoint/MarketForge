@@ -1,0 +1,23 @@
+name: publication-guard
+
+# This repository is public. Fail any push or pull request that carries a
+# credential, an email address, a private network address, or a term from the
+# private list (supplied as the repository secret GUARD_TERMS, one regular
+# expression per line).
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Publication guard
+        env:
+          GUARD_TERMS: ${{ secrets.GUARD_TERMS }}
+        run: python automation/src/docs/guard.py

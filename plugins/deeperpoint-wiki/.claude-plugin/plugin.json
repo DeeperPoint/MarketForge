@@ -1,0 +1,6 @@
+{
+  "name": "deeperpoint-wiki",
+  "version": "0.1.4",
+  "description": "Config-driven wiki engine: /deeperpoint-wiki:ingest, :lint, :query and scripts/validate_wiki.py. Everything wiki-specific is read from the target repo's wiki.config.yaml.",
+  "author": { "name": "Mustafa Uzumeri" }
+}

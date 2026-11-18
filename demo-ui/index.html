@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Digital Twin Demo</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand" id="brand-name">Digital Twin</span>
+      <nav id="topbar-actions"></nav>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+    <div class="loading">Loading marketplace…</div>
+  </main>
+
+  <footer class="footer">
+    <span>Every profile you meet here is synthetic — generated for demonstration, never a real participant.</span>
+  </footer>
+
+  <!-- Runtime config. The Docker image serves this templated (see Dockerfile /
+       docker-entrypoint.d) with ${COSOLVENT_API_URL} substituted at container start.
+       Opened straight from disk (no Docker), the ${...} is left literal and the
+       `||` fallback below points at the default local API instead. -->
+  <script>window.COSOLVENT_API_URL = "${COSOLVENT_API_URL}"; if (window.COSOLVENT_API_URL.indexOf("${") === 0) window.COSOLVENT_API_URL = "http://localhost:18000";</script>
+  <script src="app.js"></script>
+</body>
+</html>

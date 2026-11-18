@@ -1,0 +1,99 @@
+# Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE.
+#
+# TOPIC DESCRIPTOR — the intake form for a new market.
+#
+# The most upstream variable set in the build: everything downstream derives from it.
+# Drafting one should take an afternoon, not a workshop.
+#
+# Spec:  framework/specs/thin-market-demo-playbook.md §3
+# Map:   framework/reference/market-variables.md
+
+market:
+  slug:                    # lower_snake_case; becomes the vertical slug everywhere downstream
+  display_name:
+  one_line:                # what changes hands, and between whom
+
+# 1 — Anchor story. Which narrative is this market the staging of?
+#     If none exists, WRITE IT FIRST. The proven order is story → prospectus → schema
+#     → alignment review, and the anchor story is the demo's acceptance test.
+anchor_story:
+  title:
+  url_or_path:
+
+# 2 — Who hides what, and why? At least one suppression mechanism must be load-bearing.
+#     strategic_concealment | institutional_fragmentation | vocabulary_mismatch | pricing_architecture
+suppression:
+  primary:
+  also: []
+  notes:
+
+# 3 — Supply role(s): who holds the shadow capacity, and what describes it?
+supply_roles:
+  - name:
+    describes: []
+
+# 4 — Demand role(s): who needs it, and what describes the need?
+demand_roles:
+  - name:
+    describes: []
+
+# 5 — Facilitator roster. Third parties that unlock deals.
+#     NOTE: a facilitator is usually the CARRIER OF A ROUTE (see question 8) — the party
+#     who supplies what the principal cannot. Expect this list to grow once gates are worked.
+facilitators:
+  - kind:
+    unlocks:
+    injection_trigger:
+    optional: true
+
+# 6 — Tradeable unit, and whether it perishes.
+tradeable_unit:
+  what:
+  perishable:              # true | false
+  expiry_horizon:
+
+# 7 — Deal instrument(s), including the one the anchor story actually uses.
+deal_instruments:
+  - name:
+    used_by_anchor_story:  # true | false
+
+# 8 — Hard gates: the SHORT list of genuinely disqualifying conditions.
+#     Everything else is a soft scored dimension.
+#
+#     ⛔ A gate must name its alternative routes, or it is not allowed to be hard.
+#        See framework/process/alternative-route-acquisition.md. State the underlying
+#        requirement, not only the proxy — the gap between them is where routes come from.
+hard_gates:
+  - gate:                  # as a buyer would state it
+    underlying_requirement: # what they actually need
+    why_proxy_is_broader:
+    routes: []             # populate via the acquisition method; "none found" is a valid answer
+
+# 9 — Vocabulary seeds: the 5–10 controlled vocabularies matching hinges on.
+vocabulary_seeds: []
+
+# 10 — Geography / currency / regulatory regime. EXPLICIT, Canada-first unless the topic dictates.
+#      These defaults exist because authoring drift once put a Canadian market under US regulation.
+context:
+  geography:
+  currency: CAD
+  regulatory_regime:
+
+# 11 — Sponsor persona: who would run this market, and their voice on screen 1.
+sponsor_persona:
+  who:
+  voice:
+
+# 12 — Knowledge tier and the anchor documents.
+#      T0 LLM-only (not publishable) | T1 wiki-lite (default) | T2 full wiki
+knowledge:
+  tier: T1
+  anchor_documents: []     # 3–5 real reference documents
+
+# ── Domain champion — the adoption gate ───────────────────────────────────────
+# "A twin without a domain champion is worse than no twin." Without one you do not get
+# a bad market, you get a PLAUSIBLE-LOOKING one, which is worse because nobody can tell.
+domain_champion:
+  name:                    # ⚠️ unfilled means not ready to build
+  affiliation:
+  expertise:

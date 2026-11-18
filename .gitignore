@@ -1,0 +1,21 @@
+# python environments
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Obsidian workspace state (machine-specific, not committed)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# secrets
+.env
+
+# Secrets: keep out of git
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!**/.env.example
+!**/.env.sample
+!**/.env.template
