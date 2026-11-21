@@ -8,8 +8,8 @@
 > **Being replaced (owner's ruling, 2026-11-17).** The build now starts with the domain wiki, and
 > one procedure,
 > [`framework/manuals/wiki-to-twin-recipe.md`](framework/manuals/wiki-to-twin-recipe.md), will
-> replace this reading path. That recipe is a draft: its stages 0 to 7 (charter to the Ask check)
-> are written, and its stages 8 to 10 are not. **Until they are, this page still governs phases 3
+> replace this reading path. That recipe is a draft: its stages 0 to 6 (charter to the closed lint)
+> and its optional Ask section are written, and its stages 7 to 9 are not. **Until they are, this page still governs phases 3
 > to 6,** and its phase order (description, then knowledge) is superseded by the recipe's.
 
 **This is the reading path.** The public repository carries **the guide**: the documents a stranger

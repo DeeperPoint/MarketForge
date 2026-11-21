@@ -3,8 +3,8 @@ title: Wiki to Twin — the Build Recipe
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-17'
-summary: The build procedure for a new digital twin, starting with its domain wiki. Stages 0 to 7 (charter to the Ask check) are written from one worked wiki; stages 8 to 10 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished.
+updated: '2026-11-21'
+summary: The build procedure for a new digital twin, starting with its domain wiki. Stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from one worked wiki; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished.
 ---
 
 <!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE. -->
@@ -15,7 +15,7 @@ summary: The build procedure for a new digital twin, starting with its domain wi
 
 This is a procedure, written for a developer who has not built one before. You need an LLM coding
 agent (Claude Code or an equivalent), git, Python, and access to someone who knows the market: the
-sponsor. The recipe is written so that one person with an agent can run stages 0 to 7. That is how
+sponsor. The recipe is written so that one person with an agent can run stages 0 to 6, and Ask. That is how
 the worked example was built.
 
 > ### Status: draft, and uneven on purpose
@@ -29,12 +29,12 @@ the worked example was built.
 > | **Done by hand** | It was done, without a repeatable tool |
 > | **Not written** | The work is under way elsewhere; this recipe does not describe it yet |
 >
-> Stages 0 to 7 are written. Stages 8 to 10 are stubs that state the intent and, where there is
+> Stages 0 to 6 and the optional Ask section are written. Stages 7 to 9 are stubs that state the intent and, where there is
 > one, name the document that still governs them. The stages were written from the history of one wiki (the worked
 > example).
 > When this recipe is complete it replaces the reading path in
 > [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md); until then, that page stands for
-> everything after stage 7.
+> everything after stage 6.
 
 ---
 
@@ -43,11 +43,15 @@ the worked example was built.
 ```mermaid
 flowchart LR
   S0[0 Charter] --> S1[1 Stand up] --> S2[2 Govern] --> S3[3 Seed] --> S4[4 Research in batches]
-  S4 --> S5[5 Publish to read] --> S6[6 Close the lint] --> S7[7 Ask]
-  S7 --> S8[8 Pin the export] --> S9[9 Hand to the twin] --> S10[10 Assemble and deploy]
-  S7 -. questions the wiki could not answer .-> S4
-  S10 -. schema values and gates no page backs .-> S4
+  S4 --> S5[5 Publish to read] --> S6[6 Close the lint]
+  S6 --> S7[7 Pin the export] --> S8[8 Hand to the twin] --> S9[9 Assemble and deploy]
+  S6 -.-> A("Ask · optional")
+  A -. questions the wiki could not answer .-> S4
+  S9 -. schema values and gates no page backs .-> S4
 ```
+
+Stages 0 to 9 are the critical path. **Ask is beside it, not on it** (owner's ruling, 2026-11-21):
+it is valuable, and a twin can be built without it.
 
 | # | Stage | You finish with | Rough time in the worked example | State |
 |---|---|---|---|---|
@@ -58,10 +62,10 @@ flowchart LR
 | 4 | Research in batches | A sourced corpus; a filled path register | The bulk: about 45 batches | Proven once |
 | 5 | Publish to read | A read-only site from a one-way export | Day 4, then one command | Proven once |
 | 6 | Close the lint | A reviewed corpus, declared closed | One long day | Proven once |
-| 7 | Ask | A question page, and a list of what the wiki could not answer | About a week | Built, not yet measured |
-| 8 | Pin the export | A versioned copy the twin reads | | Not written |
-| 9 | Hand to the twin | Schema, population, route records, review | | Not written |
-| 10 | Assemble and deploy | The running twin | | Not written |
+| 7 | Pin the export | A versioned copy the twin reads | | Not written |
+| 8 | Hand to the twin | Schema, population, route records, review | | Not written |
+| 9 | Assemble and deploy | The running twin | | Not written |
+| optional | Ask | A question page, and a list of what the wiki could not answer | About a week | Built, not yet measured |
 
 **Two ideas run through every stage.** Read them before stage 0.
 
@@ -358,7 +362,7 @@ built on top of the pages.
 **Done when** the scripted checks pass, every cluster has been read, and the independent review's
 findings are applied.
 
-**Why before stage 7.** Ask addresses pages by section heading and stores its answers. Headings
+**Why before the pin, and before Ask.** Ask addresses pages by section heading and stores its answers. Headings
 and wording that move afterwards invalidate both.
 
 **From the worked example.** Three passes in one day over 456 shared pages: scripted checks, seven
@@ -366,7 +370,12 @@ clusters, an independent review of eleven findings.
 
 ---
 
-## Stage 7 · Ask
+## Ask · optional, beside the path
+
+**Not a stage.** Ask is not on the critical path (owner's ruling, 2026-11-21). A twin and a
+marketplace can be built without it. It is described here, after the lint closes, because that is
+the earliest point at which it is worth running: as an early check on the wiki, for a time, or as
+a service that is kept. The same service can also be offered inside the twin and the marketplace.
 
 **State: built, not yet measured.** The page and its answering service exist in the worked
 example. The evidence that testers' questions improve the wiki is not in yet, and the tool is not
@@ -379,7 +388,7 @@ Ask and the twin are two faces of one corpus. Ask satisfies someone who wants to
 The twin shows a match being made. A sponsor can see Ask weeks before a twin exists, and the two
 can run side by side.
 
-### 7a. The question tree (required)
+### Ask, part A. The question tree (required if you run Ask)
 
 Write this before any code. It is a check in its own right.
 
@@ -394,14 +403,14 @@ A door with nothing behind it, or a question with no section to point at, is a g
 nothing. Send it back to stage 4. The worked example's tree has four doors, 22 paths and 241
 questions.
 
-### 7b. The page and stored answers (recommended)
+### Ask, part B. The page and stored answers (recommended)
 
 1. Build a page that shows the tree and, for each question, the cited sections.
 2. Generate an answer to each tree question at publish time and store it. Stored answers let you
    compare models, and compare the wiki before and after a batch, on a fixed set.
 3. Have the sponsor read the stored answers for at least one door before anyone else sees them.
 
-### 7c. The live box and the log (when testers or a sponsor are involved)
+### Ask, part C. The live box and the log (when testers or a sponsor are involved)
 
 1. Add a box for the reader's own question, answered under the same rules as the tree.
 2. Log every question, marked as tree or composed. Tree questions give comparability; composed
@@ -457,14 +466,14 @@ daily spending cap in service.
 
 ---
 
-## Stage 8 · Pin the export
+## Stage 7 · Pin the export
 
 **State: not written.** The intent: the twin reads the wiki's shareable export at a named commit,
 never the working tree, and records the pin in a provenance file. The working notes behind this
 stage are not part of the public repository, so until it is written there is nothing further to
 point to.
 
-## Stage 9 · Hand to the twin
+## Stage 8 · Hand to the twin
 
 **State: not written.** The intent: infer a starting schema from the wiki once and own it by hand
 afterwards; report drift both ways on every wiki change; draw the synthetic population from the
@@ -472,7 +481,7 @@ wiki's figures; turn the path register's gate rows into the route records the ma
 someone from the domain check the population for plausibility. Until this stage is written, see
 [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md) phases 3 and 4.
 
-## Stage 10 · Assemble and deploy
+## Stage 9 · Assemble and deploy
 
 **State: not written.** Until it is, the Mode 1 and Mode 2 admin manuals govern this stage. They
 are not yet published and will follow once corrected; check anything you build against the running

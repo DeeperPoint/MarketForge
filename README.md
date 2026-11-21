@@ -21,25 +21,31 @@ A market is built in one direction, and it starts with what the market knows.
 
 ```mermaid
 flowchart LR
-  W["1 · The wiki<br/>a market's knowledge,<br/>sourced and reviewed"] --> A["2 · Ask<br/>people put questions<br/>to the wiki"]
-  A --> T["3 · The twin<br/>the engine, configured,<br/>with synthetic participants"]
-  T --> M["4 · The marketplace<br/>real participants<br/>and a sponsor"]
-  A -. "questions it could not answer" .-> W
+  W["1 · The wiki<br/>a market's knowledge,<br/>sourced and reviewed"] --> T["2 · The twin<br/>the engine, configured,<br/>with synthetic participants"]
+  T --> M["3 · The marketplace<br/>real participants<br/>and a sponsor"]
   T -. "values and requirements no page backs" .-> W
   M -. "blocked matches, unanswered questions" .-> W
+  W -- "answers, with citations" --> A("Ask · optional<br/>people put questions<br/>to the wiki")
+  A -. "questions it could not answer" .-> W
+  A -. "can also be offered inside" .-> T
+  A -. "can also be offered inside" .-> M
 ```
 
 1. **The wiki.** The engine is generic; the knowledge is not. What a certificate means in one trade,
    which requirement has a lawful alternative, how the two sides describe the same thing in
    different words: only people in the market know these. That knowledge is kept as a wiki of
    plain-text pages, each tied to its sources, drafted with an AI model and ruled on by a person.
-2. **Ask.** A question page over the wiki lets a sponsor, a tester or anyone who needs to be informed
-   ask it. The answers come only from the wiki, with citations. What it cannot answer becomes the
-   next research.
-3. **The twin.** The marketplace engine configured for the market and filled with synthetic, marked
+2. **The twin.** The marketplace engine configured for the market and filled with synthetic, marked
    participants, so a sponsor can watch the market behave before any real person joins.
-4. **The marketplace.** The twin with real participants and a sponsor. Synthetic profiles never
+3. **The marketplace.** The twin with real participants and a sponsor. Synthetic profiles never
    enter it. The wiki stays, and keeping it current is the sponsor's standing job.
+
+**Ask, beside the path.** A question page over the wiki lets a sponsor, a tester or anyone who needs
+to be informed ask it. The answers come only from the wiki, with citations, and what it cannot
+answer becomes the next research. It is valuable and it is optional: a twin and a marketplace can
+be built without it. It can be offered for a time as an early check on the wiki, or kept as a
+service in its own right, and the same service can also be offered inside the twin and the
+marketplace.
 
 **More than one way through.** Most tasks a participant must get through have more than one way
 through them, and the people a thin market fails are often the ones who know only the obvious way.
