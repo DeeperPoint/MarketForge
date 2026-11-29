@@ -18,10 +18,26 @@ query commands that had accumulated in five wiki repos. A wiki carries only its 
 plugins/deeperpoint-wiki/
   .claude-plugin/plugin.json
   scripts/validate_wiki.py                 the validator; --root <wiki> (default: nearest wiki.config.yaml at or above cwd, bounded by the git toplevel — so a vault nested in a twin resolves when you cd into it)
+  skills/charter/                          /deeperpoint-wiki:charter  (draft) — with charter-template.md, question-bank.md
+  skills/scan/                             /deeperpoint-wiki:scan     (draft) — with scan-brief.md, check-brief.md
   skills/ingest/SKILL.md                   /deeperpoint-wiki:ingest
   skills/lint/SKILL.md                     /deeperpoint-wiki:lint
   skills/query/SKILL.md                    /deeperpoint-wiki:query
 ```
+
+## The skills, in the order a wiki uses them
+
+1. **`charter`** (recipe stage 0) — interviews the sponsor, writes the wiki's charter and a log of
+   the sponsor's rulings in their own words. **Draft, work in progress:** used on one wiki so far,
+   and it will change as other wikis use it.
+2. **`scan`** (recipe stage 4) — one research scan per topic into an intake note, and a second
+   agent that re-fetches every source and checks every quotation word for word. **Draft, work in
+   progress:** run on one wiki so far.
+3. **`ingest`** — one item, or the approved plan of an intake note, into the wiki.
+4. **`lint`** — the validator, then a semantic audit of a random batch of pages.
+5. **`query`** — answers a question from the wiki, with citations.
+
+The [build recipe](../../framework/manuals/wiki-to-twin-recipe.md) says when each is used.
 
 ## Install
 
