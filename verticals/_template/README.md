@@ -21,10 +21,15 @@
 
 | File | Contents |
 |---|---|
+| `topic_descriptor.yaml` | The intake form: the market's facts (stage I) |
 | `implementation-plan.md` | Four-track implementation plan |
 | `schemas/<vertical>_schema.yaml` | Domain schema |
 | `reference-library/` | CommonContext reference document outputs |
 | `prompts/` | Vertical-specific prompts |
+
+The wiki's charter is not kept here. It lives in the wiki's own repository as `CHARTER.md`, with the
+sponsor's rulings in `RULINGS.md`, and is made with the wiki engine's `charter` skill from its
+[template](../../plugins/deeperpoint-wiki/skills/charter/charter-template.md).
 
 ---
 
@@ -34,18 +39,20 @@
 
 ---
 
-## Phase Status
+## Stage Status
 
-| Phase | Status | Notes |
+The stages of the [build recipe](../../framework/manuals/wiki-to-twin-recipe.md).
+
+| Stage | Status | Notes |
 |---|---|---|
-| **Phase 1: Market Description** | 🔴 Not started | |
-| **Phase 2: Knowledge Curation** | 🔴 Not started | |
-| **Phase 3: Marketplace Configuration** | 🔴 Not started | |
-| **Phase 4: Population Synthesis** | 🔴 Not started | |
-| **Phase 5: Assembly & Deployment** | 🔴 Not started | |
-| **Phase 6: Simulation & Demo** | 🔴 Not started | |
-| **Phase 7: Business Validation** | 🔴 Not started | |
-| **Phase 8: Market Launch** | 🔴 Not started | |
+| **I · Idea** | 🔴 Not started | |
+| **0 · Charter** | 🔴 Not started | |
+| **1 to 6 · The wikis** | 🔴 Not started | |
+| **F · Front end, beside 0 to 8** | 🔴 Not started | |
+| **7 · Pin the export** | 🔴 Not started | |
+| **8 · Hand to the twin** | 🔴 Not started | |
+| **9 · Assemble and deploy** | 🔴 Not started | |
+| **Ask (optional)** | 🔴 Not started | |
 
 ---
 

@@ -1,16 +1,18 @@
-<!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE. -->
+<!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under the MIT License; see LICENSE. -->
 
 # [Market name] — Wiki Charter
 
-> **Status of this template: hypothesis.** It was written from one charter, for one market, and
-> that charter has not yet been through a build. Treat every section as a question about whether
-> it is needed, and record where it failed you
-> ([recipe, "Keeping this recipe honest"](../../framework/manuals/wiki-to-twin-recipe.md#keeping-this-recipe-honest)).
+> **Status of this template: work in progress.** It was written from one charter, for one market,
+> and has since been used for a general wiki; neither has yet been through a whole build. Treat every section as a question about whether it is
+> needed, and record where it failed you. It will change as the details are settled.
+>
+> This is the form the wiki engine's `charter` skill fills in. It can also be filled in by hand.
+> Paths below are in the MarketForge repository.
 
-**What this is.** Stage 0 of the [build recipe](../../framework/manuals/wiki-to-twin-recipe.md):
+**What this is.** Stage 0 of the build recipe (`framework/manuals/wiki-to-twin-recipe.md`):
 one page that says what the wiki is for, written before any page of the wiki. Copy it into the
-wiki's own repository, fill it in, and have the sponsor read it. It is done when the sponsor has
-answered the questions in section 8.
+wiki's own repository as `CHARTER.md`, fill it in, and put the open questions to the sponsor in a
+sitting. It is done when the sponsor has ruled on section 8.
 
 **How to fill it in.** Mark every line with where it came from, so the sponsor can see what was
 decided and what was guessed:
@@ -20,7 +22,7 @@ decided and what was guessed:
 - **[proposal]** your suggestion, for the sponsor to strike or correct
 
 The market's facts (roles, tradeable unit, gates, vocabulary) are held in
-[`topic_descriptor.yaml`](topic_descriptor.yaml). This page does not repeat them. It adds what the
+`topic_descriptor.yaml`. This page does not repeat them. It adds what the
 descriptor does not ask: what the wiki must know, and where its edges are.
 
 ---
@@ -28,6 +30,10 @@ descriptor does not ask: what the wiki must know, and where its edges are.
 ## 1. The market
 
 Four lines, each pointing at the descriptor for detail.
+
+*For a general wiki (one that several markets draw on), head this section "What this wiki serves"
+and give instead: the subject, the markets drawing on it today, the markets that may, the place,
+and the sector so far.*
 
 - **Two sides.** [Who holds the capacity; who needs it.]
 - **What is matched.** [The unit that changes hands.]
@@ -64,15 +70,19 @@ recorded" is an answer.
 | Kind | What it is | Today |
 |---|---|---|
 | **Standards and regulations** | The rules that govern a deal, and what each one attests to | |
-| **Ways round** | The legitimate alternatives when a stated requirement blocks a deal that should happen. Method: [`alternative-route-acquisition.md`](../../framework/process/alternative-route-acquisition.md) | |
+| **Ways round** | Other ways to satisfy a requirement in full when the stated form of it blocks a deal that should happen. A way round does not relax the requirement. Say what each requirement is for and which kind it is (the exact thing, the outcome, or a controlled process; see the question bank, K4). Method: `framework/process/alternative-route-acquisition.md` | |
 | **Soft issues** | The worries, habits and incentives that make a deal more or less likely to succeed, though no rule mentions them | |
 | **Costs** | The numbers that rule a deal in or out. Kept as dated tables with their own sources, not as prose | |
-| **Stories** | Accounts of a deal or a failure, real or constructed. Every story says which it is: real, composite, imagined or speculative | |
+| **Stories** | Accounts of a deal or a failure, real or constructed. Every story says which it is: real, composite, imagined or speculative. Form: `framework/manuals/story-form.md` | |
 
 Most wikis stall with the first kind only. The second and third are where a thin market's deals
 are lost, and the third exists in no document: it comes from the sponsor (section 8, question 1).
 
 ## 4. Tasks and paths, version 1
+
+*For a general wiki, head this section "Whose tasks set the scope". A general wiki has no task list
+of its own. List each market that draws on it, how many tasks that market has listed, and where its
+charter is. A page is in scope when a listed task of a named market needs it.*
 
 A **task** is anything a participant must get done for a match to complete. A **path** is one way
 to do it that some named authority grants or accepts. List the tasks, and beside each your first
@@ -102,6 +112,10 @@ Write the list. Four lines apply to almost every market; add the ones specific t
 - Not a statement that anyone qualifies for a path. It records that the path exists.
 - Not a copy of any licensed standard. It cites the clause and reads the public explanation.
 - Not the marketplace's schema, population or scoring.
+- Not the place for one party's own instructions. What a customer, a supplier or an intermediary
+  requires for its own deals is asked for by the matching engine before it explores matches. What a
+  party issues to stand across all its orders (general terms, quality manuals, clause libraries,
+  model contracts) is in scope, and is described as a starting position.
 - [If section 2 applies] Not a general reference for the industry. That is the other wiki.
 
 ## 7. Size watch
@@ -124,21 +138,24 @@ this wiki links to, and the pages the schema cites), not the whole of it.
 No thresholds are given here. There is not yet evidence for where an index stops working. Set
 limits when the numbers give you a reason.
 
-## 8. Questions only the sponsor can answer
+## 8. The sponsor's rulings
 
-Put these to the sponsor and record each answer as a dated ruling in their words.
+The questions are in `question-bank.md`, beside this template, in three kinds: what only the
+sponsor knows (K), what the sponsor decides (D), and housekeeping defaults (H). Add the questions
+this market raises that the bank does not hold.
 
-1. **Where do these deals die?** Think of plausible deals that did not happen for a reason other
-   than price. For each: what was the stated requirement, and what was the other side actually
-   worried about? The second answer is the source of the soft issues.
-2. **Soft issues.** List the candidates you have guessed, as proposals. Which are real, and what
-   is missing?
-3. **Costs.** Which numbers rule a deal in or out? Which published references does the sponsor
-   trust, and how stale do they get?
-4. **Tasks.** Strike, correct or add to section 4.
-5. **Stories.** May the wiki hold constructed stories, and how must each be labelled where a
-   reader meets it?
-6. **Sharing and review.** What is kept from outside readers? Who reviews a page before it is
-   treated as reviewed?
-7. [If section 2 applies] **The split.** Does the table in section 2 put anything in the wrong
-   wiki for this market?
+Each answer is recorded in `RULINGS.md`, beside this charter, as a dated ruling in the sponsor's
+words. This section keeps the count and the open list.
+
+> **Entries recorded N. Questions: ruled · default accepted · gaps · referred · put, not taken up ·
+> not yet put.**
+
+Then four lists, kept current at the close of each sitting: **what can start now** (each item names
+the rulings it depends on), **what is blocked** and on which question, **who to interview next**,
+and **for the next sitting** (questions not taken up, readings the sponsor has not confirmed, pages
+the sponsor asked for).
+
+**Grade.** [Twin or production, with the date of the ruling. At twin grade, unconfirmed items are
+allowed and marked. At either grade: no invented sources, no invented ways round, every constructed
+story labelled.]
+

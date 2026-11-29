@@ -1,22 +1,35 @@
 ---
-title: Wiki to Twin — the Build Recipe
+title: Idea to Twin — the Build Recipe
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-21'
-summary: The build procedure for a new digital twin, starting with its domain wiki. Stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from one worked wiki; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished.
+updated: '2026-11-29'
+summary: The build procedure for a new digital twin, from the idea through its wikis to the running twin. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. Work in progress.
 ---
 
 <!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE. -->
 
-# Wiki to Twin — the Build Recipe
+# Idea to Twin — the Build Recipe
 
-**You are standing up a digital twin for a new market. The first thing you build is its wiki.**
+> **Work in progress.** This recipe is a draft. It is being tried on real builds and will be
+> updated as the details are settled, so expect it to change. Every stage says how far it has got
+> (the table below); stages 7 to 9 are not written yet. Where it failed you, say so in an issue on
+> this repository.
+
+**You have an idea for a market and want a digital twin of it. The first thing you build is its
+knowledge, and that usually means a wiki.**
 
 This is a procedure, written for a developer who has not built one before. You need an LLM coding
 agent (Claude Code or an equivalent), git, Python, and access to someone who knows the market: the
-sponsor. The recipe is written so that one person with an agent can run stages 0 to 6, and Ask. That is how
-the worked example was built.
+sponsor. The recipe is written so that one person with an agent can run stage I, stages 0 to 6, and
+Ask. That is how both worked examples were built.
+
+**Knowledge lives in more than one place.** A market usually draws on a **general wiki** for its
+field, which several markets share, and keeps a smaller **market wiki** inside its twin; what one
+participant is and wants lives in the marketplace, not in either wiki. The
+[knowledge organization manual](knowledge-organization-manual.md) names the places and says what
+goes where. Stage I decides which places a new market needs. Stages 0 to 6 build a wiki of either
+kind.
 
 > ### Status: draft, and uneven on purpose
 >
@@ -24,17 +37,22 @@ the worked example was built.
 >
 > | State | Meaning |
 > |---|---|
-> | **Proven once** | Done in one wiki, the worked example (one worked wiki, on workplace cultures). One example is a candidate method, not a method |
+> | **Proven in two wikis** | Done in both worked examples |
+> | **Proven once** | Done in one wiki. One example is a candidate method, not a method |
 > | **Built, not yet measured** | The tooling exists and runs; the evidence that it does its job is not in yet |
 > | **Done by hand** | It was done, without a repeatable tool |
 > | **Not written** | The work is under way elsewhere; this recipe does not describe it yet |
 >
-> Stages 0 to 6 and the optional Ask section are written. Stages 7 to 9 are stubs that state the intent and, where there is
-> one, name the document that still governs them. The stages were written from the history of one wiki (the worked
-> example).
-> When this recipe is complete it replaces the reading path in
-> [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md); until then, that page stands for
-> everything after stage 6.
+> **The two worked examples.** The first is a wiki on workplace cultures, from whose history stages
+> 1 to 6 were written. The second is a general wiki on precision manufacturing, which since
+> 2026-11-28 has been through stages 0, 2, 4 and 6 with the charter and scan skills; what it changed
+> is marked in each stage. Both are private repositories.
+>
+> Stage I, stages 0 to 6, the front-end track (F) and the optional Ask section are written. Track F
+> is drawn from the screens of two twins, not from the wikis. Stages 7 to 9 are stubs that state the
+> intent and, where there is one, name the document that still governs them.
+> [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md) is the index of the whole suite: every
+> document, in the order the work happens, with its state.
 
 ---
 
@@ -42,28 +60,34 @@ the worked example was built.
 
 ```mermaid
 flowchart LR
-  S0[0 Charter] --> S1[1 Stand up] --> S2[2 Govern] --> S3[3 Seed] --> S4[4 Research in batches]
+  SI[I Idea] --> S0[0 Charter] --> S1[1 Stand up] --> S2[2 Govern] --> S3[3 Seed] --> S4[4 Research in batches]
   S4 --> S5[5 Publish to read] --> S6[6 Close the lint]
   S6 --> S7[7 Pin the export] --> S8[8 Hand to the twin] --> S9[9 Assemble and deploy]
+  SI --> F[F Front end, beside 0 to 8] --> S9
+  S8 -. frozen schema, population .-> F
   S6 -.-> A("Ask · optional")
   A -. questions the wiki could not answer .-> S4
   S9 -. schema values and gates no page backs .-> S4
 ```
 
-Stages 0 to 9 are the critical path. **Ask is beside it, not on it** (owner's ruling, 2026-11-21):
-it is valuable, and a twin can be built without it.
+Stage I and stages 0 to 9 are the critical path. **The front-end track runs beside stages 0 to 8**:
+it starts from the anchor story at the end of stage I and joins the twin at stage 9. **Ask is beside
+the path, not on it** (owner's ruling, 2026-11-21): it is valuable, and a twin can be built without
+it.
 
-| # | Stage | You finish with | Rough time in the worked example | State |
+| # | Stage | You finish with | Rough time in the worked examples | State |
 |---|---|---|---|---|
-| 0 | Charter | One page: the market, its tasks, who will ask | Not done there; allow half a day | Hypothesis |
+| I | Idea | A paragraph, an anchor story, where the knowledge will live, a decision to build | Not measured | Done by hand |
+| 0 | Charter | One page: what the wiki serves, what it must know, who will ask; a log of the sponsor's rulings | First example: none. Second: two sittings | Proven once |
 | 1 | Stand up | An empty wiki that validates | Part of day 1 | Proven once |
-| 2 | Govern | A rules file of dated rulings | Days 1 to 2, amended to day 24 | Proven once |
+| 2 | Govern | Dated rulings in the sponsor's words; the agent's house rules | Days 1 to 2, amended to day 24; in the second example, alongside the charter | Proven in two wikis |
 | 3 | Seed | A dozen anchor pages; settled page types | Days 1 to 3 | Proven once |
-| 4 | Research in batches | A sourced corpus; a filled path register | The bulk: about 45 batches | Proven once |
+| 4 | Research in batches | A sourced corpus; a filled path register | First example: about 45 batches. Second: nine scans over two days | Proven in two wikis |
 | 5 | Publish to read | A read-only site from a one-way export | Day 4, then one command | Proven once |
-| 6 | Close the lint | A reviewed corpus, declared closed | One long day | Proven once |
+| 6 | Close the lint | A reviewed corpus, declared closed | One long day | Proven once; a second lint run, not declared closed |
 | 7 | Pin the export | A versioned copy the twin reads | | Not written |
 | 8 | Hand to the twin | Schema, population, route records, review | | Not written |
+| F | Front end, beside 0 to 8 | The seven screens in the market's words and look, walking the anchor story | First twin: three files. Second: three shapes in its first week, then about three weeks of logged changes | Done by hand, in two twins |
 | 9 | Assemble and deploy | The running twin | | Not written |
 | optional | Ask | A question page, and a list of what the wiki could not answer | About a week | Built, not yet measured |
 
@@ -110,34 +134,104 @@ and a quotation, and that record is what made the wiki defensible later.
 
 ---
 
-## Stage 0 · Charter
+## Stage I · Idea
 
-**State: hypothesis.** The worked example had no charter; it inherited its scope from an earlier
-wiki. This stage is here because a wiki built first, with no market question, has no end.
+**State: done by hand.** Every twin so far began as an idea worked up this way, but no procedure was
+written down before this version. The steps are drawn from the reading path and from the decisions
+taken for the second worked example.
 
-**Mission.** One page that says what the wiki is for.
+**Mission.** Decide whether an idea is worth a twin, and where its knowledge will live.
 
 **Steps.**
 
-1. Answer the twelve intake questions in
-   [`../specs/thin-market-demo-playbook.md`](../specs/thin-market-demo-playbook.md) section 3, as
-   far as you can. A draft of
-   [`../../verticals/_template/topic_descriptor.yaml`](../../verticals/_template/topic_descriptor.yaml)
-   is a fine way to hold them. It will be finished from the wiki later, not now.
-2. Write down the two sides of the market and the unit being matched.
-3. Ask the sponsor where matches fail for reasons other than price. The sponsor guide's version of
-   the question is the best one: the last ten times a plausible deal did not happen, what was the
-   stated requirement, and what was the other side actually worried about?
-4. From that, list the tasks. Beside each, write your first guess at its paths. This is version 1
-   of the path register.
-5. List the doors: the kinds of people who will bring questions to this wiki (in the worked
-   example: a worker, an employer, a supporting agency, a researcher or policy maker).
-6. Write what the wiki is **not**. The worked example's list: not a description of any group, not
-   product design, not a place for engagement material.
+1. **Write the idea in one paragraph:** the two sides, the unit being matched, and why matches that
+   should happen do not. The suppression mechanisms in
+   [the playbook](../specs/thin-market-demo-playbook.md), sections 1 to 3, are the
+   checklist.
+2. **Optionally, a marketmap.** A teardown of the idea against the thin-market framework tests it
+   before any wiki work (`/generate-marketmap`; `/batch-marketmap` runs several models). It is
+   optional (owner's ruling, 2026-11-29): an idea the sponsor already knows well can go straight
+   on. The teardown tooling is not public.
+3. **Write the anchor story.** The proven order is story, then prospectus, then schema, then an
+   alignment review, and the story is the demo's acceptance test: a twin that would reject its own
+   flagship characters has failed before it ships. A constructed story is labelled as constructed
+   from the first draft (the [story form](story-form.md)). The story is also the
+   script for the screens: it starts the front-end track ([track F](#track-f--the-front-end-beside-stages-0-to-8)),
+   which runs beside stages 0 to 8.
+4. **Enter it in the Opportunity Catalog** (`/add-catalog-entry`), so that the idea can be found
+   beside the others. The catalog tooling is not public.
+5. **Decide where the knowledge will live.** Run the decision sequence in the
+   [knowledge organization manual](knowledge-organization-manual.md), section 3, over the main
+   kinds of knowledge the idea needs. The usual answer is a general wiki for the field, a market
+   wiki inside the twin, and profiles and requests in the marketplace. If a general wiki for the
+   field already exists, the market draws on it: stages 0 to 6 are run for the market wiki, and the
+   general wiki gets new scan topics through its own stage 4.
+6. **Decide the grade.** A twin is for testing, teaching and demonstration; a production
+   marketplace is one where real people act on what it says, and its standards are stricter
+   (knowledge organization manual, section 7). Most first builds are twins.
 
-**Done when** the page exists and the sponsor has read it.
+**Done when** the paragraph and the anchor story exist, the places the knowledge will live are
+named, and the sponsor has decided to build.
 
-**Stops for the sponsor:** the scope, and the list of where matches fail. Nobody else has it.
+**Stops for the sponsor:** whether to build at all; the grade; whether a general wiki is built or
+drawn on.
+
+---
+
+## Stage 0 · Charter
+
+**State: proven once.** The first worked example had no charter; it inherited its scope from an
+earlier wiki. The second was chartered with the wiki engine's `charter` skill in two sittings, on 2026-11-28
+and 2026-11-29, and the skill was revised between them. A wiki built first, with no market question,
+has no end.
+
+**Mission.** One page that says what the wiki is for, and a log of the sponsor's answers in the
+sponsor's own words.
+
+**Steps.**
+
+1. **Say which kind of wiki it is.** A market wiki serves one kind of deal: it has two sides, a unit
+   and a list of tasks. A general wiki holds what is true of a field whoever is trading: it has no
+   sides and no task list of its own, and its scope is set by the markets that draw on it.
+2. **Run [`/deeperpoint-wiki:charter`](../../plugins/deeperpoint-wiki/skills/charter/SKILL.md).**
+   It reads what already exists, drafts the charter from
+   [`charter-template.md`](../../plugins/deeperpoint-wiki/skills/charter/charter-template.md) with
+   every line marked record, ruling or proposal, and then interviews the sponsor one question at a
+   time from [`question-bank.md`](../../plugins/deeperpoint-wiki/skills/charter/question-bank.md).
+   Each answer is recorded
+   at once, word for word, in `RULINGS.md` beside `CHARTER.md`.
+3. **First sitting: what only the sponsor knows.** Where matches fail for reasons other than price
+   (the sponsor guide's version of the question is the best one: the last ten times a plausible
+   deal did not happen, what was the stated requirement, and what was the other side actually
+   worried about?); a deal that happened by an unexpected route; what people worry about that no
+   rule mentions; how requirements are written and what each is for; the numbers that decide a
+   deal; who else to ask.
+4. **From the answers,** list the tasks with a first guess at their paths (version 1 of the path
+   register), the doors (the kinds of people who will bring questions), and what the wiki is
+   **not**. For a market wiki, answer the twelve intake questions in
+   [the playbook](../specs/thin-market-demo-playbook.md) section 3 as far as you can; a
+   draft of [`topic_descriptor.yaml`](../../verticals/_template/topic_descriptor.yaml) holds them.
+5. **Second sitting, after the first research batch: the decisions,** each offered with a default
+   (scope, place, growth, depth, grade, stories, naming real parties, outside readers, review,
+   documents carrying a notice), then the housekeeping defaults in one go. In the second example
+   about half of the decisions had been answered between sittings, on the scans' findings; strike
+   those before the sitting.
+
+**What the second example taught the interview.**
+
+- If the sponsor has no case to share, ask what they have seen happen again and again, and where it
+  is written down; then read it.
+- A reading of an answer is a proposal until the sponsor says yes to it. State it plainly enough to
+  be wrong: a clear wrong reading draws a precise correction.
+- Put at most three numbered proposals in a message, one matter each, and ask for the answer by
+  number.
+- A default that suits a production marketplace can be wrong for a twin. The sponsor refused
+  "nothing is shared until marked" and ruled the twin's wiki open by default.
+
+**Done when** every question has been put and its state recorded (ruled, default accepted, gap,
+referred), and the sponsor has read the charter.
+
+**Stops for the sponsor:** all of it. Nobody else has it.
 
 ---
 
@@ -189,14 +283,16 @@ line for a page says what the page knows, not where it came from.
 
 ## Stage 2 · Govern
 
-**State: proven once.** This stage starts on day 1 and is never quite finished. In the worked
-example nine of twelve rules were written or amended in the first two days, and the twelfth
-arrived on day 24 and was applied to the whole wiki the same day.
+**State: proven in two wikis.** This stage starts on day 1 and is never quite finished. In the
+first worked example nine of twelve rules were written or amended in the first two days, and the
+twelfth arrived on day 24 and was applied to the whole wiki the same day. In the second, most of the
+answers came in the charter sittings and in rulings on scan findings.
 
 **Mission.** Rules written before the content, as dated rulings.
 
-**Steps.** Put these five questions to the sponsor. Write each answer into `CLAUDE.md` as a
-numbered rule with the date and the sponsor's words, and mirror the ones the agent must follow
+**Steps.** Put these questions to the sponsor, unless the charter sittings have already answered
+them. Write each answer as a dated ruling in the sponsor's words (numbered rules in `CLAUDE.md` in
+the first example, entries in `RULINGS.md` in the second), and mirror the ones the agent must follow
 during ingest into `wiki.config.yaml` under `ingest.rules`.
 
 | # | Question | What the answer decides |
@@ -206,6 +302,10 @@ during ingest into `wiki.config.yaml` under `ingest.rules`.
 | 3 | Who must review what, and how is a review recorded? | Which pages need a reviewer from outside, the status values, who may set "reviewed" |
 | 4 | What may be shared? | The meaning of `share:` on a page; the default for each page type |
 | 5 | What never enters? | Correspondence, invented content, private knowledge, licensed text |
+| 6 | What of a public document that carries a notice? | Whether a proprietary or confidentiality warning keeps the publisher's name out of every answer, and whether a copyright-only notice changes anything |
+| 7 | May the wiki hold constructed stories, and how is each labelled? | The story form's labels; that a constructed story is never evidence; which tools may use one |
+| 8 | When may a real firm or person be named? | Public record only, or also with consent; what is anonymised when a party tells the wiki something |
+| 9 | Twin or production grade? | Whether unconfirmed items may stand, visibly marked; what a production sponsor would change |
 
 Then add the conventions that follow from the answers:
 
@@ -217,7 +317,21 @@ Then add the conventions that follow from the answers:
 - **Licensed standards are cited, not copied.** Cite the clause, ingest the issuer's public
   explanation. See [`sponsor-wiki-guide.md`](sponsor-wiki-guide.md) section 5.
 
-**Done when** you can answer all five questions from the rules file alone.
+**House rules learned in the second example,** worth adopting as defaults in `ingest.rules`. Each
+was added after a lint found the failure it prevents:
+
+- **Reconcile on ingest.** When a section is added to a page, re-read the page's opening and its
+  index entry in the same pass. Appending without it left one page saying a thing and its opposite.
+- **One owner page per fact,** a sentence and a link everywhere else. The same fact had been
+  explained on up to five pages.
+- **No counts and no change history in page bodies.** They go stale at the next ingest.
+- **Line citations point into source pages only;** a citation into a page that changes names its
+  heading.
+- **A concept page stays under about 250 lines.** Past that, move what another page should own, or
+  split.
+- **A template, standard terms or a model contract is a starting position,** and the page says so.
+
+**Done when** you can answer every question above from the rulings alone.
 
 **Stops for the sponsor:** all of it.
 
@@ -250,6 +364,14 @@ Then add the conventions that follow from the answers:
    against a source "to confirm".
 6. If pages describe invented people or events, label them at the top as illustrative and
    fictional, from the first draft.
+7. **Stories use the [story form](story-form.md):** seven required fields
+   (whether it happened, where it came from, the evidence class, whose view, the outcome, who is
+   named, the subjects), the label in a line under the title, and a constructed story never used
+   as evidence.
+8. **If the knowledge is mostly requirements,** give each requirement page a label for its kind and
+   say in its body what the requirement is for, so that an alternative is judged against the
+   purpose and not the wording. The second example uses design, performance, special process,
+   quality system, legal status and mixed. Participants in a market are never asked to set it.
 
 **Done when** the page types have held for a dozen pages without a new one being needed, and the
 first tasks from the charter have pages.
@@ -263,7 +385,7 @@ fictional composite.
 
 ## Stage 4 · Research in batches
 
-**State: proven once.** This is where the time goes.
+**State: proven in two wikis.** This is where the time goes.
 
 **Mission.** Grow the corpus through one loop, and fill the path register as you go.
 
@@ -277,8 +399,10 @@ flowchart LR
 
 1. **Name the batch.** One topic, one letter and number. The worked example ran about 45 (for
    example Y2, "the driver's licence and getting to work").
-2. **Research into an intake note,** in `intake/`, never under `wiki/`. No page may cite an intake
-   note. A good note contains:
+2. **Research into an intake note** with [`/deeperpoint-wiki:scan`](../../plugins/deeperpoint-wiki/skills/scan/SKILL.md): a
+   research agent writes the note from a brief, and a second agent, given the note and not the first
+   agent's reasoning, re-fetches every source and checks every quotation word for word. The note
+   lives in `intake/`, never under `wiki/`. No page may cite an intake note. A good note contains:
    - a status line saying it is not ingested;
    - each source with its **read depth** (in full, one page, abstract, search result, blocked);
    - exact quotations, checked against the downloaded text;
@@ -286,10 +410,19 @@ flowchart LR
    - **what was not found;**
    - a proposed ingest plan, marked unapproved;
    - recommendations for the sponsor, each a numbered decision.
+
+   **What the second example added to the brief,** each after a failure: quotations are taken from
+   the raw text, never from a tool that summarises the page; at most sixteen documents in a scan; a
+   site's refusal is never worked around; no redline, draft or proof copy is quoted (a struck-out
+   passage once passed the check and was caught only at ingest); every notice on a document is
+   recorded in its own words; the note says what kind of copy was read. Evidence against the
+   sponsor's view is searched for as hard as evidence for it.
 3. **The sponsor decides.** Record each decision with an identifier (the worked example used forms
    like Y2-D1). Material that fails a decision is held with a note saying why, not deleted.
 4. **Ingest** the approved plan: source pages first, then the pages that cite them, then the index
-   and the log.
+   and the log. Re-fetch each original as raw text; the note is not a source. Agents writing pages
+   in parallel get disjoint sets of new files and a scratch folder each; sentences on existing pages
+   are added afterwards, in one pass, by whoever reconciles them.
 5. **Validate, commit, lint.** Run `/deeperpoint-wiki:lint` after every applied note. The
    validator checks form; the lint checks sense. In the worked example, half of what a lint pass
    found had been caused by the ingest that preceded it.
@@ -303,6 +436,9 @@ or marked "none found".
 
 **Stops for the sponsor:** approving each ingest plan; every numbered decision; whether a path is
 real.
+
+**From the second example.** Nine scans over two days, 943 quotations checked, none wrong; the wiki
+grew from 59 to 137 pages, and the sponsor accepted the growth.
 
 **Where the sources and the sponsor's memory disagree, the sources win,** and the note says so.
 The worked example's curator tutorial records a case.
@@ -352,7 +488,9 @@ built on top of the pages.
 **Steps.**
 
 1. **Scripted checks** over every page: links, frontmatter, share values, anything the guard would
-   refuse.
+   refuse, and **citations**: every line anchor falls inside its page, and every heading anchor
+   names a real heading. The engine's validator confirms only that a cited page exists. In the
+   second example, 118 of 152 line citations on older pages were found pointing at the wrong lines.
 2. **Read the corpus in clusters** (by page type or topic). For each cluster, write the findings
    first, then apply them.
 3. **Path register check:** list every task with fewer than two paths and no "none found".
@@ -367,6 +505,11 @@ and wording that move afterwards invalidate both.
 
 **From the worked example.** Three passes in one day over 456 shared pages: scripted checks, seven
 clusters, an independent review of eleven findings.
+
+**From the second example.** A lint after the wiki doubled in a day found contradictions made by
+ingest, the same fact on up to five pages, and the wiki's own lint prompt out of date. Review the
+lint prompt whenever the configuration gains a rule. Page count proved the wrong measure of load;
+the length of concept pages is the right one.
 
 ---
 
@@ -469,23 +612,155 @@ daily spending cap in service.
 ## Stage 7 · Pin the export
 
 **State: not written.** The intent: the twin reads the wiki's shareable export at a named commit,
-never the working tree, and records the pin in a provenance file. The working notes behind this
-stage are not part of the public repository, so until it is written there is nothing further to
-point to.
+never the working tree, and records the pin in a provenance file. Where the market draws on a
+general wiki, the twin pins it and keeps its own market wiki beside the pin, built with stages 0 to
+6 at a smaller scale; what belongs in which is in the
+[knowledge organization manual](knowledge-organization-manual.md), places 1 to 3. One instance
+exists: the capacity-exchange twin pins the manufacturing wiki in `knowledge/PROVENANCE.md` and
+keeps its market wiki, chartered and still empty, in `knowledge/local/` (a private repository).
 
 ## Stage 8 · Hand to the twin
 
 **State: not written.** The intent: infer a starting schema from the wiki once and own it by hand
 afterwards; report drift both ways on every wiki change; draw the synthetic population from the
 wiki's figures; turn the path register's gate rows into the route records the matcher reads; have
-someone from the domain check the population for plausibility. Until this stage is written, see
-[`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md) phases 3 and 4.
+someone from the domain check the population for plausibility. What the twin holds besides its
+wikis (participant profiles, requests and deals, the vocabulary and gates, and the record of what
+the marketplace learns) is set out in the knowledge organization manual, places 4 to 7. Until this
+stage is written, see [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md), stage 8.
+
+---
+
+## Track F · The front end, beside stages 0 to 8
+
+**State: done by hand, in two twins.** Written on 2026-11-29 from the screens two twins built, not
+from a template. The first, the capacity-exchange twin, has seven static screens in three files. The
+second, a trades job-matching twin, went through three shapes in its first week and then about three
+weeks of changes, each one logged. No standard stack or starting point is set (owner's ruling,
+2026-11-29). The generic seven-screen template the Mode 1 admin manual describes (its gap M1-GAP-7)
+is not built.
+
+**Mission.** Make the screens show this market: its people, its words, its look, and the anchor
+story walking through them, without the front end deciding anything the engine should decide.
+
+**Why it runs beside the wiki, not after it.** The screens are designed from the anchor story, which
+exists at the end of stage I. Field labels and route cards need the frozen schema (stage 8), and the
+walk needs the population, so the track starts early and joins the twin at stage 9. A front end
+started at stage 9 is designed in a hurry, after every other decision has been taken.
+
+**The seven screens are the same in every market**
+([demo mode spec](../specs/demo-mode-spec.md)):
+landing, role picker, profile, confidential dashboard, match report with the match story, deal
+assembly and identity reveal, role switch. What changes is what each one says and shows. A twin may
+add pages around them; the second twin has 22.
+
+**Steps.**
+
+1. **Write the walk** (after stage I). Turn the anchor story into a script: one short paragraph per
+   screen, saying what the visitor sees and does, in the market's words, for a fixed pair of
+   participants. Mark the screen on which each reason the market stays thin (stage I, step 1)
+   becomes visible. In the second twin the strongest single screen was the match list's "blocked"
+   tab, which shows an employer everyone their own rule drops, with the rule named. In the words of
+   the review of its feature inventory: "It makes the invisible visible, which is the whole
+   argument." Fix the pair: a walk that depends on which participant a random pick returns cannot
+   be repeated.
+2. **Settle the framing and the words** (the sponsor's). The title, the headline, the names of the
+   two sides and the sample questions are the sponsor's decisions, and they change: about three
+   weeks after its live demo first ran, the second twin was retitled and its headline made general
+   by the owner. Write the copy in the market's words, never the engine's. A deal brief that shows
+   `deal_context` or a raw rule string has leaked an engine code; the second twin's end-to-end test
+   found both.
+3. **Design the look.** Colour, type, icons and imagery, settled once for the market, best on a
+   design canvas the sponsor can react to before any code is written. Give a colour one meaning and
+   keep it: the second twin reserves amber for routes. Generated images are captioned as
+   AI-generated, never stand as evidence of a participant's skill, and keep to the market's own
+   rules on what may be shown. Motion, if any, is decoration, and stops when the viewer's system
+   asks for reduced motion.
+4. **Choose what to start from, and log the fork.** No standard is set. Three exist:
+   - **the reference client,
+     [`demo-ui/`](../../demo-ui/):** live, dependency-free, and works for any market because every
+     screen reads the loaded configuration;
+   - **the capacity-exchange twin's `frontend/`:** three files and about 300 lines, no build step,
+     Mode 1, reading a committed cache over `file://`;
+   - **the second twin's `demo/frontend/`:** a Next.js app copied from the engine's own
+     demonstration of that market; live, with accounts, messages, deals and an admin desk.
+
+   The second twin began from the first one's static screens, replaced them with a Next.js app on the
+   same cache four days later, and the next day moved to the live demonstration app; its cache has
+   had no display since. Whatever you start from, keep a log of every change, each marked
+   **mechanism** (how the screens work) or **policy** (what this market says and shows), as the
+   second twin's instrumentation log does. Those logs are the material for the template nobody has
+   yet extracted.
+
+5. **Put the knowledge on screen** (after the schema is frozen, stage 8). Field and value names come
+   from the schema through a generated file, not typed by hand, so a schema change cannot leave a
+   screen stale. Routes appear where a gate would have refused, with their citation and what they
+   still require. A route is shown as confirmed only once it has been checked against its source:
+   the second twin's review found its one confirmed route resting on the wiki's quotation,
+   "not independently verified". Ask answers name the pages behind them (knowledge organization
+   manual, section 5). Figures on screen are computed from the data, never typed: the second twin's
+   home-page counts were fixed text and would have gone stale the first time a route changed.
+6. **Build the invariants in, not on.** Three hold on every screen, whatever the stack:
+   - **The synthetic mark.** Every screen, and every document a visitor can download, says the
+     people are synthetic, and the mark is stamped in one place that no screen can skip. The second
+     twin removed its banner on request and restored it eight days later. Until the engine marks
+     synthetic participants itself (roadmap item S0-1), the mark is the front end's job, and it is
+     the first item checked at the release gate.
+   - **Nothing identifying before mutual opt-in** (S0-2). That includes photos, and any set of
+     fields by which a participant could be recognised: the second twin's review found that
+     trade, province, years of experience and a profile photo together would let a worker's current
+     employer pick them out.
+   - **Demo or production, never both** (owner's ruling, 2026-11-15, in the second twin). In a demo
+     no real person can sign up, upload a file or have their own words sent to a model; a visitor
+     who tries to sign up is stepped into a synthetic participant instead.
+
+   And one rule for the code: **no scoring or gating logic in the front end.** The server decides;
+   a screen that disagrees with it is wrong.
+
+7. **Give the audience a seat.** The people most likely to watch, usually the sponsor's own
+   organisation, should see their own work on screen. After its review noticed that the likely
+   audience had no role, the second twin's admin pages were reworded as the sponsoring programme's
+   desk. Where one side is checked and the
+   other is not, say why on the screen where it applies.
+8. **Wire it to the twin's data and walk it** (after the population, stage 8, and the Mode 1 build
+   or the live stack, stage 9). The walk from step 1 runs end to end, from both sides, on the twin's
+   own data. Add a way to reset after a showing, so that one demonstration leaves no traces for the
+   next.
+9. **Test it in a browser, then have it read.** Drive every page in a real browser at a desktop
+   width and a phone width (the second twin used 1366 and 390 pixels): no console errors, no failed
+   requests, nothing overflowing. Then three readings, in this order:
+   - **the sponsor's first look,** taken as findings: in the second twin, the owner's first review
+     ("entry is confusing") became a "Start here" box on the home page;
+   - **a review against the market's thesis,** by someone who did not build the screens: for each
+     reason the market stays thin, is the demo strong, partial or weak on it? The second twin's
+     review found it "strong on the third,
+     partial on the second and weak on the first", and judged it "ready for guided showings ... not
+     ready to be left with an outside audience" because of four blockers, none of them a feature
+     problem;
+   - **the domain reviewer,** for anything the screens say about people.
+
+**Done when** the walk runs from both sides on the twin's own data, every reason the market stays
+thin is visible on some screen, every screen and download carries the synthetic mark, nothing
+identifying shows before opt-in, and the release gate in the Mode 1 admin manual passes.
+
+**Stops for the sponsor:** the walk; the framing and the title; the look; the first look at the
+running screens.
+
+**Not written:** how a twin's demonstration screens become a production marketplace's screens. A
+sponsor who takes a twin into production sets that (knowledge organization manual, section 7).
+
+---
 
 ## Stage 9 · Assemble and deploy
 
 **State: not written.** Until it is, the Mode 1 and Mode 2 admin manuals govern this stage. They
 are not yet published and will follow once corrected; check anything you build against the running
-engine.
+engine. The screens come from track F; this stage puts them together with the cache or the live
+stack. The suite's rule has been Mode 1 first; the second twin's front end moved to the live
+application in its first week (track F, step 4), so whether Mode 1 stays the first release of every
+twin is open. At twin grade the knowledge may hold unconfirmed items, visibly marked; a sponsor who
+takes the twin into production sets its own rules for every place it takes over (knowledge
+organization manual, section 7).
 
 ---
 
@@ -505,6 +780,13 @@ pick one up.
 | The starting-schema step is untried on a wiki | 9 | CommonContext's `build_from_inputs.py` proposes a domain schema from curated documents. Neither twin has run it on wiki pages; both schemas were written by hand. Wanted: a tested run on a wiki export, with the result edited by a person |
 | Drift is reported one way only | 9 | Wiki terms the schema lacks, alongside schema values no page backs |
 | No curator's view | 4 to 7 | A read-only view of intake, held material and publish history for a non-developer |
+| The idea-stage tools are not public | I | The marketmap teardown and the catalog published, or a public substitute named |
+| The validator does not check citations | 6 | Line and heading anchors checked by the engine's validator; whether the cited lines support the sentence stays a lint question |
+| No method for a market wiki | 7 | A market wiki built beside a pinned general wiki, and the steps written from it |
+| No guide for configuration or population | 8 | Written from the first twin that goes through them |
+| No front-end template | F | The seven screens with everything market-specific held in design tokens, copy files and the data contract (the Mode 1 manual's M1-GAP-7), extracted from the two twins' logs of what they changed |
+| The invariants are checked by eye | F | A browser test that walks the fixed pair from both sides and fails on a screen without the synthetic mark, or with an identifying field before opt-in |
+| Demonstration and production screens are not related | F, 9 | Written from the first twin a sponsor takes into production |
 
 ---
 
@@ -519,11 +801,22 @@ pick one up.
 3. **Revise after a build, not during one,** and say what the previous version got wrong.
 4. **The passing grade** is the sponsor guide's: someone builds a working market from this without
    asking a question it did not anticipate.
+5. **Every change is recorded,** with the critique or ruling that caused it in its own words, in a
+   revision log the maintainers keep; the commit that makes the change says what moved.
 
 ## See also
 
+- [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md) — the index of the suite, with every document's state
 - [`sponsor-wiki-guide.md`](sponsor-wiki-guide.md) — the sponsor's companion: what only the sponsor can do
+- [`knowledge-organization-manual.md`](knowledge-organization-manual.md) — where each kind of knowledge lives, and what may flow between the places
+- [`../reference/twin-build-estimate.md`](../reference/twin-build-estimate.md) — scope, skills, hours and a schedule, keyed to these stages
+- [`story-form.md`](story-form.md) — how a wiki writes its stories, real or constructed
+- [`../../plugins/deeperpoint-wiki/README.md`](../../plugins/deeperpoint-wiki/README.md) — the wiki engine: charter, scan, ingest, lint and query
 - [`../process/alternative-route-acquisition.md`](../process/alternative-route-acquisition.md) — the method for gates, which the path register generalizes
+- [`../specs/demo-mode-spec.md`](../specs/demo-mode-spec.md) — the seven screens, and what Mode 1 and Mode 2 are
+- [`frontend-dev-reference.md`](frontend-dev-reference.md) — the screen-to-call map and the invariants a front end can break (track F)
 
-The worked example's own documents (its curator tutorial for the stage 4 loop, and the design of
-the first Ask) belong to a private repository and are not published.
+The worked examples' own documents (the first one's curator tutorial for the stage 4 loop and the
+design of the first Ask; the second one's charter, rulings and intake notes; the two twins' front
+ends, the second twin's instrumentation log and the review of its feature inventory) belong to
+private repositories and are not published.

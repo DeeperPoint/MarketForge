@@ -34,9 +34,11 @@ Operator and adopter how-tos — step-by-step for building and running.
 |---|---|---|---|
 | [Framework Docs — A Simple Guide](manuals/framework-docs-guide.md) | canonical | dev-team | Guide to how the framework/ documents are organized and how to add one. |
 | [Front-End Developer Reference — API Calls, Hooks and Invariants](manuals/frontend-dev-reference.md) | draft | Mustafa Uzumeri | What a developer building a market front end needs from the Cosolvent API — the screen-to-call map, the server-side hooks, the invariants a front end can break, and the Mode 1/Mode 2 contract. v0. |
+| [Idea to Twin — the Build Recipe](manuals/wiki-to-twin-recipe.md) | draft | Mustafa Uzumeri | The build procedure for a new digital twin, from the idea through its wikis to the running twin. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. Work in progress. |
+| [Knowledge Organization Manual](manuals/knowledge-organization-manual.md) | draft | Mustafa Uzumeri | Where the knowledge behind a matching marketplace lives (general wikis, layers, market wikis, profiles, requests, vocabulary, the operational record), what each place is for, what may flow between them, and how each is built. A framework, revised as markets are built; each section carries its state. Work in progress. |
 | [Managing Common Metadata Across the Three Engines](manuals/common-metadata-guide.md) | draft | Mustafa Uzumeri | How one vocabulary stays consistent across CommonContext, ClientSynth and Cosolvent — what derives from what, where drift happens, how to detect it, and which decisions cannot be walked back. v0. |
 | [Sponsor Guide — Building the Wiki That Powers Your Market](manuals/sponsor-wiki-guide.md) | draft | Mustafa Uzumeri | A guide for a market sponsor building the domain wiki their marketplace runs on — what to gather, how to curate it, the tooling, and how to know when it is done. v0, generalised from one twin; revised after each of the three. |
-| [Wiki to Twin — the Build Recipe](manuals/wiki-to-twin-recipe.md) | draft | Mustafa Uzumeri | The build procedure for a new digital twin, starting with its domain wiki. Stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from one worked wiki; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. |
+| [The Story Form — for Any Wiki That Supports a Matching Marketplace](manuals/story-form.md) | draft | Mustafa Uzumeri | How a wiki that supports a matching marketplace writes its stories, real or constructed — the seven fields that say whether a story happened and how it may be used, the page's label and sections, and how a marketplace may use a story safely. First version, from one wiki; work in progress. |
 
 
 ## Process & Governance
@@ -58,6 +60,7 @@ Summaries, compendia, and background that other docs point to.
 |---|---|---|---|
 | [Deployment Requirements — What a Host Needs](reference/deployment-requirements.md) | draft | Mustafa Uzumeri | What Mode 1, Mode 2 and provisioning actually need from a machine — memory, storage, GPU, and the one arm64 image to check. |
 | [Market Variables — What a Market Instantiates, and Where Each Lives](reference/market-variables.md) | draft | Mustafa Uzumeri | The map from every variable a market instantiates to where it is defined, what derives from it, who decides it, and which guide covers the decision. An index, never a copy. |
+| [Twin Build Estimate — Scope, Skills, Hours and Schedule](reference/twin-build-estimate.md) | draft | Mustafa Uzumeri | How to estimate what it takes to stand up a digital twin: the questions to answer, the roles and skills, a task catalogue keyed to the build recipe's stages with hours by role, the order the tasks must run in, how to turn hours into a schedule and a Gantt chart, and how actual hours are recorded so the estimates improve. Hours are estimates; few are measured. |
 
 
 ## Integration Contracts
@@ -81,7 +84,8 @@ answer.
 
 | Document | For | Why it lives there |
 |---|---|---|
-| [`BUILDING-A-TWIN.md`](../BUILDING-A-TWIN.md) | sponsor + developer | The reading path across the whole guide set. It indexes this folder, so it cannot live inside it |
+| [`BUILDING-A-TWIN.md`](../BUILDING-A-TWIN.md) | sponsor + developer | The index of the suite: every document, stage by stage, with its state. It indexes this folder, so it cannot live inside it |
+| [`plugins/deeperpoint-wiki/`](../plugins/deeperpoint-wiki/README.md) | developer | The wiki engine, with the charter and scan skills and their forms (the charter template, the question bank, the scan and check briefs). It is installed as a plugin from there |
 
 
 ## Relationship to Verticals

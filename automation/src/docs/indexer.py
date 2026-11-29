@@ -51,7 +51,8 @@ answer.
 
 | Document | For | Why it lives there |
 |---|---|---|
-| [`BUILDING-A-TWIN.md`](../BUILDING-A-TWIN.md) | sponsor + developer | The reading path across the whole guide set. It indexes this folder, so it cannot live inside it |
+| [`BUILDING-A-TWIN.md`](../BUILDING-A-TWIN.md) | sponsor + developer | The index of the suite: every document, stage by stage, with its state. It indexes this folder, so it cannot live inside it |
+| [`plugins/deeperpoint-wiki/`](../plugins/deeperpoint-wiki/README.md) | developer | The wiki engine, with the charter and scan skills and their forms (the charter template, the question bank, the scan and check briefs). It is installed as a plugin from there |
 """
 
 _FOOTER = """
