@@ -3,9 +3,8 @@
 __pycache__/
 .pytest_cache/
 
-# Obsidian workspace state (machine-specific, not committed)
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
+# Obsidian settings and workspace state (an editor's, not the repository's)
+.obsidian/
 
 # secrets
 .env
