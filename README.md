@@ -2,103 +2,34 @@
 
 # MarketForge
 
-**The map and the method for building a marketplace in a thin market.**
+**From what a market knows to a working digital twin of it: what to do, in what order, and why.**
 
-A thin market is one where willing buyers and willing sellers exist, a deal would benefit both, and
-the deal does not happen. DeeperPoint's mission is to develop a toolkit that can help organizations
-unlock many-to-many thin markets between organizations, at commercially viable scale.
+A **thin market** is one where willing buyers and willing sellers exist, a deal would benefit both,
+and the deal does not happen. A **digital twin** of such a market is the marketplace engine
+configured for it and filled with synthetic, marked participants, so that a sponsor can watch the
+market behave before any real person joins. This page is the starting point for anyone considering
+building one.
 
-This repository holds the recipe for building one: the procedure, stage by stage, from an idea for a
-market to a working digital twin of it, with every guide and specification the procedure uses. It
-also holds the small wiki engine, because the first thing every build makes is the market's
-knowledge. The three marketplace engines live in their own repositories.
+> **Work in progress.** The method is published while it is still being written. The wiki half has
+> been done on real builds; the twin half is largely unwritten. Every stage below says how far it
+> has got and what is missing.
+>
+> **Checked 2026-11-30** against Cosolvent `b5d1c79`, ClientSynth `38d0d54` and CommonContext
+> `81826cb`. What is said about the engines comes from reading their code; no full build was run for
+> this page.
 
-> **Work in progress.** The recipe is published while it is still being written. Its stages are
-> being tried on real builds and will be updated as the details are settled, so expect the documents
-> to change. Every stage says how far it has got, and stages 7 to 9 are not written yet. Where a
-> document failed you, say so in an issue on this repository.
-
----
-
-## The recipe, start to finish
-
-```mermaid
-flowchart LR
-  SI[I Idea] --> S0[0 Charter] --> S1[1 to 6 The wiki]
-  S1 --> S7[7 Pin the export] --> S8[8 Hand to the twin] --> S9[9 Assemble and deploy]
-  SI --> F[F Front end, beside 0 to 8] --> S9
-  S1 -.-> A("Ask · optional")
-  A -. questions the wiki could not answer .-> S1
-```
-
-**Where to start.**
-
-- **A sponsor** who knows a market: the [sponsor wiki guide](framework/manuals/sponsor-wiki-guide.md),
-  the half of the work only you can do.
-- **A developer** standing a market up: the [build recipe](framework/manuals/wiki-to-twin-recipe.md),
-  the procedure, stage by stage.
-- **Either, for every document in the order the work happens:** [`BUILDING-A-TWIN.md`](BUILDING-A-TWIN.md),
-  the index of the suite.
-- **Planning a build:** the [estimating guide](framework/reference/twin-build-estimate.md), which turns
-  a market's answers into scope, skills, hours and a schedule.
-- **New to thin markets:** the [overview](docs/overview/index.html).
-
-**The stages.** Each names who does it, how far it has got, and what to read.
-
-1. **I · Idea.** Decide whether an idea is worth a twin: the idea in a paragraph, an optional
-   marketmap, the anchor story the demo must not fail, where the knowledge will live, and whether it
-   is a twin or a production marketplace. *Sponsor, with a developer. Done by hand.*
-   Read: [recipe, stage I](framework/manuals/wiki-to-twin-recipe.md#stage-i--idea); the
-   [knowledge organization manual](framework/manuals/knowledge-organization-manual.md), section 3;
-   the intake form, [`topic_descriptor.yaml`](verticals/_template/topic_descriptor.yaml).
-2. **0 · Charter.** One page saying what the wiki is for, and the sponsor's rulings in their own
-   words, got by interview. *Sponsor and developer. Proven once.*
-   Read: [recipe, stage 0](framework/manuals/wiki-to-twin-recipe.md#stage-0--charter). Tool:
-   `/deeperpoint-wiki:charter` (draft).
-3. **1 to 6 · The wiki.** Stand it up, set its rules, seed it, research it one topic at a time with
-   every quotation checked, publish a read-only copy, and close the review. *Developer, with the
-   sponsor deciding each research note. Stages 2 and 4 proven in two wikis, the others once.*
-   Read: [recipe, stages 1 to 6](framework/manuals/wiki-to-twin-recipe.md#stage-1--stand-up); the
-   [story form](framework/manuals/story-form.md); the
-   [sponsor wiki guide](framework/manuals/sponsor-wiki-guide.md);
-   [alternative route acquisition](framework/process/alternative-route-acquisition.md). Tools:
-   `/deeperpoint-wiki:scan` (draft), `:ingest`, `:lint`, `:query`.
-4. **F · The front end, beside stages 0 to 8.** The seven screens in the market's own words and
-   look, scripted from the anchor story and tested against it. *Developer and sponsor. Done by hand,
-   in two twins; no reusable template yet.*
-   Read: [recipe, track F](framework/manuals/wiki-to-twin-recipe.md#track-f--the-front-end-beside-stages-0-to-8);
-   the [demo mode spec](framework/specs/demo-mode-spec.md); the
-   [front-end developer reference](framework/manuals/frontend-dev-reference.md); the reference
-   client, [`demo-ui/`](demo-ui/).
-5. **7 · Pin the export.** The twin reads a named version of the wiki and keeps its own market wiki
-   beside it. *Developer. Not written.*
-   Read: [recipe, stage 7](framework/manuals/wiki-to-twin-recipe.md#stage-7--pin-the-export); the
-   knowledge organization manual, places 1 to 3.
-6. **8 · Hand to the twin.** Configuration, vocabulary and gates, which freeze here; the synthetic
-   population; a plausibility check by someone from the domain. *Sponsor and developer. Not
-   written.*
-   Read: [recipe, stage 8](framework/manuals/wiki-to-twin-recipe.md#stage-8--hand-to-the-twin); the
-   [common metadata guide](framework/manuals/common-metadata-guide.md); the
-   [integration contracts](framework/integration-contracts/); the knowledge organization manual,
-   places 4 to 6.
-7. **9 · Assemble and deploy.** The static demo (Mode 1) and the live one (Mode 2). *Operator and
-   developer. Not written; two administration manuals for it are being corrected before they are
-   published.*
-   Read: [recipe, stage 9](framework/manuals/wiki-to-twin-recipe.md#stage-9--assemble-and-deploy);
-   [deployment requirements](framework/reference/deployment-requirements.md); the
-   [story progression system](framework/specs/story-progression-system.md).
-8. **Ask, beside the path.** A question page over the wiki; what it cannot answer becomes the next
-   research. Optional. *Built over one wiki, not yet measured.*
-   Read: [recipe, Ask](framework/manuals/wiki-to-twin-recipe.md#ask--optional-beside-the-path).
-
-Every document, with its state, is in the [index of the suite](BUILDING-A-TWIN.md) and the
-generated [framework index](framework/README.md).
+**Start here:** [why a twin](#why-a-twin) · [the journey](#the-journey) ·
+[rules every twin keeps](#rules-every-twin-keeps) · [assembly](#how-a-twin-is-put-together) ·
+[where it stands](#where-it-stands)
 
 ---
 
-## The idea behind it
+## Why a twin
 
-A market is built in one direction, and it starts with what the market knows.
+A thin market cannot be shown by describing it: its value is in the matching, the confidentiality
+and the help that gets a deal done. And a real market cannot be opened just to prove the point,
+because a market with no participants matches nobody. A twin gets around that. The population is
+synthetic, the machinery is real, and a sponsor can walk through it.
 
 ```mermaid
 flowchart LR
@@ -106,156 +37,231 @@ flowchart LR
   T --> M["3 · The marketplace<br/>real participants<br/>and a sponsor"]
   T -. "values and requirements no page backs" .-> W
   M -. "blocked matches, unanswered questions" .-> W
-  W -- "answers, with citations" --> A("Ask · optional<br/>people put questions<br/>to the wiki")
-  A -. "questions it could not answer" .-> W
-  A -. "can also be offered inside" .-> T
-  A -. "can also be offered inside" .-> M
 ```
 
-1. **The wiki.** The engine is generic; the knowledge is not. What a certificate means in one trade,
-   which requirement has a lawful alternative, how the two sides describe the same thing in
-   different words: only people in the market know these. That knowledge is kept as a wiki of
-   plain-text pages, each tied to its sources, drafted with an AI model and ruled on by a person.
-   A market usually draws on a general wiki for its field and keeps a smaller wiki of its own; the
-   [knowledge organization manual](framework/manuals/knowledge-organization-manual.md) says what
-   goes where.
-2. **The twin.** The marketplace engine configured for the market and filled with synthetic, marked
-   participants, so a sponsor can watch the market behave before any real person joins.
-3. **The marketplace.** The twin with real participants and a sponsor. Synthetic profiles never
-   enter it. The wiki stays, and keeping it current is the sponsor's standing job.
+The knowledge comes first. The engines are generic; what a certificate means in one trade, which
+requirement has a lawful alternative, and how the two sides describe the same thing in different
+words are known only by people in the market. The synthetic population is scaffolding: it comes
+down before the first real participant is admitted.
 
-**Ask, beside the path.** A question page over the wiki lets a sponsor, a tester or anyone who needs
-to be informed ask it. The answers come only from the wiki, with citations, and what it cannot
-answer becomes the next research. It is valuable and it is optional: a twin and a marketplace can
-be built without it. It can be offered for a time as an early check on the wiki, or kept as a
-service in its own right, and the same service can also be offered inside the twin and the
-marketplace.
+**What you need.**
 
-**More than one way through.** Most tasks a participant must get through have more than one way
-through them, and the people a thin market fails are often the ones who know only the obvious way.
-A requirement written as "certificate required" can silently refuse people who could lawfully be
-hired another way. So the wiki records, for each task, the ways through it: who grants each, what
-it confers, what it still requires. It says a path exists. It never says a person qualifies.
+- **A sponsor who knows the market.** The domain knowledge is the long pole, and only the sponsor
+  can supply it.
+- **A developer** with an AI coding agent, git and Python.
+- **Someone from the domain** to check the result. A twin that looks plausible and is wrong is worse
+  than none, because nobody on the build side can tell.
+- **Time, estimated for your market:** the [estimating guide](framework/reference/twin-build-estimate.md).
 
 ---
 
-## The toolkit, part by part
+## The journey
+
+| Stage | You finish with | Who | How far |
+|---|---|---|---|
+| [I · Idea](#i--idea) | The idea, an anchor story, a decision to build | Sponsor, developer | Done by hand |
+| [0 · Charter](#0--charter) | What the wiki is for, and the sponsor's rulings | Sponsor, developer | Proven once |
+| [1 to 6 · The wiki](#1-to-6--the-wiki) | A sourced, reviewed, published wiki | Developer; sponsor decides | Stages 2 and 4 proven in two wikis, the rest once |
+| [7 · Pin the export](#7--pin-the-export) | A fixed version of the wiki for the twin | Developer | Not written |
+| [8 · Hand to the twin](#8--hand-to-the-twin) | Configuration, vocabulary, gates, population | Sponsor, developer | Not written |
+| [F · Front end](#f--front-end-beside-stages-0-to-8), beside 0 to 8 | The screens, in the market's words | Developer, sponsor | Done by hand, in two twins |
+| [9 · Assemble and deploy](#9--assemble-and-deploy) | The running twin | Operator, developer | Not written |
+| [Ask](#ask-optional), optional | A question page over the wiki | Developer, sponsor | Built, not yet measured |
+
+The [build recipe](framework/manuals/wiki-to-twin-recipe.md) is the procedure for all of it. The
+[index of the suite](BUILDING-A-TWIN.md) lists every document, with its state.
+
+### I · Idea
+
+- **What.** The idea in a paragraph; an anchor story of one match the market should make; where its
+  knowledge will live; whether you are building a twin or a production marketplace.
+- **Why.** This is the cheapest place to stop. The anchor story is the demo's acceptance test.
+- **How.** [Recipe, stage I](framework/manuals/wiki-to-twin-recipe.md#stage-i--idea) ·
+  [knowledge organization manual](framework/manuals/knowledge-organization-manual.md), section 3 ·
+  the intake form,
+  [`topic_descriptor.yaml`](verticals/_template/topic_descriptor.yaml).
+- **Missing.** A repeatable tool. The tools used to test an idea are not public.
+
+### 0 · Charter
+
+- **What.** One page saying what the wiki serves, what it must know and who will ask it, and a log
+  of the sponsor's decisions in their own words, got by interview.
+- **Why.** The developer can run the mechanics but cannot make the judgments. The record is what
+  makes the wiki defensible later.
+- **How.** [Recipe, stage 0](framework/manuals/wiki-to-twin-recipe.md#stage-0--charter) ·
+  `/deeperpoint-wiki:charter` (draft), in the
+  [wiki engine](plugins/deeperpoint-wiki).
+- **Missing.** A second build; it has been done on one wiki.
+
+### 1 to 6 · The wiki
+
+- **What.** Stand the wiki up, set its rules, seed it, research it one topic at a time with
+  quotations checked, publish a read-only copy and close the review.
+- **Why.** This is the expensive part and the part nobody can copy from another market. For each
+  task a participant must get through, the wiki records the ways through it, so that a requirement
+  with a lawful alternative does not silently refuse people.
+- **How.** [Recipe, stages 1 to 6](framework/manuals/wiki-to-twin-recipe.md#stage-1--stand-up) ·
+  [sponsor wiki guide](framework/manuals/sponsor-wiki-guide.md) ·
+  [knowledge organization manual](framework/manuals/knowledge-organization-manual.md) ·
+  [story form](framework/manuals/story-form.md) ·
+  [alternative route acquisition](framework/process/alternative-route-acquisition.md) ·
+  `/deeperpoint-wiki:scan` (draft), `:ingest`, `:lint`, `:query`.
+- **Missing.** A starter kit for a new wiki; the guarded export as a reusable step; a count of the
+  recorded ways through; a citation check; a read-only view for someone who is not a developer.
+
+### 7 · Pin the export
+
+- **What.** The twin reads a named version of the wiki, records which, and keeps a smaller wiki of
+  its own market beside it.
+- **Why.** A build has to be repeatable, and a twin should not change because the wiki did.
+- **How.** [Recipe, stage 7](framework/manuals/wiki-to-twin-recipe.md#stage-7--pin-the-export) (the
+  intent only) · knowledge organization manual, places 1 to 3.
+- **Missing.** The stage itself, and a tested method for the twin's own market wiki.
+
+### 8 · Hand to the twin
+
+- **What.** The schema and vocabulary, the gates, the reference library, and a synthetic population
+  that someone from the domain has checked.
+- **Why.** This is the one-way door. See [what is expensive to change](#what-is-expensive-to-change).
+- **How.** [Recipe, stage 8](framework/manuals/wiki-to-twin-recipe.md#stage-8--hand-to-the-twin) (the
+  intent only) · [common metadata guide](framework/manuals/common-metadata-guide.md) ·
+  [integration status](framework/integration-contracts/IMPLEMENTATION-STATUS.md) and
+  [the contracts](framework/integration-contracts) ·
+  [what there is to decide for a market](framework/reference/market-variables.md) ·
+  [deal framework taxonomy](framework/specs/deal-framework-taxonomy.md) ·
+  in Cosolvent, `provision-twin` and its
+  [operations runbook](https://github.com/DeeperPoint/Cosolvent/blob/main/docs/operations-runbook.md).
+- **Missing.**
+  - A guide for configuration, and one for population.
+  - Wiki knowledge does not yet reach the generated population: both ends of the
+    [generation contract](framework/integration-contracts/commoncontext-to-clientsynth.md) are
+    built and nothing connects them.
+  - A wiki kept outside CommonContext's own folder cannot be fed into the reference library, and
+    CommonContext does not read the labels the wiki engine writes.
+  - No check that the schema's values and the wiki's vocabulary agree.
+  - Proposing a starting schema from a wiki is untried; both twins' schemas were written by hand.
+
+### F · Front end, beside stages 0 to 8
+
+- **What.** The seven screens every market has, saying what this market says, walking the anchor
+  story from both sides.
+- **Why.** Screens started at deployment are designed in a hurry, after every other decision.
+- **How.** [Recipe, track F](framework/manuals/wiki-to-twin-recipe.md#track-f--the-front-end-beside-stages-0-to-8) ·
+  [demo mode spec](framework/specs/demo-mode-spec.md) ·
+  [front-end developer reference](framework/manuals/frontend-dev-reference.md) ·
+  an example to read, [`demo-ui`](demo-ui).
+- **Missing.** Automated checks of [the rules](#rules-every-twin-keeps); how a twin's screens become
+  a production marketplace's.
+
+### 9 · Assemble and deploy
+
+- **What.** The running twin: a static demo that needs no server, a live one, or both. A live one
+  needs about 5 to 6 GB with a hosted language model, and no GPU.
+- **Why.** It is what the sponsor walks through.
+- **How.** [Recipe, stage 9](framework/manuals/wiki-to-twin-recipe.md#stage-9--assemble-and-deploy) ·
+  [deployment requirements](framework/reference/deployment-requirements.md) ·
+  [story progression system](framework/specs/story-progression-system.md).
+- **Missing.** The stage itself. Two administration manuals for it are being corrected before they
+  are published. Whether the static demo is always the first release is open.
+
+### Ask, optional
+
+- **What.** A question page that answers only from the wiki, with citations.
+- **Why.** What it cannot answer is the next research. A twin can be built without it.
+- **How.** [Recipe, Ask](framework/manuals/wiki-to-twin-recipe.md#ask--optional-beside-the-path).
+- **Missing.** It is tied to the first wiki it was built over and is not yet public.
+
+---
+
+## What is expensive to change
+
+- **Where each kind of knowledge lives.** A general wiki for the field, a market wiki inside the
+  twin, and participants' profiles and requests in the marketplace are different places. Deciding at
+  stage I saves moving pages later.
+- **Vocabulary and schema.** Renaming a field or adding a value is free before the population is
+  generated and costly after, because a marked population cannot be edited in place.
+- **One vocabulary, three engines.** When they disagree, no error appears. See the
+  [common metadata guide](framework/manuals/common-metadata-guide.md).
+- **Twin or production.** A twin may hold unconfirmed items, visibly marked. A production
+  marketplace sets stricter rules.
+
+---
+
+## Rules every twin keeps
+
+However a twin is put together, these must hold. Not all of them are enforced yet.
+
+| Rule | What enforces it today |
+|---|---|
+| A person can see that synthetic material is synthetic, on every screen and download | Machine-readable marks, checked when a population is loaded. **ClientSynth's PDFs carry no visible mark**, so the screens and downloads must add it |
+| Synthetic and real participants are never mixed | ClientSynth's licence, and Cosolvent's admission by mode. **One ClientSynth export mode writes records without the mark**, so the licence is the safeguard there |
+| Nothing identifying is shown before both sides opt in | The engine limits fields by viewer and seals a deal counterparty until opt-in. Whether every path is covered has not been checked |
+| The screens decide no match and no gate; the server does | Convention |
+| An invented story is never evidence or precedent | A wiki labelling rule. **Most of the engine's participant paths do not yet filter such material** ([developer notice](notices/2026-11-30-developer-notice.md)) |
+| The wiki says a way through exists, never that a person qualifies | A wiki rule |
+| A demonstration takes no real sign-up, upload or words sent to a model | Convention |
+
+No general automated check of these rules exists yet. Writing the checks is open work.
+
+---
+
+## How a twin is put together
+
+**There is no skeleton to copy.** An AI coding agent assembles each twin by following the recipe,
+working from the engines, the pinned wiki, the schema and the anchor story. The result is then
+checked against the rules above. What must behave identically in every twin, such as marking,
+consent and filtering, belongs in the engines rather than in a twin's own code.
+
+The assembly stages of the recipe (7 to 9) and the checks are not yet written.
 
 | Part | What it does | Where |
 |---|---|---|
-| **Intervention matrix** | Names the fourteen challenges that keep a market thin and the seven AI interventions that answer them | [deeperpoint.com](https://deeperpoint.com/intervention-matrix.html) |
-| **Opportunity catalog** | Prospective thin markets, each read through the matrix | [deeperpoint.com](https://deeperpoint.com/catalog/index.html) |
-| **MarketMap engine** | Diagnoses one company or venture against the matrix | [Examples](https://deeperpoint.com/marketmaps.html). The code is not public |
-| **Wiki engine** | Builds and keeps a market's wiki: the charter interview and research scans (both drafts), ingest, lint and query, a validator, one configuration file per wiki | [`plugins/deeperpoint-wiki/`](plugins/deeperpoint-wiki/README.md) in this repository, MIT. Installed as a Claude Code plugin from this repository |
-| **Question page** | Lets people ask a wiki, with answers made only from its shared pages | Built over one wiki. Not yet separable from it, and not yet public |
-| **CommonContext** | Turns curated documents, wiki pages among them, into a marketplace's reference library, and can propose a domain schema | [DeeperPoint/CommonContext](https://github.com/DeeperPoint/CommonContext), MIT |
-| **ClientSynth** | Generates synthetic, marked populations so a market can be exercised before real participants arrive | [DeeperPoint/ClientSynth](https://github.com/DeeperPoint/ClientSynth), Apache 2.0 with one condition: synthetic and real participants are never mixed |
-| **Cosolvent** | The marketplace engine: matching, confidential intermediation, input translation, the Content Match Story and the Deal Brief | [DeeperPoint/Cosolvent](https://github.com/DeeperPoint/Cosolvent), MIT |
-| **MarketForge** | The recipe that joins the parts | This repository |
+| **Wiki engine** | Builds and keeps a wiki | [Plugin](plugins/deeperpoint-wiki), MIT |
+| **CommonContext** | Turns curated documents and wiki pages into a marketplace's reference library; can propose a schema | [Repository](https://github.com/DeeperPoint/CommonContext), MIT |
+| **ClientSynth** | Generates synthetic, marked populations | [Repository](https://github.com/DeeperPoint/ClientSynth), Apache 2.0 with added terms: synthetic and real participants are never mixed |
+| **Cosolvent** | The marketplace engine: matching, confidential intermediation, the match story and the Deal Brief | [Repository](https://github.com/DeeperPoint/Cosolvent), MIT |
 
-The first three diagnose. The wiki engine and the question page hold a market's knowledge and let
-people ask it. CommonContext, ClientSynth and Cosolvent build the twin and the marketplace on that
-knowledge. MarketForge is the order in which it is all done.
-
-**Installation, configuration, APIs and feature lists are in each engine's own README.** This
-repository does not repeat them.
+Before any of this, three tools help decide whether a market is worth building for: the
+[intervention matrix](https://deeperpoint.com/intervention-matrix.html), the
+[opportunity catalog](https://deeperpoint.com/catalog/index.html) and the
+[MarketMap examples](https://deeperpoint.com/marketmaps.html).
 
 ---
 
 ## Where it stands
 
-Said plainly, because a guide that claims more than it has earned is worse than none.
+- **The wiki method:** done in two wikis. The charter and scan tools have been used on one.
+- **Twins:** two built, a manufacturing capacity exchange and a job-matching market, with schemas
+  written by hand and checked against a wiki.
+- **A demo you can try:** [job matching](https://jobmatch.cosolvent.com), with invented jobseekers
+  and employers. It asks for an emailed code before it lets you in.
+- **The written procedure:** covers the idea, the wiki, the front end and Ask. Stages 7 to 9 are not
+  written.
+- **A sponsored marketplace with real participants:** none yet. That stage is a design, not a result.
 
-- **The wiki method** (charter, rules, research in batches, publishing, review): done in two wikis.
-  The charter and scan skills have been used on one of them.
-- **Ask:** built over one wiki. That testers' questions improve the wiki is the design; the evidence
-  is not in yet.
-- **Alternative paths:** written into wiki pages as sourced prose. Nothing counts them yet.
-- **The twin:** two twins have been built, a manufacturing capacity exchange and a job-matching
-  market. Both schemas were written by hand; the wiki backs and checks them.
-- **The front end:** a method written from those two twins' screens, which were built in different
-  ways. The reusable seven-screen template is not built.
-- **The written procedure:** the recipe covers the idea, the wiki, the front end and Ask. Its twin
-  half (stages 7 to 9) is not yet written, and three older guides for that half (the Mode 1 and
-  Mode 2 administration manuals and the Mode 2 gap list) are being corrected before they are
-  published here.
-- **A sponsored marketplace:** none yet. That stage is a design, not a result.
+**For developers of the tools.** Gaps found by comparing this method with the engines are written up
+as developer notices:
 
----
+- [2026-11-30: what the engines need before wiki knowledge reaches a participant](notices/2026-11-30-developer-notice.md)
 
-## Where help is wanted
-
-Each of these is small enough for one person to pick up. The full list, stage by stage, is at the
-end of the [recipe](framework/manuals/wiki-to-twin-recipe.md#where-help-is-wanted).
-
-- **A starter kit for a new wiki.** The folder layout, the configuration and a skeleton of rules, created by one command.
-- **A status view for research notes.** Structured headers on notes waiting for a decision, and a script that lists what is waiting on the sponsor.
-- **The guarded export, packaged.** The step that publishes only pages marked as shareable, and stops if one would carry something that must not leave, made reusable for any wiki.
-- **A count of the ways through.** A check that reads the paths recorded for each task and reports which have only one, or none found.
-- **A citation check in the validator.** Line and heading anchors checked by the engine, not by a separate script.
-- **The question page, separated from its first wiki.** So that it can be put over any wiki.
-- **Mining the question log.** Turning the questions a wiki could not answer into the next research items.
-- **A tested schema proposal.** CommonContext can propose a domain schema from documents. It has not yet been run on a wiki's pages.
-- **A two-way drift report.** Terms the wiki uses that the schema lacks, and schema values no wiki page backs.
-- **The seven-screen template.** The screens with everything market-specific held in design tokens, copy files and the data contract, extracted from the two twins.
-- **A browser test for the front end's rules.** One that walks a fixed pair of participants and fails on a screen without the synthetic mark, or with an identifying field shown before both sides agree.
-- **A read-only curator's view.** What is waiting, what was held back and what each publish changed, for someone who is not a developer.
-
-Open an issue here to discuss one before starting. Help that is not code is as welcome: knowledge of
-a market, a market to test on, or a candid reading of a guide that says where it failed you. See
-[deeperpoint.com/contribute.html](https://deeperpoint.com/contribute.html).
+**Where help is wanted:** the recipe's
+[list](framework/manuals/wiki-to-twin-recipe.md#where-help-is-wanted), stage by stage. Knowledge of a
+market, a market to test on, or a candid reading of a guide that failed you are as useful as code.
+See [deeperpoint.com/contribute.html](https://deeperpoint.com/contribute.html).
 
 ---
 
-## How this repository is kept
+## How this page is kept
 
-```text
-README.md                 this map, and the recipe in brief
-BUILDING-A-TWIN.md        the index of the suite: every document, stage by stage, with its state
-framework/
-  manuals/                step-by-step guides (the recipe, the sponsor's guide, the knowledge
-                          organization manual, the story form, others)
-  specs/                  how the platform works
-  process/                how work is decided: alternative routes, the design discipline
-  reference/              what there is to decide for a market, what a host needs, the estimate
-  integration-contracts/  the fixed interfaces between the three engines
-verticals/_template/      the intake form and folder layout for a new market
-demo-ui/                  a small reference front end for the engine
-docs/overview/            an introduction for a first-time reader
-plugins/deeperpoint-wiki/ the wiki engine, installed as a Claude Code plugin from this repository
-automation/src/docs/      the tooling that keeps framework/ organised
-```
+- **Documents are revised in a working copy first** and published here at milestones. A pull request
+  made here is carried into that copy before the next release.
+- **The method is compared with the engines** from time to time, asking two things: what has
+  changed, and whether the code does what these documents say.
+- **Repository layout and checks** are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **The passing grade** for every guide: someone builds a working market from it without asking a
+  question it did not anticipate. A place where one failed you is the most useful thing you can
+  report. Open an issue first for anything larger than a correction.
 
-- **Every document in `framework/` carries a label** (title, status, owner, date, summary) and sits
-  in the folder its category names. [`framework/README.md`](framework/README.md) is generated from
-  those labels; do not edit it by hand. See
-  [`framework/manuals/framework-docs-guide.md`](framework/manuals/framework-docs-guide.md).
-- **`status: draft` means what it says.** Most of the guides are drafts written from one or two
-  builds. They are revised after each build, and each revision says what the previous one got wrong.
-- **Three checks run on every pull request:** the index is current, links between documents
-  resolve, and the publication guard (`automation/src/docs/guard.py`) finds no credential, address
-  or private reference.
-- **To propose a change,** open an issue first for anything larger than a correction. The passing
-  grade for every guide here is the same: someone builds a working market from it without asking a
-  question it did not anticipate. A place where a guide failed you is the most useful thing you can
-  report.
-
-Run the checks locally:
-
-```bash
-pip install pyyaml
-python automation/src/docs/indexer.py --check
-python automation/src/docs/linter.py
-python automation/src/docs/guard.py
-```
-
----
-
-## Licence
-
-The documents are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the
-code in this repository is MIT. See [`LICENSE`](LICENSE). The engines are separate repositories
-with their own licences, given in the table above.
-
-DeeperPoint is a self-funded project with no investors and no board. More at
-[deeperpoint.com](https://deeperpoint.com).
+The documents are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code
+in this repository is MIT. See [`LICENSE`](LICENSE). The engines have their own licences, given above. DeeperPoint is a self-funded project with
+no investors and no board: [deeperpoint.com](https://deeperpoint.com).

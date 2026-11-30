@@ -3,7 +3,7 @@
 # Building a Twin — the suite, from idea to twin
 
 > **Status:** draft, work in progress · **Owner:** Mustafa Uzumeri · **Established:** 2026-09-07 ·
-> **Revised:** 2026-11-29
+> **Revised:** 2026-11-30
 >
 > **Audience:** a **sponsor** who owns a market, and a **developer** who will stand it up.
 
@@ -233,8 +233,9 @@ hand, or not written. Each document's state is its own status.
   capacity-exchange twin's static seven screens, and the trades job-matching twin's live
   application, with its instrumentation log and the review of its feature inventory.
 
-> ⚠️ **The template the Mode 1 manual describes is not built** (its gap M1-GAP-7): seven screens
-> with everything market-specific held in design tokens, copy files and the data contract. Each twin
+> ⚠️ **There is no front-end template, and none is planned** (owner's ruling, 2026-11-30). A twin is
+> assembled by an AI coding agent from the recipe and an example, then checked; the checks are not
+> written. The template the Mode 1 manual describes (its gap M1-GAP-7) will not be built. Each twin
 > so far has forked an earlier front end.
 
 ### Stage 9 · Assemble and deploy
@@ -309,18 +310,18 @@ The suite is written against the engines as they are, and it marks its own gaps 
   at a numbered gap in the Mode 2 gap worklist. A Mode-2 instance with open exceptions can run
   **private, expectations-set demos**. It must not be promoted as a working confidential
   marketplace.
-- **Two invariants are not enforced by the engine:** the **consent axis** (`visibility_engine.py`
-  gates on authentication, not on mutual opt-in) and the **visible synthetic mark** at render time.
-  Both are open engine work items, **S0-2** and **S0-1** in the project roadmap (a programme
-  document, not public). Until they land, a
-  front end must respect them by convention, which is exactly the arrangement one careless commit
-  removes.
+- **Two invariants are not fully enforced by the engine.** **Consent:** a deal counterparty is now
+  held sealed until both opt in, but discovery search does not use that rule, and whether every
+  path is covered has not been checked (**S0-2** in the project roadmap, a programme
+  document that is not public). **The visible synthetic
+  mark** is not applied at render time (**S0-1**). A front end must respect both by convention,
+  which is exactly the arrangement one careless commit removes.
 - **The matching engine reads no wiki.** It matches on profiles and requests. Wiki knowledge reaches
   a user through Ask and through the match story's market context (the knowledge organization
   manual, section 5).
-- **The front end has a method but no template.** Track F is written from two twins that built
-  their screens differently, one static and one live; the reusable seven-screen template is not
-  built, and how demonstration screens become production screens is not written.
+- **The front end has a method and, by ruling, no template.** Track F is written from two twins
+  that built their screens differently, one static and one live; the checks that would hold its
+  rules are not written, and neither is how demonstration screens become production screens.
 
 > **Trust the running engine for what works.** The gap worklist was last revised on 2026-11-20;
 > whether it has been resurveyed against the running engine since the deal and knowledge modules
@@ -376,7 +377,8 @@ is a set an adopter reads.
 
 ## See also
 
-- [The repository map](README.md).
+- [The README](README.md): the map of the whole journey, and the place to start.
+- [Developer notices](notices/README.md): gaps found in the engines.
 - [The framework index](framework/README.md): every framework document, with its status and owner,
   generated automatically.
 - [The wiki engine](plugins/deeperpoint-wiki/README.md): its skills, and how to install it.

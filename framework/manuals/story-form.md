@@ -38,9 +38,10 @@ when no real case is available, which in a thin market is most of the time. It i
 
 ## The rule that makes constructed stories safe
 
-Every story says, in a field and in words at the top of the page, whether it happened. An imagined
-or speculative story is never cited as evidence for a claim on another page, and a marketplace never
-presents one to a participant as a precedent. It may be used as an illustration, labelled, or as a
+Every story says, in a field and in words at the top of the page, whether it happened. A story whose
+`reality` is anything other than `real` (composite, imagined or speculative, or one with no value) is
+never cited as evidence for a claim on another page, and a marketplace never presents one to a
+participant as a precedent. It may be used as an illustration, labelled, or as a
 pattern for how an argument is built.
 
 ## The fields

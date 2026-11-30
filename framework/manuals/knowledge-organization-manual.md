@@ -3,7 +3,7 @@ title: Knowledge Organization Manual
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-29'
+updated: '2026-11-30'
 summary: Where the knowledge behind a matching marketplace lives (general wikis, layers,
   market wikis, profiles, requests, vocabulary, the operational record), what each
   place is for, what may flow between them, and how each is built. A framework, revised
@@ -114,6 +114,11 @@ round stays in place 1 (split by specificity, 2026-11-26; R47, point 2). In manu
 ruled out of place 1 belong here, if held at all: hourly rates, machine costs, set-up and first
 article cost, inspection fees, freight and rigging (R50, R51).
 
+**Also holds** the pages that guide generation of the market's synthetic population (page types
+`vocabulary`, `rule`, `exemplar`, `axis`), because they are keyed to this market's profile fields
+(ruled; log, v4). Definitions of the terms stay in place 1 and are cited. Not built: the wiki engine
+does not define the four types, and no wiki has a page of them.
+
 **Governed by** the market's sponsor.
 
 **Example.** The companion wiki inside the capacity-exchange twin (a private repository), which
@@ -212,14 +217,16 @@ form.
 | Reader | Reads | Does not read |
 |---|---|---|
 | The matching engine (Cosolvent) | Profiles and requests (4, 5), in the terms of 6 | Any wiki |
-| The match story composer | "Deal-specific facts (the party-agreed snapshot)" and "confirmed market conditions (curated reference-library context)"; speculative signals are excluded (`Cosolvent/backend/app/modules/deals/composer.py`) | Where its market context comes from has not been checked |
+| The match story composer | "Deal-specific facts (the party-agreed snapshot)" and "confirmed market conditions (curated reference-library context)"; speculative signals are excluded (`Cosolvent/backend/app/modules/deals/composer.py`) | Nothing by label: its market context is a search of the whole reference library (checked 2026-11-30, `Cosolvent/backend/app/modules/deals/service.py` at `b5d1c79`) |
 | Ask, on a wiki | That wiki (1 or 3) | Profiles |
 | A twin's builder | Everything, labelled | Outside-by-design material |
 
-Reported, and not re-checked here: Cosolvent's retrieval changes of 2026-11-24 exclude story pages
-rather than citing them with their label.
+Checked 2026-11-30: the retrieval changes of 2026-11-24 leave chunks labelled `demo_invented` or
+`generation` out of Cosolvent's public `/ask` route only. A wiki engine `story` page is not labelled
+that way, so it is not left out, and its `reality` does not travel with it (common metadata guide,
+§3.4).
 
-## 6. Labels that travel with an item — In use; one conflict Open
+## 6. Labels that travel with an item — In use; one conflict ruled, not built
 
 Every item carries the labels that let a reader decide how far to rely on it, whichever place holds
 it. In use in both worked wikis:
@@ -231,8 +238,12 @@ it. In use in both worked wikis:
 - **Whose voice, and reviewed by whom:** `group`, `review_status`, `reviewer` (layers).
 - **Which market it serves:** `markets`.
 
-**Open.** `evidence_class` means different lists in the wiki engine and in Cosolvent's retrieval.
-One list, or a mapping between the two, is needed.
+**Ruled (log, v4); not built.** `evidence_class` means different lists in the wiki engine and in
+Cosolvent's retrieval. The lists stay separate. A mapping is applied when pages are loaded into the
+engines, and a story's `reality` travels with it. An invented story (a `story` page whose `reality` is anything other than `real`) takes
+`demo_invented`;
+Cosolvent is then changed to show it as a labelled illustration, never as evidence, within the
+guardrails for constructed stories (R27).
 
 ## 7. Twin grade and production grade — Ruled for one wiki; general rule Proposed
 
@@ -260,9 +271,10 @@ been raised (proposed 2026-11-26; not ruled on).
 
 1. Whether a market wiki may have layers, and whether a general wiki other than the
    workplace-cultures wiki needs them.
-2. Where the composer's market context comes from, and whether it should come from place 1 or place 3.
+2. Whether the composer's market context, today a search of the whole reference library, should come
+   from place 1 or place 3.
 3. What may flow from the operational record into a market wiki, and in what form.
-4. One `evidence_class` list, or a mapping.
+4. ~~One `evidence_class` list, or a mapping.~~ Ruled: a mapping (section 6; log, v4).
 5. When an item is promoted from a market wiki to a general one, and who decides.
 6. Whether the page standing of section 7 is adopted.
 7. Whether a party's own standing terms, held in its profile, may also be cited by a market wiki.

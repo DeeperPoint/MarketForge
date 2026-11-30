@@ -3,7 +3,7 @@ title: Idea to Twin — the Build Recipe
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-29'
+updated: '2026-11-30'
 summary: The build procedure for a new digital twin, from the idea through its wikis to the running twin. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. Work in progress.
 ---
 
@@ -90,6 +90,10 @@ it.
 | F | Front end, beside 0 to 8 | The seven screens in the market's words and look, walking the anchor story | First twin: three files. Second: three shapes in its first week, then about three weeks of logged changes | Done by hand, in two twins |
 | 9 | Assemble and deploy | The running twin | | Not written |
 | optional | Ask | A question page, and a list of what the wiki could not answer | About a week | Built, not yet measured |
+
+**There is no template to copy** (owner's ruling, 2026-11-30). A twin is assembled by an AI coding
+agent following this recipe, and the result is checked. What must behave identically in every twin
+belongs in the engines. The checks are not written, and neither are stages 7 to 9.
 
 **Two ideas run through every stage.** Read them before stage 0.
 
@@ -637,8 +641,8 @@ stage is written, see [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md), st
 from a template. The first, the capacity-exchange twin, has seven static screens in three files. The
 second, a trades job-matching twin, went through three shapes in its first week and then about three
 weeks of changes, each one logged. No standard stack or starting point is set (owner's ruling,
-2026-11-29). The generic seven-screen template the Mode 1 admin manual describes (its gap M1-GAP-7)
-is not built.
+2026-11-29), and there is no template (owner's ruling, 2026-11-30): the generic seven-screen
+template the Mode 1 admin manual describes (its gap M1-GAP-7) will not be built.
 
 **Mission.** Make the screens show this market: its people, its words, its look, and the anchor
 story walking through them, without the front end deciding anything the engine should decide.
@@ -676,7 +680,8 @@ add pages around them; the second twin has 22.
    AI-generated, never stand as evidence of a participant's skill, and keep to the market's own
    rules on what may be shown. Motion, if any, is decoration, and stops when the viewer's system
    asks for reduced motion.
-4. **Choose what to start from, and log the fork.** No standard is set. Three exist:
+4. **Choose what to start from, and log the fork.** No standard is set, and none of these is a
+   skeleton every twin must use. Three exist:
    - **the reference client,
      [`demo-ui/`](../../demo-ui/):** live, dependency-free, and works for any market because every
      screen reads the loaded configuration;
@@ -689,8 +694,8 @@ add pages around them; the second twin has 22.
    same cache four days later, and the next day moved to the live demonstration app; its cache has
    had no display since. Whatever you start from, keep a log of every change, each marked
    **mechanism** (how the screens work) or **policy** (what this market says and shows), as the
-   second twin's instrumentation log does. Those logs are the material for the template nobody has
-   yet extracted.
+   second twin's instrumentation log does. Those logs are the material for the recipe and its
+   checks.
 
 5. **Put the knowledge on screen** (after the schema is frozen, stage 8). Field and value names come
    from the schema through a generated file, not typed by hand, so a schema change cannot leave a
@@ -775,17 +780,17 @@ pick one up.
 | Intake status is prose | 4 | Frontmatter on intake notes, and a script that lists what is waiting on the sponsor |
 | Export and publish live in one wiki | 5 | The export, guard and publish command packaged for any wiki |
 | No path register check | 6 | A script that reads "ways through" sections and reports the four counts |
-| Ask is tied to one wiki | 7 | The engine separated from the content, after testers have used the first one |
-| The log is not mined | 7 | The script that turns unanswered questions into intake items |
-| The starting-schema step is untried on a wiki | 9 | CommonContext's `build_from_inputs.py` proposes a domain schema from curated documents. Neither twin has run it on wiki pages; both schemas were written by hand. Wanted: a tested run on a wiki export, with the result edited by a person |
-| Drift is reported one way only | 9 | Wiki terms the schema lacks, alongside schema values no page backs |
+| Ask is tied to one wiki | Ask | The engine separated from the content, after testers have used the first one |
+| The log is not mined | Ask | The script that turns unanswered questions into intake items |
+| The starting-schema step is untried on a wiki | 8 | CommonContext's `build_from_inputs.py` proposes a domain schema from curated documents. Neither twin has run it on wiki pages; both schemas were written by hand. Wanted: a tested run on a wiki export, with the result edited by a person |
+| Drift is reported one way only | 8 | Wiki terms the schema lacks, alongside schema values no page backs |
 | No curator's view | 4 to 7 | A read-only view of intake, held material and publish history for a non-developer |
 | The idea-stage tools are not public | I | The marketmap teardown and the catalog published, or a public substitute named |
 | The validator does not check citations | 6 | Line and heading anchors checked by the engine's validator; whether the cited lines support the sentence stays a lint question |
 | No method for a market wiki | 7 | A market wiki built beside a pinned general wiki, and the steps written from it |
 | No guide for configuration or population | 8 | Written from the first twin that goes through them |
-| No front-end template | F | The seven screens with everything market-specific held in design tokens, copy files and the data contract (the Mode 1 manual's M1-GAP-7), extracted from the two twins' logs of what they changed |
-| The invariants are checked by eye | F | A browser test that walks the fixed pair from both sides and fails on a screen without the synthetic mark, or with an identifying field before opt-in |
+| No assembly steps an agent can follow | 7 to 9, F | Stages 7 to 9 written so that an agent can assemble a twin from them, with no template to copy |
+| The invariants are checked by eye | F | A browser test that walks the fixed pair from both sides and fails on a screen without the synthetic mark, or with an identifying field before opt-in; further checks that the front end does no scoring or gating, and that invented material is never shown as evidence |
 | Demonstration and production screens are not related | F, 9 | Written from the first twin a sponsor takes into production |
 
 ---
