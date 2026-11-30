@@ -1,0 +1,57 @@
+# Copyright (c) 2026 Mustafa Uzumeri. Licensed under the MIT License; see LICENSE.
+name: notice-release
+
+# Publishes a release for each new developer notice, so that anyone watching this
+# repository's releases is told of it. Runs when a notice is added on main, or by
+# hand for one notice. A notice that already has a release is left alone.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'notices/*.md'
+  workflow_dispatch:
+    inputs:
+      notice:
+        description: 'Path of one notice, e.g. notices/2026-11-30-developer-notice.md'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish a release for each new notice
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONE: ${{ inputs.notice }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ONE:-}" ]; then
+            files="$ONE"
+          else
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'notices/*.md')
+          fi
+          for f in $files; do
+            name=$(basename "$f" .md)
+            case "$f" in
+              notices/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md) ;;
+              *) echo "skip $f: not a dated notice"; continue ;;
+            esac
+            [ -f "$f" ] || { echo "no such notice: $f"; exit 1; }
+            tag="notice-$name"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "skip $f: release $tag exists"; continue
+            fi
+            title=$(grep -m1 '^# ' "$f" | sed 's/^# //' | tr -d '\r')
+            first=$(grep -m1 '^\*\*Please look first at:\*\*' "$f" | tr -d '\r' || true)
+            printf 'Read the notice: %s/%s/blob/main/%s\n\n%s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$f" "$first" > "$RUNNER_TEMP/body.md"
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$title" \
+              --notes-file "$RUNNER_TEMP/body.md"
+          done
