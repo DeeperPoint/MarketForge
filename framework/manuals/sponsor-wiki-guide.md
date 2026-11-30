@@ -3,8 +3,8 @@ title: Sponsor Guide — Building the Wiki That Powers Your Market
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-17'
-summary: A guide for a market sponsor building the domain wiki their marketplace runs on — what to gather, how to curate it, the tooling, and how to know when it is done. v0, generalised from one twin; revised after each of the three.
+updated: '2026-11-30'
+summary: A guide for a market sponsor building the domain wiki their marketplace runs on — what to gather, how to curate it, the tooling, and how to know when it is done. v0, generalised from one twin; revised after each of the three. Tooling section rewritten against the wiki engine and the engines on 2026-11-29.
 ---
 
 <!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE. -->
@@ -24,9 +24,14 @@ or not yet built, it says so.
 > as something that has been shown to work in a stranger's hands.
 >
 > **How it becomes trustworthy:** the owner and team are building three twins in three genuinely
-> different domains, deliberately as **learning exercises for this document**. Each build records
-> where the method below was wrong, ambiguous, or silent, and the guide is revised against that
-> record. §10 says how, and what its passing grade is.
+> different domains, deliberately as **learning exercises for this document**. Two are built. Each
+> build records where the method below was wrong, ambiguous, or silent, and the guide is revised
+> against that record. §10 says how, and what its passing grade is.
+>
+> **The order of the work is now the [build recipe](wiki-to-twin-recipe.md)'s, stages 0 to 8.**
+> This guide is the sponsor's view of it: what to gather, the judgment only you can supply, and the
+> tooling. §6 was rewritten on 2026-11-29 against the wiki engine and the three engines as they
+> stand. Where a step is not usable yet, it says what would have to be built.
 >
 > **What that means for you today.** The method is sound enough to work from and the tooling is real
 > — but expect gaps, and **tell us where you hit one.** A place where this guide failed you is worth
@@ -41,15 +46,16 @@ A working market twin has two halves, and almost everyone guesses wrong about wh
 | | The front end | **The wiki** |
 |---|---|---|
 | What it is | Seven screens, search, matching UI, deal brief | Your market's knowledge |
-| Who can build it | **A developer who knows nothing about your industry** | **Only someone who knows your industry** |
-| Reused across markets? | Yes — it is inherited, already built | **Never.** Yours alone |
-| How long | Days, mostly styling and copy | **Weeks of expert attention** |
+| Who can build it | **A developer who knows nothing about your industry**, given your words and one story of a deal | **Only someone who knows your industry** |
+| Reused across markets? | In part — each twin so far started from an earlier one's screens; there is no template yet | **Never.** Yours alone |
+| How long | First twin: three files. Second: three shapes in its first week, then about three weeks of logged changes | **Weeks of expert attention** |
 
-**The screens already exist.** They are inherited from the framework and configured, not written.
-Sponsors routinely assume this is the expensive part and that the wiki is *"just uploading our
-documents."* Both are backwards, and a project that plans on that basis fails in a specific,
-recognisable way: a beautiful marketplace that matches nobody correctly, because it does not know
-what your industry means by the words in its own forms.
+**The screens are not the hard part.** Each twin so far started from an earlier twin's screens and
+reworked them in the market's words (recipe, track F). Sponsors routinely assume this is the
+expensive part and that the wiki is *"just uploading our documents."* Both are backwards, and a
+project that plans on that basis fails in a specific, recognisable way: a beautiful marketplace that
+matches nobody correctly, because it does not know what your industry means by the words in its own
+forms.
 
 > **A wiki is not a document dump.** It is a *curated, tagged, cross-referenced* body of knowledge
 > with provenance on every claim. The difference is not tidiness — it is whether a machine can use
@@ -78,6 +84,9 @@ your market's own schema or deal shape — watch profiles, your vocabulary gap l
 dimensions; or (c) it is a staging copy on its way somewhere else, like a story awaiting review. A
 cited fact true across the industry belongs upstream in the domain wiki, tagged to your market if
 it is transactional — not copied into your vault.
+
+What belongs in which is set out more fully, with the owner's rulings, in the
+[knowledge organization manual](knowledge-organization-manual.md), places 1 to 3.
 
 **You never edit the domain wiki directly.** It is pulled in as a read-only, pinned copy
 (`knowledge/wiki/`), advanced only when you deliberately choose to take a newer version. Your
@@ -134,19 +143,32 @@ attention, spread out. The software steps take an afternoon.
 | Need | Notes |
 |---|---|
 | **Python 3.12+** and **git** | Standard installs |
-| **[CommonContext](https://github.com/DeeperPoint/CommonContext)** | Open source (MIT). This is the curation engine |
+| **An LLM coding agent: Claude Code** | ⚠️ **A real dependency, not a convenience.** The wiki engine's workflows are *agent instructions*, not scripts. Without an agent that can read files and edit them, you are curating by hand. The engine is packaged as a Claude Code plugin; another agent can follow its skill files, by hand |
+| **The wiki engine** — the `deeperpoint-wiki` plugin | Open source (MIT), in the [MarketForge repository](../../plugins/deeperpoint-wiki/README.md). It interviews you for the charter, runs research scans, ingests, checks and answers questions. Install below |
+| **[CommonContext](https://github.com/DeeperPoint/CommonContext)** (later) | Open source (MIT). Converts your own documents to Markdown, and builds what the marketplace engines read from your wiki (§6.7) |
 | **An OpenRouter API key** | [openrouter.ai](https://openrouter.ai). One key does everything, including embeddings. Budget tens of dollars, not thousands |
-| **An LLM coding agent** — Claude Code or equivalent | ⚠️ **A real dependency, not a convenience.** The curation workflows (`/wiki-ingest`, `/wiki-lint`) are *agent instructions*, not scripts. Without an agent that can read files and edit them, you are curating by hand |
 | Docker (later, optional) | Only when you load the result into a running marketplace |
+
+In Claude Code:
+
+```
+/plugin marketplace add DeeperPoint/MarketForge
+/plugin install deeperpoint-wiki@marketforge
+```
+
+And, when you reach §6.4 or §6.7:
 
 ```bash
 git clone https://github.com/DeeperPoint/CommonContext.git
 cd CommonContext
 python3 -m venv .venv
-./.venv/bin/pip install pymupdf4llm markdownify beautifulsoup4 openpyxl \
-    openai tenacity pyyaml httpx python-dotenv
+./.venv/bin/pip install pymupdf4llm markdownify beautifulsoup4 openpyxl requests \
+    openai tenacity pyyaml pydantic jsonschema httpx python-dotenv
 printf 'OPENROUTER_API_KEY=sk-or-...\n' > .env
 ```
+
+`pip install -r requirements.txt` installs everything instead, including the OCR converter behind
+`--full` and the curation GUI. It is a much larger download.
 
 ### 2.1 Who does this, and for how long
 
@@ -197,7 +219,8 @@ no end.
 > actually worried about?
 
 That list is worth more than any document you will download, it exists nowhere else, and it is the
-direct input to §4. **Nobody but you can produce it.**
+direct input to §4. **Nobody but you can produce it.** The charter interview (§6.3) asks you for
+these cases first, one at a time, before anything else.
 
 ---
 
@@ -287,38 +310,73 @@ a marketplace is redistribution.
 | Ingest the issuing body's free landing page, FAQ or guidance | Ingest a purchased PDF |
 | Ingest a practitioner's public explanation | Ingest a members-only document |
 
-The curation tooling helps you here: story pages are summarised, never copied, **by design** — the
-workflow instructs the agent to write a summary and takeaways and to *"never copy-paste raw article
-text."* That rule is a licensing safeguard, not a style preference. **Do not override it.**
+The curation tooling helps you here: pages are summarised, never copied, **by design** — the ingest
+workflow tells the agent to *"summarize and quote sparingly; **never paste raw article, transcript
+or licensed standard text** — cite a paywalled standard and ingest the body's public explanation of
+it."* That rule is a licensing safeguard, not a style preference. **Do not override it.**
 
 Trade-press articles: same treatment. Summarise, cite, link.
+
+What your wiki does with a public document that carries a proprietary or confidentiality notice
+is a decision for your charter (recipe, stage 2, question 6), not a default.
 
 ---
 
 ## 6. Building it — the tooling
 
-> ### ⚠️ This section is behind the tooling (noted 2026-11-17)
->
-> The commands and folder names below were written before the wiki engine was packaged as one
-> plugin. The shape of the work is unchanged: convert, ingest with your approval, check, derive.
-> The command names have changed (the engine's skills are `/deeperpoint-wiki:ingest`, `:lint` and
-> `:query`), and page types are now set per wiki in `wiki.config.yaml`, not fixed at four. For the
-> current first steps, follow [`wiki-to-twin-recipe.md`](wiki-to-twin-recipe.md) stages 1 to 4.
-> This section will be rewritten against the engine at the guide's next revision.
+> **Rewritten 2026-11-29** against the wiki engine plugin and CommonContext `81826cb`, ClientSynth
+> `38d0d54` and Cosolvent `b5d1c79`. The wiki half (§§6.1 to 6.6) is in use in two wikis. The
+> hand-off to the marketplace engines (§§6.7 and 6.8) is partly built, and each step says what is
+> missing.
 
 ### 6.1 The shape
 
 ```
-  your documents          curation              the wiki             derivation
-  (PDFs, pages,     →   /wiki-ingest      →   wiki/pages/     →   ├─ vocabulary → schema
-   your own notes)       (agent, with           + index.md         └─ chunks → reference library
-                          your approval)
+  your documents       the wiki engine            the wiki           what the engines read
+  (PDFs, pages,   →    charter, scan,       →    wiki/pages/    →   ├─ reference chunks    → Cosolvent
+   your own notes)     ingest, lint               + index.md         ├─ generation contract → ClientSynth  (not yet connected)
+                       (agent, with your                             └─ domain schema       → marketplace.yaml
+                        approval)
 ```
 
-**You curate `inputs/`. Everything downstream is generated from it** — so a mistake is corrected by
-fixing the source and re-running, never by editing generated files.
+**You curate the wiki. Everything downstream is generated from it** — so a mistake is corrected by
+fixing the page and re-running, never by editing generated files.
 
-### 6.2 Convert your documents
+The order of the steps, and how long each took in the wikis built so far, is the
+[build recipe](wiki-to-twin-recipe.md), stages 0 to 6. This section is the tooling for them.
+
+### 6.2 Stand up the wiki
+
+A wiki is a git repository with `wiki.config.yaml` at its root and its pages under `wiki/pages/`,
+one folder per page type, beside `wiki/index.md` and `wiki/log.md`. **Page types are set per wiki**
+in `wiki.config.yaml`: the folders, each type's required fields and allowed values, the house rules
+the agent follows when it writes, and the commit mode. Nothing about your market is built into the
+engine. The recipe's stage 1 has the layout and a starting configuration.
+
+The ingest, lint and query skills act on the wiki you are standing in. Each announces the wiki it
+found before it does anything, and stops if it finds no `wiki.config.yaml`.
+
+### 6.3 The charter and the research (stages 0 and 4)
+
+```
+/deeperpoint-wiki:charter      # interviews you; writes CHARTER.md and RULINGS.md
+/deeperpoint-wiki:scan         # one research topic in, one intake note out, every quotation re-checked
+```
+
+**The charter** comes first: one page saying what the wiki is for, written before any page of the
+wiki. The skill drafts what it can from what already exists. It then asks you one question at a
+time, starting with deals that should have happened and did not (§3.3), and reads each answer back
+before recording it as a dated ruling in your words. Both skills are drafts under trial.
+
+**A scan** is one topic you have approved. A research agent reads public sources and writes an
+intake note: what it read and how deeply, exact quotations, evidence against as well as for, what
+it did not find, and a proposed ingest plan. A second agent fetches every source again and confirms
+each quotation word for word. Nothing reaches a page until you approve the plan.
+
+### 6.4 Convert your own documents (optional)
+
+Public sources come in through scans and ingest. For documents you hold yourself, CommonContext
+converts them to Markdown first:
 
 ```bash
 cd CommonContext
@@ -328,28 +386,32 @@ cd CommonContext
 .venv/bin/python convert_tabular.py inputs/rates.csv
 ```
 
-### 6.3 Ingest into the wiki — the step where your judgment goes in
+The converted files land in `CommonContext/outputs/`. Ingest them from there.
 
-With your LLM agent, in the wiki repository:
+### 6.5 Ingest — the step where your judgment goes in
+
+With your agent, in the wiki repository:
 
 ```
-/wiki-ingest outputs/as9100_guidance.md
-/wiki-ingest https://www.example.org/standards/guidance
+/deeperpoint-wiki:ingest https://www.example.org/standards/guidance
+/deeperpoint-wiki:ingest ../CommonContext/outputs/as9100_guidance.md
+/deeperpoint-wiki:ingest intake/2026-11-28-certification-costs.md      # a scan's intake note
 ```
 
-The agent classifies the document, plans which pages to create or update, and **shows you the plan
-and waits for approval before writing anything.** Read the plan. This is the review step, and it is
-where your expertise enters the system.
+The agent classifies the item by your wiki's own rules, plans which pages to create or update, and
+**shows you the plan and waits for approval before writing anything.** Read the plan. This is the
+review step, and it is where your expertise enters the system.
 
-It produces two kinds of page, and the distinction matters:
+The two page types every wiki so far has, and the distinction matters:
 
 - **Source pages** — reference documents: standards, regulations, specifications, guides
 - **Story pages** — narrative: a case study, a trade article, an account of how someone solved a
   problem. **This is where practitioner precedent belongs**, and where your routes will often
-  originate as leads
+  originate as leads. A story carries labels that say whether it happened, where it came from and
+  who is named (the recipe's story form), so an invented one is never mistaken for a case
 
-It then updates concept and entity pages with inline citations pointing at the exact lines it drew
-from, flags contradictions rather than silently overwriting, and appends to the change log.
+It then updates the related pages with citations pointing at the exact lines it drew from, records
+contradictions rather than silently overwriting, and appends to the change log.
 
 > **The index summary rule.** Every page gets a one-line summary in `index.md` describing **what the
 > page knows** — not where it came from. *"Guarding, emergency stops, lockout procedures and
@@ -358,35 +420,45 @@ from, flags contradictions rather than silently overwriting, and appends to the 
 > summary makes a good page invisible. **This is the single highest-leverage thing you can get
 > right.**
 
-### 6.4 Check it
-
-```bash
-python scripts/validate_wiki.py
-```
-
-Catches broken cross-references, malformed frontmatter, and filenames that are not
-`lower_snake_case`. Pages must sit in `concepts`, `entities`, `sources` or `stories`, and every page
-needs a `title` and a `type`.
-
-Then the judgment-level check with your agent:
+### 6.6 Check it, and ask it
 
 ```
-/wiki-lint
+/deeperpoint-wiki:lint
+/deeperpoint-wiki:query What does a first article inspection cost a small shop?
 ```
 
-which looks for contradictions, redundancy and drifting terminology across the wiki. **Run it
-periodically, not once** — contradictions appear as the wiki grows, and finding them is the whole
-point of keeping knowledge in one place.
+**Lint** runs the validator first: broken cross-references, malformed frontmatter, filenames that
+are not `lower_snake_case`, and the required fields and allowed values your `wiki.config.yaml` sets
+for each type. It fixes those and re-runs until they pass. It then reads a random batch of pages
+for contradictions, duplicate pages, missing links and orphans, shows you what it found, and waits
+for your approval before editing. **Run it periodically, not once** — contradictions appear as the
+wiki grows, and finding them is the whole point of keeping knowledge in one place.
 
-### 6.5 Derive the market configuration
+The validator on its own is `scripts/validate_wiki.py` in the plugin
+(`plugins/deeperpoint-wiki/scripts/` in the MarketForge repository). Run it with `--root` set to
+the wiki repository's root, never its `wiki/` folder.
+
+**Query** answers a question from the wiki with a citation for each claim, flags gaps and
+contradictions, and can file the answer back as a page.
+
+### 6.7 Hand the wiki to the engines — partly built
+
+The marketplace engines take wiki input since 2026-11-24, but not yet from a wiki built with the
+plugin, and not yet all the way to a running market. The recipe's stage 8 is not written; the twins
+built so far wrote their schemas by hand, and the second built its reference library with its own
+script. Three things are derived from your wiki:
+
+**The reference library** — what the marketplace may cite when it answers a participant.
 
 ```bash
 cd CommonContext
-.venv/bin/python build_from_inputs.py
+.venv/bin/python build_from_inputs.py --vertical <your-slug>
 ```
 
-Converts everything in `inputs/`, synthesises a domain schema to
-`schemas/generated_schema.yaml`, and embeds the documents to `generated_refs.jsonl`.
+This converts everything in `inputs/`, proposes a domain schema to `schemas/generated_schema.yaml`,
+and embeds the documents to `generated_refs.jsonl`. Each chunk taken from a wiki page carries the
+page's labels. The marketplace's public question-and-answer route leaves out what is labelled invented
+or generation-only; its other paths, including match stories and deal briefs, do not yet.
 
 | Flag | Use |
 |---|---|
@@ -394,23 +466,73 @@ Converts everything in `inputs/`, synthesises a domain schema to
 | `--skip-knowledge` | Schema only — faster while iterating |
 | `--keep-outputs` | Don't wipe previous conversions |
 | `--model NAME` | Choose the model |
+| `--schema-from-wiki` | Propose the schema from wiki pages rather than raw documents |
+| `--skip-wiki` | Skip CommonContext's own wiki step |
+| `--no-cache` | Recompute tagging and embedding at full price (normally only changed text is paid for) |
 
 > **Keep `inputs/` scoped to one market.** The schema is synthesised from *whatever is in there*.
 > Documents about an adjacent business will quietly widen your market's definition.
 
-### 6.6 Load it (when you have a marketplace running)
+> **⚠️ To make it actionable for your wiki:** `build_from_inputs.py` reads wiki pages only from
+> CommonContext's own `wiki/` folder, where its own ingest step writes them. It cannot yet read a
+> wiki built with the plugin. That needs an option to embed a pinned copy of your wiki as it is.
+> Your story labels also need mapping onto the engines' labels, or an invented story would be filed
+> as citable (common metadata guide, §3.4).
+
+**The generation contract** — what the synthetic population may contain.
+
+```bash
+.venv/bin/python wiki_compile.py --wiki <your wiki's pages> --vertical <your-slug>
+```
+
+This compiles pages of four types (vocabulary, rule, exemplar, axis) into
+`outputs/generation_contract.json`. It can read a wiki in another repository, and it fails loudly
+on a rule the population generator cannot apply.
+
+> **⚠️ To make it actionable:** no wiki has pages of these four types yet, and the plugin does not
+> define them. ClientSynth can read the contract but no run uses it. The full list is in
+> [`commoncontext-to-clientsynth.md`](../integration-contracts/commoncontext-to-clientsynth.md),
+> "To make it actionable".
+
+**The domain schema** — the fields participants fill in. `build_from_inputs.py` proposes one
+(above); a person edits it and owns it from then on. Cosolvent turns it into `marketplace.yaml`
+(§6.8).
+
+### 6.8 Load it (when you have a marketplace running)
+
+Cosolvent stands a twin up in one command:
 
 ```bash
 cd Cosolvent/backend
-POSTGRES_DSN='postgresql+asyncpg://postgres:postgres@localhost:15432/cosolvent' \
-  .venv/bin/python -m cli load-references \
-  ../../CommonContext/generated_refs.jsonl --vertical <your-slug>
+python -m cli provision-twin --domain-schema ../../CommonContext/schemas/generated_schema.yaml \
+    --config ../marketplace.yaml \
+    --references ../../CommonContext/generated_refs.jsonl \
+    --population population-signed.json
 ```
 
-⚠️ **Pass `POSTGRES_DSN` explicitly.** The CLI does not read the project `.env` and defaults to port
-5432, while the Docker stack publishes 15432. If you have any local Postgres, it will connect to the
-wrong server and report `database "cosolvent" does not exist` — which looks like a missing database
-and is actually a wrong port.
+It runs six stages in order: preflight, configure (`marketplace.yaml` from the schema), knowledge
+(the reference library), contract (the profile schemas a generator conforms to), population and
+precompute. `--dry-run` prints the plan; `--skip` and `--only` choose stages. To reload the
+reference library alone:
+
+```bash
+python -m cli load-references ../../CommonContext/generated_refs.jsonl --vertical <your-slug>
+```
+
+Reloading is an update: only chunks whose text changed are rewritten.
+
+⚠️ **Point the command at the right database.** It reads `.env` from the folder you run it in
+(`backend/`), not the repository root, and defaults to port 5432. The Docker stack publishes
+Postgres on 15432. If you have any local Postgres, the command will connect to the wrong server and
+report `database "cosolvent" does not exist` — which looks like a missing database and is actually
+a wrong port. Set `POSTGRES_DSN` explicitly:
+
+```bash
+POSTGRES_DSN='postgresql+asyncpg://postgres:postgres@localhost:15432/cosolvent' \
+  python -m cli load-references ...
+```
+
+The operator's reference for all of this is `Cosolvent/docs/operations-runbook.md`.
 
 ---
 
@@ -418,13 +540,17 @@ and is actually a wrong port.
 
 | Symptom | Cause |
 |---|---|
-| `validate_wiki.py` reports broken links | A page references one that was renamed or never created. Fix the link or create the page; the validator lists both ends |
+| The skill stops with "not inside a wiki" | No `wiki.config.yaml` between where you are and the repository root. Change into the wiki's folder |
+| The validator reports broken links | A page references one that was renamed or never created. Fix the link or create the page; the validator lists both ends |
 | Filename rejected | Slugs must be `lower_snake_case` — no capitals, spaces or hyphens |
+| A page fails on a missing field or a value not allowed | Your `wiki.config.yaml` requires it for that page type. Add it, or change the configuration if the rule is wrong |
 | Embedding step silently skipped | No API key found. Checked in the environment, `CommonContext/.env`, and `../Cosolvent/.env` |
-| `database "cosolvent" does not exist` | Wrong port. See §6.6 |
+| `database "cosolvent" does not exist` | Wrong port. See §6.8 |
 | Schema contains terms from a different business | Something unrelated is in `inputs/`. Scope it and re-run |
 | The AI answers from the wrong page | An index summary describes provenance instead of content. Rewrite it to say what the page knows |
-| Two pages disagree | Expected as the wiki grows. `/wiki-lint` finds them; the ingestion workflow flags them rather than overwriting. **A recorded contradiction is a finding, not a defect** |
+| An answer never cites a page you know is there | The page is labelled, or read, as invented or as generation material, and the public question-and-answer route leaves those out. Check its labels |
+| `wiki_compile.py` fails on a rule page | Its rule type is not one the population generator applies. Use `dependency`, `exclusion`, `conditional_enum` or `range_constraint` |
+| Two pages disagree | Expected as the wiki grows. Lint finds them; ingest records them rather than overwriting. **A recorded contradiction is a finding, not a defect** |
 | A route you recorded turns out wrong | Mark it `refuted` and leave the record. A refuted route is useful knowledge; a deleted one gets rediscovered |
 
 ---
@@ -456,8 +582,8 @@ Most of this guide is mechanical. Five things are not, and no tooling substitute
 2. **The list of where deals die** (§3.3) — it exists nowhere else
 3. **Judging whether a route is real** — and saying `unconfirmed` when you are not sure
 4. **Catching plausible nonsense** — an AI-assembled page can be fluent, well-cited and wrong in a
-   way only a practitioner notices. **The approval step in `/wiki-ingest` is where you catch it.
-   Do not approve plans you have not read**
+   way only a practitioner notices. **The approval step in ingest is where you catch it. Do not
+   approve plans you have not read**
 5. **Knowing what your industry does not write down** — the working knowledge that never made it
    into a document. That is the most valuable thing you own, and the only route into the system is
    for you to write it
@@ -484,7 +610,7 @@ stranger:
 | **A step that was ambiguous** | Ambiguity is invisible to the author and fatal to a self-serve reader |
 | **A step that was silently skipped** because the team already knew something | This is the **largest** category, and the hardest to see from inside |
 | **A judgment made with no rule to point at** | Either a missing rule, or an admission it is irreducibly expert |
-| **Time actually spent per phase** | §2 claims "weeks of expert attention." One data point exists; three would make it a number |
+| **Time actually spent per stage** | §2 claims "weeks of expert attention." The [build estimate](../reference/twin-build-estimate.md) now gives ranges per stage from the wikis built so far; actual hours are not yet recorded |
 | **Anything the tooling could not do** | Separates a documentation gap from a product gap |
 
 This mirrors the instrumentation already required of twin #2 — *record per file whether a thing was
@@ -495,9 +621,9 @@ to the method rather than the code.
 
 | Twin | Contributes | Because |
 |---|---|---|
-| **#1 · Mfg Capacity** | The **baseline method**, and the first honest measure of route coverage | Already built. Its wiki has vocabulary and reference and **no routes at all** — §4 is currently an untested hypothesis |
-| **#2 · a second, unrelated domain** | **What generalises.** Whatever both twins independently needed is method; whatever they did differently was this domain's policy wearing method's clothes | The rule of two. A second domain is the first real test |
-| **#3 · a third domain** | **Whether the guide works.** Built by someone following the extraction rather than the original | The only way to find out if the method is real |
+| **#1 · Mfg Capacity** | The **baseline method**, and the first honest measure of route coverage | Built. When this guide was written its wiki had vocabulary and reference and **no routes at all** — §4 was an untested hypothesis. It now pins the manufacturing wiki, built by the recipe; route records still have no home in the engines (roadmap S0-11) |
+| **#2 · Trades job matching** | **What generalises.** Whatever both twins independently needed is method; whatever they did differently was this domain's policy wearing method's clothes | Built from 2026-10-26, in a domain unlike the first, and without CommonContext or ClientSynth. Its instrumentation log records what it changed. **This guide has not yet been revised against it** |
+| **#3 · a third domain** | **Whether the guide works.** Built by someone following the recipe rather than the original | The only way to find out if the method is real |
 
 ### The passing grade
 
@@ -519,15 +645,24 @@ the previous version got wrong, so the document accumulates evidence rather than
 
 ---
 
-## 11. Deferred option — the version of this guide that interviews you
+## 11. The version of this guide that interviews you — taken up in part
 
 > **Ruling, 2026-09-06:** *Whether this guide could be executed by AI agents that ask
 > questions, probe for answers and build the wiki structure. **Not being built now** — recorded so it
 > stays a live option rather than one lost by accident.*
 
+> **Since then (2026-11-26 to 29):** part of it was built, as the wiki engine's **charter skill**
+> (§6.3). It was tried on the manufacturing wiki over two sittings and is published as a draft
+> under trial. It interviews the sponsor one question at a time. It starts from cases (a deal that
+> should have happened and did not), reads each answer back, and records it as a dated ruling in
+> the sponsor's own words. Its questions are enumerated in a question bank beside the skill. It
+> covers the charter and §3.3. It does not yet walk §4 Step 1 requirement by requirement. The rest
+> of this section is kept as the reasoning behind it, with notes where the built skill departs from
+> it.
+
 ### It is not "automate the guide", and the distinction decides its value
 
-Automating the **document** half would be low value: `/wiki-ingest` already does it. The target worth
+Automating the **document** half would be low value: ingest already does it. The target worth
 aiming at is the half documents cannot reach — **§9 items 2 and 5**: *where deals die*, and *what your
 industry never wrote down.* Those exist only in a practitioner's head, and this guide's current
 mechanism for extracting them is **"sit down and write it"** — which is the weakest instruction in the
@@ -541,12 +676,13 @@ automated.** That is the strongest argument for it, and the reason to keep the o
 | Piece | Already there |
 |---|---|
 | A structured intake questionnaire | [`thin-market-demo-playbook.md`](../specs/thin-market-demo-playbook.md) §3 — 12 questions, and already how a new market starts |
-| A dialogue turn, not a batch job | `/wiki-ingest` already plans, shows, and **waits for approval** |
-| Semantic audit over the corpus | `/wiki-lint` already finds contradictions and term drift |
+| A dialogue turn, not a batch job | Ingest already plans, shows, and **waits for approval** |
+| Semantic audit over the corpus | Lint already finds contradictions and term drift |
 | **A model of what is still missing** | §1's four measures. Adaptive probing needs to know what to ask next, and that is exactly what a completeness model provides |
 
-The gap is not capability. It is that nothing currently **conducts** the questionnaire — it is filled
-in by someone who already knows the answers matter.
+The gap was not capability. It was that nothing **conducted** the questionnaire — it was filled in
+by someone who already knew the answers mattered. The charter skill now conducts the charter's
+questions.
 
 ### ⚠️ The risk that is specific to elicitation, and it is worse than hallucination
 
@@ -566,6 +702,14 @@ Two mitigations to design in from the start, not to retrofit:
   admits it (§4, `practitioner_knowledge`), but it must be **marked, never laundered** into looking
   like a cited fact.
 
+**How the charter skill departs from these.** It does offer guesses: drafted proposals, each marked
+as a proposal, for the sponsor to strike, correct or add to. It guards in a different way. A guess
+becomes a ruling only when the sponsor confirms it in their own words, never because they did not
+object. A conclusion the skill draws from a case is read back and confirmed a second time. Rulings
+are kept in a rulings log, dated, with their status (ruled, default accepted, open, gap, referred),
+rather than as a provenance class on wiki pages. Whether that guard is enough is a question for the
+skill's trial.
+
 ### ⚠️ In some domains this is human-participant research
 
 Interviewing knowledge holders is not a technical act. For a domain under community data
@@ -581,17 +725,18 @@ avoidable at no cost today:
 |---|---|---|
 | Modelling provenance as *"which document did this come from"* | Elicited knowledge has nowhere to sit. Frontmatter's `sources:` is document-shaped today | Treating `sources:` as **one kind of authority among several**. Never *require* a document |
 | Computing completeness only from documents | Elicited knowledge would count as a permanent gap, so the agent's own output would score as failure | Defining "backed" as **has admissible provenance of any kind** |
-| Writing this guide's questions only as prose | Nothing is addressable, so nothing can execute it | **Enumerating the questions.** Costs nothing, and a numbered question set is better for a human reader too |
+| Writing this guide's questions only as prose | Nothing is addressable, so nothing can execute it | **Enumerating the questions.** Done for the charter, in the charter skill's question bank; not yet for §4 Step 1 |
 | Letting the descriptor and this guide drift apart | Two question sets, neither executable | Converging them at each revision |
 
-**The third is the one to act on**, and it belongs in the next revision under §10: turn §3.3 and §4
-Step 1 from exhortation into an explicit, numbered question set. That improves the guide for its
-current human audience *and* leaves it executable later — which is the definition of a free option.
+**The third was the one to act on.** §3.3's question is now the charter skill's first. §4 Step 1
+is still exhortation: it belongs in the next revision under §10, as a numbered set of questions to
+ask of each hard requirement, so that the same skill, or a second sitting of it, can walk them.
 
 ### When to revisit
 
-**After twin #3**, when this guide has been revised twice and the question set has stopped moving.
-Building an interviewer against a questionnaire that is still changing means building it twice.
+The 2026-09-06 ruling said after twin #3, when the question set had stopped moving. The charter
+skill was built earlier than that, on the manufacturing wiki. Its question bank will move as it is
+tried in other markets, and the skill records where it fails for that reason.
 
 The option is worth most in exactly the case adoption depends on: **a sponsor who is remote,
 time-poor, and cannot be sat down in a room.** That is the same constraint the self-serve posture
@@ -601,9 +746,15 @@ already assumes, which is why this is a natural extension rather than a new dire
 
 ## See also
 
+- [`wiki-to-twin-recipe.md`](wiki-to-twin-recipe.md) — the build recipe: the stages in order, with what each produced in the wikis built so far
+- [`knowledge-organization-manual.md`](knowledge-organization-manual.md) — where each kind of knowledge lives (the domain wiki, a market wiki, profiles, deals), and the labels that travel with it
+- [`common-metadata-guide.md`](common-metadata-guide.md) — keeping your vocabulary identical across the three engines
+- [`../integration-contracts/commoncontext-to-clientsynth.md`](../integration-contracts/commoncontext-to-clientsynth.md) — how wiki pages become what the synthetic population may contain, and what is still to build
+- [The wiki engine's README](../../plugins/deeperpoint-wiki/README.md) — the plugin: install, skills, configuration
 - [`../process/alternative-route-acquisition.md`](../process/alternative-route-acquisition.md) — the fuller method behind §4, written for the platform side
 - [`../specs/evidence-relevance-tiers.md`](../specs/evidence-relevance-tiers.md) — how the platform grades evidence, and why trade press is quarantined from authoritative reference
 - The Mode 1 and Mode 2 admin manuals — standing up the marketplace once the wiki exists. Not yet published; they will follow once corrected
 - [`../reference/deployment-requirements.md`](../reference/deployment-requirements.md) — what a host needs
-- [`HOW-TO-USE.md`](https://github.com/DeeperPoint/CommonContext/blob/main/HOW-TO-USE.md) in `DeeperPoint/CommonContext` — the tool reference this guide draws on
+- `Cosolvent/docs/operations-runbook.md` — provisioning, loading and verifying a running instance
+- [`HOW-TO-USE.md`](https://github.com/DeeperPoint/CommonContext/blob/main/HOW-TO-USE.md) in `DeeperPoint/CommonContext` — CommonContext's tool reference. Its text dates from June 2026, before the wiki compiler and the page labels; §6.7 here is more current
 - [`recipe.md`](https://github.com/DeeperPoint/CommonContext/blob/main/recipe.md) in `DeeperPoint/CommonContext` — the earlier grain-specific draft this supersedes for sponsor-facing use
