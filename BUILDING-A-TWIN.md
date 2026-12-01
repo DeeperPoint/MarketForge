@@ -63,9 +63,8 @@ new market's answers into an estimate of scope, skills, hours, the order of the 
 
 ## 1. If you read only five
 
-1. **[The overview](docs/overview/index.html).**
-   What a thin market is, the three engines, the workflow. Written for someone who has never seen
-   this.
+1. **[The README](README.md).** The map of the journey from an idea to a running twin: what each
+   stage is for, how it is done and what is missing. Written for someone who has never seen this.
 2. **[The build recipe](framework/manuals/wiki-to-twin-recipe.md).** The procedure, stage by stage,
    each stage with its state.
 3. **[The knowledge organization manual](framework/manuals/knowledge-organization-manual.md).** Where
@@ -93,7 +92,7 @@ hand, or not written. Each document's state is its own status.
 - **[The thin-market demo playbook](framework/specs/thin-market-demo-playbook.md), §§1–3.**
   Both · canonical.
   The four suppression mechanisms every screen must dramatize, and the twelve intake questions.
-- **[The topic descriptor template](verticals/_template/topic_descriptor.yaml).**
+- **[The topic descriptor template](framework/reference/topic_descriptor.yaml).**
   Sponsor · template.
   **The intake form.** Started here, finished from the wiki.
 - **[The knowledge organization manual](framework/manuals/knowledge-organization-manual.md), §3.**
@@ -338,7 +337,8 @@ The suite is written against the engines as they are, and it marks its own gaps 
   a builder, the **sharing boundary**: what is shared is the engines and this recipe; the domain
   wikis, the synthetic populations and each twin's market layer are not. An adopter brings their own.
 - **Per-twin planning:** implementation plans, prospectus, alignment reviews, competitive analysis.
-  Instances, not method. `verticals/_template/` is the empty form for a new market.
+  Instances, not method. They belong in the market's own repositories: one for its wiki and one for
+  its twin, or, for a simple market, the twin's alone, with the wiki inside it.
 - **Live investigations.** Dated working papers whose findings no canon document has absorbed yet.
   Open agenda, not instruction.
 - **Superseded material.** Archived documents. Nothing in them is current.

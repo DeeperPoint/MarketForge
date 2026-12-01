@@ -79,7 +79,7 @@ The [build recipe](framework/manuals/wiki-to-twin-recipe.md) is the procedure fo
 - **How.** [Recipe, stage I](framework/manuals/wiki-to-twin-recipe.md#stage-i--idea) ·
   [knowledge organization manual](framework/manuals/knowledge-organization-manual.md), section 3 ·
   the intake form,
-  [`topic_descriptor.yaml`](verticals/_template/topic_descriptor.yaml).
+  [`topic_descriptor.yaml`](framework/reference/topic_descriptor.yaml).
 - **Missing.** A repeatable tool. The tools used to test an idea are not public.
 
 ### 0 · Charter
