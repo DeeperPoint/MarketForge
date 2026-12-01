@@ -3,7 +3,7 @@ title: Twin Build Estimate — Scope, Skills, Hours and Schedule
 status: draft
 category: reference
 owner: Mustafa Uzumeri
-updated: '2026-11-29'
+updated: '2026-12-01'
 summary: 'How to estimate what it takes to stand up a digital twin: the questions
   to answer, the roles and skills, a task catalogue keyed to the build recipe''s stages
   with hours by role, the order the tasks must run in, how to turn hours into a schedule
@@ -34,8 +34,10 @@ chart. An agent can follow it from start to finish; so can a person with a sprea
 >   against a build;
 > - **guess**: this guide's own estimate from how the worked examples went, not timed.
 >
-> Treat every total as a range for planning, never as a quotation. Section 7 says how actual hours
-> are recorded so that the next estimate is better.
+> Treat every total as a range for planning, never as a quotation. Totals are given to the nearest
+> 100 hours, because the figures are no better than that. The hours for each task are left as they
+> are, so that a schedule can be built from them. Section 7 says how actual hours are recorded so
+> that the next estimate is better.
 
 ---
 
@@ -115,8 +117,8 @@ first. **Basis** says where the figure comes from.
   I.1. Basis: guess.
 - **I.6 Decision to build.** Sponsor 1 h. Needs I.3, I.5. Basis: guess.
 
-The roadmap gives its market-description phase 8–16 hours at tier 2; the stage's tasks sum to about
-10–21.
+The roadmap gives its market-description phase 8–16 hours at tier 2; the stage's tasks sum to
+somewhat more.
 
 ### Stages 0 to 6 · The wikis
 
@@ -149,9 +151,9 @@ The roadmap gives its market-description phase 8–16 hours at tier 2; the stage
   Basis: measured as "about a week" in the first example, with $4 of model cost for model selection.
 
 The roadmap gives knowledge curation 24–48 hours at tier 2, assuming the documents exist. This
-guide's tasks for a new general wiki sum to roughly 55–205 developer hours and 15–50 sponsor hours,
-most of it in the scans. The difference is the research discipline the roadmap did not foresee: one
-scan, one note, a quotation check and a decision for each topic.
+guide's tasks for a new general wiki sum to roughly 100 to 200 developer hours and under 100 sponsor
+hours, most of it in the scans. The difference is the research discipline the roadmap did not
+foresee: one scan, one note, a quotation check and a decision for each topic.
 
 ### Stage 7 · Pin, and the market wiki
 
@@ -187,8 +189,8 @@ end has been timed:** both twins built theirs without recording hours.
   sponsor 2–4 h; reviewer of the screens 2–4 h; domain reviewer 1–2 h. Needs F.5. Basis: guess; the
   second twin went through several rounds of this, untimed.
 
-The track sums to about 41–110 developer hours for a fork of static screens, and about 61–162 for the
-live application, against the roadmap's 80–200 for vertical-specific screens.
+The track comes to about 100 developer hours or less for a fork of static screens, and about 100 to
+200 for the live application, against the roadmap's 80–200 for vertical-specific screens.
 
 ### Stage 9 · Assemble and deploy
 
@@ -238,9 +240,11 @@ Add the stages along the order above, overlapping where the order allows.
 **The Gantt chart.** Write it as a Mermaid `gantt` block, one bar per task or batch, each bar
 `after` the task it needs, with a nominal start date. Section 8 has an example.
 
-**What to report.** One line per role (hours, low to high), the elapsed weeks (low to high), the
-critical path in one sentence, the skills needed, the Gantt chart, and the assumptions, each marked
-measured, roadmap or guess.
+**What to report.** One line per role with its total hours, low to high; the elapsed weeks (low to
+high); the critical path in one sentence; the skills needed; the Gantt chart; and the assumptions,
+each marked measured, roadmap or guess. **Round each total to the nearest 100 hours,** and write
+"under 100" where that is all that can be said. Work out the schedule from the task hours before
+rounding.
 
 ## 7. Recording actual hours
 
@@ -261,7 +265,8 @@ grade; Mode 1 only, with the screens forked from an earlier twin's static front 
 marketmap; the documents are found by the scans; sponsor 4 hours a week, answering within a week;
 developer 20 hours a week, doing the front end as well; first twin on the toolchain.
 
-**Hours** (middle of each range, before the experience factor):
+**Hours** (middle of each range, before the experience factor; the stages are shown as worked, the
+total is rounded):
 
 - **Stage I:** sponsor 7, developer 6.
 - **Stages 0 to 6, with 9 scans in 3 batches, one lint and no publish:** sponsor 20, developer 65.
@@ -270,12 +275,12 @@ developer 20 hours a week, doing the front end as well; first twin on the toolch
 - **Stage 7:** developer 2.
 - **Stage 8:** sponsor 7, developer 22, domain reviewer 3.
 - **Stage 9:** sponsor 3, developer 3, operator 6.
-- **Total:** sponsor about 45, developer about 175, operator 6, domain reviewer about 5, reviewer of
-  the screens 3. At the ranges' ends, sponsor 30–58 and developer 105–242.
+- **Total:** developer about 200 (100 to 200 at the ranges' ends); sponsor, operator, domain
+  reviewer and reviewer of the screens each under 100.
 
-**Schedule.** The developer's 175 hours take about 9 weeks at 20 a week, and fit only because F.1 to
-F.3 use the developer's slack while scan notes wait for the sponsor. The sponsor's 45 take about 11
-weeks at 4 a week, and three batches at a week's turnaround each sit on the critical path. After the
+**Schedule.** The developer's hours take about 9 weeks at 20 a week, and fit only because F.1 to F.3
+use the developer's slack while scan notes wait for the sponsor. The sponsor's take about 11 weeks at
+4 a week, and three batches at a week's turnaround each sit on the critical path. After the
 population, the front end's wiring, test and readings add about two weeks to the tail. The estimate
 is therefore **about 12 to 15 weeks: sponsor-bound through the wiki, then bound by the front end's
 test and readings.** Doubling the sponsor's time, or a same-day turnaround on notes, shortens the

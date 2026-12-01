@@ -193,8 +193,8 @@ However a twin is put together, these must hold. Not all of them are enforced ye
 
 | Rule | What enforces it today |
 |---|---|
-| A person can see that synthetic material is synthetic, on every screen and download | Machine-readable marks, checked when a population is loaded. **ClientSynth's PDFs carry no visible mark**, so the screens and downloads must add it |
-| Synthetic and real participants are never mixed | ClientSynth's licence, and Cosolvent's admission by mode. **One ClientSynth export mode writes records without the mark**, so the licence is the safeguard there |
+| A person can see that synthetic material is synthetic, on every screen and download | Machine-readable marks, checked when a population is loaded. **ClientSynth marks only its population export, in demo mode.** Its other exports, live streaming, PDFs and images carry no mark on their contents, so the screens and downloads must add it |
+| Synthetic and real participants are never mixed | ClientSynth's licence, and Cosolvent's admission by mode. **ClientSynth's production export mode and live streaming write records without the mark, and Cosolvent's production mode refuses only marked records**, so the licence is the safeguard there |
 | Nothing identifying is shown before both sides opt in | The engine limits fields by viewer and seals a deal counterparty until opt-in. Whether every path is covered has not been checked |
 | The screens decide no match and no gate; the server does | Convention |
 | An invented story is never evidence or precedent | A wiki labelling rule. **Most of the engine's participant paths do not yet filter such material** ([developer notice](notices/2026-11-30-developer-notice.md)) |
