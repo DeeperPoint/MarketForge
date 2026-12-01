@@ -20,7 +20,6 @@ framework/
   integration-contracts/  the fixed interfaces between the three engines
 notices/                  gaps found between the method and the engines, for their developers
 demo-ui/                  a small reference front end for the engine
-docs/overview/            an introduction for a first-time reader
 plugins/deeperpoint-wiki/ the wiki engine, installed as a Claude Code plugin from this repository
 automation/src/docs/      the tooling that keeps framework/ organised
 ```

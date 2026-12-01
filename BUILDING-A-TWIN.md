@@ -63,9 +63,8 @@ new market's answers into an estimate of scope, skills, hours, the order of the 
 
 ## 1. If you read only five
 
-1. **[The overview](docs/overview/index.html).**
-   What a thin market is, the three engines, the workflow. Written for someone who has never seen
-   this.
+1. **[The README](README.md).** The map of the journey from an idea to a running twin: what each
+   stage is for, how it is done and what is missing. Written for someone who has never seen this.
 2. **[The build recipe](framework/manuals/wiki-to-twin-recipe.md).** The procedure, stage by stage,
    each stage with its state.
 3. **[The knowledge organization manual](framework/manuals/knowledge-organization-manual.md).** Where
