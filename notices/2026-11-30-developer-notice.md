@@ -2,8 +2,8 @@
 
 # Developer notice: what the engines need before wiki knowledge reaches a participant
 
-**Date:** 2026-11-30. **For:** whoever is working on CommonContext, ClientSynth and Cosolvent.
-**Please look first at:** section 1.
+**Date:** 2026-11-30. **About:** CommonContext, ClientSynth and Cosolvent. **Revised 2026-12-01:**
+written as findings only; nothing about the code changed.
 
 The 2026-11-24 changes built the generation contract, the page labels and hybrid retrieval. This notice
 is about connecting them, and about one gap found while checking.
@@ -13,7 +13,7 @@ ClientSynth `38d0d54`, Cosolvent `b5d1c79`. Nothing was run except the label der
 
 ---
 
-## 1. Most participant paths skip the safety filter (Cosolvent, roadmap S0-13)
+## 1. Most participant paths skip the safety filter (Cosolvent)
 
 `PARTICIPANT_SAFE_FILTERS` (`backend/app/modules/knowledge/service.py`) is applied in `ask()` only.
 `search_reference_library` applies no filter of its own.
@@ -30,18 +30,15 @@ So any chunk labelled `demo_invented` or `generation` that is in a library can r
 including as market context in a deal document. Whether any running deployment holds such chunks has
 not been checked.
 
-**Suggested fix:** apply the filter inside `search_reference_library` by default, make curator tools
-opt out explicitly, and add a test for each path above. You know the callers better; another way of
-closing it is fine.
-
-S0-13 is a Stage 0 exit condition.
+**What a fix has to do:** every path above that serves a participant applies the filter, with a test
+for each. Applying it inside `search_reference_library` by default, with curator tools opting out
+explicitly, is one way.
 
 ---
 
-## 2. Roadmap S0-3 has been restated (ClientSynth)
+## 2. Generating a population from a contract (ClientSynth)
 
-S0-3 is no longer the flattening adapter. It stays open as a Stage 0 exit condition, and all of it is
-now ClientSynth work. Done means:
+Three things are needed before a generation run is driven by a generation contract:
 
 1. **A generation run takes a generation contract and applies it, showing its warnings.** Today
    `loadGenerationContract` and `applyContract` are called only from tests.
@@ -59,8 +56,7 @@ what the generator sees.
 
 It follows from item 3 that a marketplace is configured before its population is generated.
 
-Also open, outside S0-3: `examplesFor` has no caller, and a population does not record which contract
-it came from.
+Also open: `examplesFor` has no caller, and a population does not record which contract it came from.
 
 ---
 
@@ -79,7 +75,7 @@ manufacturing wiki: all 17 story pages derive `evidence_class: interpretive` and
 the six imagined ones included. `reality`, the field that says whether a story happened, is not carried
 onto chunks.
 
-**Decided by the owner:**
+**What has to hold:**
 
 - The two lists stay separate. A mapping is applied when pages are embedded.
 - `reality` is carried onto each chunk. Cosolvent's loader already keeps extra metadata keys.
@@ -87,52 +83,36 @@ onto chunks.
   `composite`, `imagined` and `speculative`, and treats a missing or new value as invented. It does
   not apply to pages of other types, which have no `reality`.
 
-**Not decided:** how the plugin's other grades map for real material. Please propose a mapping.
+How the plugin's other grades map for real material is not yet settled.
 
-### 3.3 Showing invented stories (Cosolvent, after 1 and 3.2)
+### 3.3 Showing invented stories (Cosolvent)
 
 In question answering, an invented story is shown as a labelled illustration and is never evidence for
 a claim. It stays out of match stories and Deal Briefs. Other `demo_invented` and `generation` material
-stays excluded.
+stays excluded. This depends on sections 1 and 3.2.
 
-This changes part of the 2026-11-24 design, which leaves demo-invented material out altogether. If you
-see a problem with it, please say so before building.
+This changes part of the 2026-11-24 design, which leaves demo-invented material out altogether.
 
 ---
 
 ## 4. One new check
 
-The owner has decided that a check should fail when the domain schema's `allowed_values` (which reach
-`marketplace.yaml`) differ from the wiki's vocabulary pages (which reach the generation contract).
-Neither list is generated from the other. Where the check lives is open. One candidate is beside
-`wiki_compile.py` in CommonContext, which already has `--check`. Please say where you would put it.
+A check should fail when the domain schema's `allowed_values` (which reach `marketplace.yaml`) differ
+from the wiki's vocabulary pages (which reach the generation contract). Neither list is generated from
+the other. Where the check lives is open; one candidate is beside `wiki_compile.py` in CommonContext,
+which already has `--check`.
 
 ---
 
-## 5. Order
-
-1. Section 1, the filter (S0-13).
-2. Section 2, S0-3. It does not depend on section 3.
-3. Section 3.2 before, or together with, 3.1, so that an outside wiki never arrives with its imagined
-   stories labelled as ordinary reference.
-4. Section 3.3.
-5. Section 4, whenever it fits.
-
----
-
-## For information
+## Related
 
 The pages that guide population generation (`vocabulary`, `rule`, `exemplar`, `axis`) will live in each
-twin's own market wiki. Adding the four types to the wiki plugin is the owner's side. No change is
-needed in the compiler: `wiki_compile.py --wiki <folder>` already reads such a folder and skips other
-page types.
+twin's own market wiki. No change is needed in the compiler: `wiki_compile.py --wiki <folder>` already
+reads such a folder and skips other page types.
 
 ## Where the detail is
 
 - [CommonContext → ClientSynth contract](../framework/integration-contracts/commoncontext-to-clientsynth.md), "To make it actionable"
 - [Implementation status](../framework/integration-contracts/IMPLEMENTATION-STATUS.md)
 - [Common metadata guide](../framework/manuals/common-metadata-guide.md), §3.4 and §7
-- Items marked S0-3 and S0-13 are on the programme roadmap, which is not published
 - [Story form](../framework/manuals/story-form.md), the rules for invented stories
-
-Questions go to the owner.
