@@ -5,6 +5,9 @@
 Gaps found by comparing the method with the engines, written for whoever is working on CommonContext,
 ClientSynth and Cosolvent. Newest first.
 
+**To be told of a new notice,** open the [MarketForge repository](https://github.com/DeeperPoint/MarketForge)
+and choose **Watch → Custom → Releases**. Each notice is announced by a release.
+
 | Date | Notice | Look first at |
 |---|---|---|
 | 2026-11-30 | [What the engines need before wiki knowledge reaches a participant](2026-11-30-developer-notice.md) | The safety filter, section 1 |
