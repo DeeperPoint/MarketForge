@@ -90,10 +90,11 @@ knowledge:
   tier: T1
   anchor_documents: []     # 3–5 real reference documents
 
-# ── Domain champion — the adoption gate ───────────────────────────────────────
-# "A twin without a domain champion is worse than no twin." Without one you do not get
-# a bad market, you get a PLAUSIBLE-LOOKING one, which is worse because nobody can tell.
+# ── Domain champion (optional) ────────────────────────────────────────────────
+# A domain expert who can tell whether what the twin produces is true. Without one you
+# risk a PLAUSIBLE-LOOKING market, which is worse than a bad one because nobody can
+# tell. Not a gate (2026-12-01): a twin is not held back for want of one.
 domain_champion:
-  name:                    # ⚠️ unfilled means not ready to build
+  name:
   affiliation:
   expertise:

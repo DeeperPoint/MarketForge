@@ -214,7 +214,7 @@ sponsor's own words.
    register), the doors (the kinds of people who will bring questions), and what the wiki is
    **not**. For a market wiki, answer the twelve intake questions in
    [the playbook](../specs/thin-market-demo-playbook.md) section 3 as far as you can; a
-   draft of [`topic_descriptor.yaml`](../../verticals/_template/topic_descriptor.yaml) holds them.
+   draft of [`topic_descriptor.yaml`](../reference/topic_descriptor.yaml) holds them.
 5. **Second sitting, after the first research batch: the decisions,** each offered with a default
    (scope, place, growth, depth, grade, stories, naming real parties, outside readers, review,
    documents carrying a notice), then the housekeeping defaults in one go. In the second example

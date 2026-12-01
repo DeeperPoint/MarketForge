@@ -71,7 +71,7 @@ correct side of the "don't push to shared repos without asking" rule.
 
 | Rung | Where | Holds | Gate to enter |
 |---|---|---|---|
-| **L0 — explore** | the twin's own repository (+ forks/clones); `verticals/<v>/` showroom | everything, specific, throwaway | just build it |
+| **L0 — explore** | the market's own repositories, its twin's and its wiki's (+ forks/clones) | everything, specific, throwaway | just build it |
 | **L1 — stage** | `MarketForge/framework/` (this dir) | cross-vertical *candidates*, proven in **1** vertical | rule of **one** + mechanism-shaped |
 | **L2 — core (shared engines)** | `integration-contracts/` + CommonContext / ClientSynth / Cosolvent | general mechanisms only, config-driven | rule of **two** + config-not-code + **ask** (shared repos) |
 

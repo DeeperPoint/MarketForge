@@ -126,7 +126,7 @@ The generalization claim of this playbook: **everything below the line is built 
 
 ## 3. The topic descriptor — the intake form for a new market topic
 
-A new demo starts by answering ~12 questions in a single YAML file ([`topic_descriptor.yaml`](../../verticals/_template/topic_descriptor.yaml), in `verticals/_template/`). Everything downstream is derived from it. Drafting one should take an afternoon, not a workshop:
+A new demo starts by answering ~12 questions in a single YAML file ([`topic_descriptor.yaml`](../reference/topic_descriptor.yaml), in `framework/reference/`). Everything downstream is derived from it. Drafting one should take an afternoon, not a workshop:
 
 1. **Anchor story** — which narrative (existing blog post, or one written first) is this demo the staging of? *If no story exists, write it before any schema work — the capacity-exchange sequence (story → prospectus → schema → alignment review) is the proven order.*
 2. **Who hides what, and why?** (map to the four suppression mechanisms in §1.1 — at least one must be load-bearing)
@@ -168,7 +168,7 @@ Once the template assets exist (Wave 1, §7), a new topic proceeds:
 
 | Step | Action | Reuses | Per-topic effort |
 |---|---|---|---|
-| 0 | Write/choose the **anchor story**; fill `topic_descriptor.yaml` | series style; `_template` | 1–2 days |
+| 0 | Write/choose the **anchor story**; fill `topic_descriptor.yaml` | series style; the intake form | 1–2 days |
 | 1 | Assemble the **T1 knowledge pack** (ingest 3–5 documents; escape hatches for each hard gate) | CommonContext converters; the manufacturing wiki's conventions | 2–4 days |
 | 2 | Run **wiki→schema/vocab exporter**; hand-tune via `overrides.yaml`; tag provenance | exporter (shared); capacity schema as structural example | 2–3 days |
 | 3 | **Population**: `clientsynth_import.yaml` + `population_spec.yaml` (counts, distributions, controlled incompleteness, dual-rep fields, facilitator roster) → generate → **watermark** | ClientSynth; watermark spec verbatim | 2–3 days |
@@ -214,7 +214,7 @@ The BYOK progression in the demo-mode spec (Mode 2 → Mode 3 = `DEMO_MODE` env 
 
 The capacity-exchange build order (exporter → ClientSynth → watermark → ingest → precompute → FE) is unchanged; the additional work is **extracting the reusable layer as each step completes**:
 
-1. **`topic_descriptor.yaml` format + expanded `verticals/_template/`** (this repo) — descriptor, wiki-lite pack skeleton, alignment-review checklist. *Small; can start immediately.*
+1. **`topic_descriptor.yaml` format** (this repo) — *done; it is in `framework/reference/`.* The expanded per-topic template once planned beside it (a wiki-lite pack skeleton and an alignment-review checklist) was dropped on 2026-12-01: each market has its own repositories, and no template folder is kept here.
 2. **Wiki→schema/vocab exporter** (CommonContext fork) — must accept T1 packs, not just full wikis. *Already build-ticket #1 for capacity-exchange; add the tier requirement now, free.*
 3. **Generic 7-screen FE template** — the capacity-exchange FE fork, with topic content isolated into design tokens + copy files + the cache JSON contract. *The main new engineering; do it as the capacity-exchange FE is built, not after.*
 4. **Watermark, precompute, and materialization specs** — already written topic-agnostically in the capacity-exchange twin's pipeline folder; promote the settled versions into this repository's `framework/` per the [promotion-ledger](../process/promotion-ledger.md) process.
@@ -226,7 +226,7 @@ The capacity-exchange build order (exporter → ClientSynth → watermark → in
 - **The exporter is single-point-of-failure.** Every topic flows through wiki→schema/vocab; it's also the first thing built. Budget review time on its output for topic #2 — that's where over-fitting to manufacturing vocabulary will surface.
 - **Wiki-lite honesty depends on discipline, not tooling.** Provenance tags are convention; `/wiki-lint`-style checks should be extended to fail a pack whose load-bearing matching vocab is majority `D`/`I` without an explicit sign-off.
 - **An earlier US-scoped website mockup** still contradicts the Ontario series until the first playbook-built demo replaces it. Replacing it is the natural "definition of done" for the capacity-exchange build.
-- **Open:** should each topic's demo live in its own repo (per current capacity-exchange practice) or in a monorepo of demos sharing the FE template? Current practice (sibling repo per vertical, planning mirrored to `verticals/<slug>/` in this repository) is assumed here; revisit if repo overhead dominates at topic #3.
+- **Settled 2026-12-01: each market lives in its own repositories,** not in a monorepo of demos: one for its wiki and one for its twin, or, for a simple market, the twin's alone with the wiki inside it. Nothing for a market is mirrored into this repository.
 
 ---
 

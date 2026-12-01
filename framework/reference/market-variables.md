@@ -36,7 +36,7 @@ that look parallel are serial.
 
 | # | Group | Defined in | Derives to | Decided by | Guide |
 |---|---|---|---|---|---|
-| **1** | **Market scope** — the 12 intake answers | [`verticals/_template/topic_descriptor.yaml`](../../verticals/_template/topic_descriptor.yaml) → each vertical's copy | Everything below | sponsor + owner | [playbook §3](../specs/thin-market-demo-playbook.md) |
+| **1** | **Market scope** — the 12 intake answers | [`topic_descriptor.yaml`](topic_descriptor.yaml) → each market's copy, in its own repository | Everything below | sponsor + owner | [playbook §3](../specs/thin-market-demo-playbook.md) |
 | **2** | **Domain knowledge** — pages, provenance, routes | the domain wiki (per market) | vocabulary, reference library | **sponsor / domain champion** | [sponsor-wiki-guide](../manuals/sponsor-wiki-guide.md) |
 | **3** | **Alternative routes** — gate → route relations | 🔴 **no home yet** | conditional matching, facilitator roster | champion proposes, owner rules | [alternative-route-acquisition](../process/alternative-route-acquisition.md) |
 | **4** | **Controlled vocabulary** — the terms matching hinges on | wiki → `vocab.generated.yaml` (+ overrides overlay) | schema field options | derived; overrides are deliberate | [common-metadata-guide](../manuals/common-metadata-guide.md) |
@@ -91,7 +91,7 @@ mechanism or a named gap:
 
 | Gap | Consequence |
 |---|---|
-| ~~`topic_descriptor.yaml` absent from `_template`~~ | ✅ **Closed 2026-09-06.** The playbook had claimed since writing that it was *"added to the `_template`"*; it never existed. **The most upstream variable set in the system had no file** — a clean illustration of why this ruling was needed |
+| ~~`topic_descriptor.yaml` absent from `_template`~~ | ✅ **Closed 2026-09-06.** The playbook had claimed since writing that it was *"added to the `_template`"*; it never existed. **The most upstream variable set in the system had no file** — a clean illustration of why this ruling was needed. The template folder was retired on 2026-12-01 and the form moved beside this page |
 | **Routes have no content class** (group 3) | A route is a *relation*, not a document, so no combination of existing tags expresses it |
 | **`standard_body` / `standards_body` / `standards_bodies`** | One concept, three spellings, resolved by alias since 2026-07-02. Sits directly in front of the standards-heavy route work |
 | **CommonContext → ClientSynth adapter missing** | Group 4 does not reach group 7: the import succeeds and generates generic placeholders, silently |

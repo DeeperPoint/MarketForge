@@ -15,10 +15,10 @@ framework/
                           organization manual, the story form, others)
   specs/                  how the platform works
   process/                how work is decided: alternative routes, the design discipline
-  reference/              what there is to decide for a market, what a host needs, the estimate
+  reference/              the intake form for a new market, what there is to decide for it,
+                          what a host needs, the estimate
   integration-contracts/  the fixed interfaces between the three engines
 notices/                  gaps found between the method and the engines, for their developers
-verticals/_template/      the intake form and folder layout for a new market
 demo-ui/                  a small reference front end for the engine
 docs/overview/            an introduction for a first-time reader
 plugins/deeperpoint-wiki/ the wiki engine, installed as a Claude Code plugin from this repository
