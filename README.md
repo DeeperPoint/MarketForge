@@ -133,11 +133,12 @@ The [build recipe](framework/manuals/wiki-to-twin-recipe.md) is the procedure fo
   [operations runbook](https://github.com/DeeperPoint/Cosolvent/blob/main/docs/operations-runbook.md).
 - **Missing.**
   - A guide for configuration, and one for population.
-  - Wiki knowledge does not yet reach the generated population: both ends of the
+  - A stable way for wiki knowledge to reach the generated population. Both ends of the
     [generation contract](framework/integration-contracts/commoncontext-to-clientsynth.md) are
-    built and nothing connects them.
-  - A wiki kept outside CommonContext's own folder cannot be fed into the reference library, and
-    CommonContext does not read the labels the wiki engine writes.
+    built; for now temporary code and data transfers join them.
+  - A stable way to feed a wiki kept outside CommonContext's own folder into the reference library,
+    done for now by the same temporary means. CommonContext does not read the labels the wiki engine
+    writes.
   - No check that the schema's values and the wiki's vocabulary agree.
   - Proposing a starting schema from a wiki is untried; both twins' schemas were written by hand.
 
@@ -230,13 +231,20 @@ Before any of this, three tools help decide whether a market is worth building f
 
 ## Where it stands
 
-- **The wiki method:** done in two wikis. The charter and scan tools have been used on one.
+- **Working today:**
+  - **Wiki engine:** the wiki method, done in two wikis. The charter and scan tools have been used
+    on one.
+  - **CommonContext:** turns curated documents into a marketplace's reference library and can
+    propose a schema.
+  - **ClientSynth:** generates synthetic, marked populations, ahead of time rather than live.
+  - **Cosolvent:** the marketplace engine, a first usable beta.
+  - **Recipe:** covers the idea, the wiki, the front end and Ask. Stages 7 to 9 are not written.
+  - **Joining them:** temporary code and data transfers carry wiki knowledge to CommonContext and
+    to the generated population. Stable mechanisms are to replace these.
 - **Twins:** two built, a manufacturing capacity exchange and a job-matching market, with schemas
   written by hand and checked against a wiki.
 - **A demo you can try:** [job matching](https://jobmatch.cosolvent.com), with invented jobseekers
   and employers. It asks for an emailed code before it lets you in.
-- **The written procedure:** covers the idea, the wiki, the front end and Ask. Stages 7 to 9 are not
-  written.
 - **A sponsored marketplace with real participants:** none yet. That stage is a design, not a result.
 
 **For developers of the tools.** Gaps found by comparing this method with the engines are written up
