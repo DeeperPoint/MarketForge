@@ -221,8 +221,8 @@ hand, or not written. Each document's state is its own status.
 - **[The front-end developer reference](framework/manuals/frontend-dev-reference.md).**
   **Developer** · draft.
   The screen-to-call map, the server-side hooks that decide whether a route exists at all, and **§4,
-  the two invariants a front end can break by accident.** Last updated 2026-11-17; not checked
-  against what the second twin's front end learned.
+  the two invariants a front end can break by accident.** Updated 2026-12-18 for the engine; not
+  checked against what the second twin's front end learned.
 - **[The reference client, `demo-ui/`](demo-ui/).**
   Developer.
   One of three starting points. Dependency-free, verified by driving a real browser against a real
@@ -310,8 +310,8 @@ The suite is written against the engines as they are, and it marks its own gaps 
   **private, expectations-set demos**. It must not be promoted as a working confidential
   marketplace.
 - **Two invariants are not fully enforced by the engine.** **Consent:** a deal counterparty is now
-  held sealed until both opt in, but discovery search does not use that rule, and whether every
-  path is covered has not been checked (**S0-2** in the project roadmap, a programme
+  held sealed until both opt in, but discovery search does not use that rule, and not every path is
+  covered (**S0-2** in the project roadmap, a programme
   document that is not public). **The visible synthetic
   mark** is not applied at render time (**S0-1**). A front end must respect both by convention,
   which is exactly the arrangement one careless commit removes.

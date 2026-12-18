@@ -1,23 +1,23 @@
 ---
-title: Idea to Twin — the Build Recipe
+title: MarketForge Build Recipe — from an idea to a twin or installation
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-30'
-summary: The build procedure for a new digital twin, from the idea through its wikis to the running twin. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. Work in progress.
+updated: '2026-12-18'
+summary: The build recipe for any new twin or installation, from the idea through its wikis to the running market. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. The installation section is an outline nobody has followed. Work in progress.
 ---
 
 <!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE. -->
 
-# Idea to Twin — the Build Recipe
+# MarketForge Build Recipe — from an idea to a twin or installation
 
 > **Work in progress.** This recipe is a draft. It is being tried on real builds and will be
 > updated as the details are settled, so expect it to change. Every stage says how far it has got
 > (the table below); stages 7 to 9 are not written yet. Where it failed you, say so in an issue on
 > this repository.
 
-**You have an idea for a market and want a digital twin of it. The first thing you build is its
-knowledge, and that usually means a wiki.**
+**You have an idea for a market. MarketForge is the build recipe for any new twin or installation of it. The
+first thing you build is its knowledge, and that usually means a wiki.**
 
 This is a procedure, written for a developer who has not built one before. You need an LLM coding
 agent (Claude Code or an equivalent), git, Python, and access to someone who knows the market: the
@@ -42,6 +42,7 @@ kind.
 > | **Built, not yet measured** | The tooling exists and runs; the evidence that it does its job is not in yet |
 > | **Done by hand** | It was done, without a repeatable tool |
 > | **Not written** | The work is under way elsewhere; this recipe does not describe it yet |
+> | **Outline, not tried** | Written in general terms; nobody has followed it |
 >
 > **The two worked examples.** The first is a wiki on workplace cultures, from whose history stages
 > 1 to 6 were written. The second is a general wiki on precision manufacturing, which since
@@ -50,9 +51,26 @@ kind.
 >
 > Stage I, stages 0 to 6, the front-end track (F) and the optional Ask section are written. Track F
 > is drawn from the screens of two twins, not from the wikis. Stages 7 to 9 are stubs that state the
-> intent and, where there is one, name the document that still governs them.
+> intent and, where there is one, name the document that still governs them. The installation section
+> is an outline.
 > [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md) is the index of the whole suite: every
 > document, in the order the work happens, with its state.
+
+---
+
+## What the recipe puts together
+
+An AI coding agent follows the recipe, uses DeeperPoint's tools where they fit the market, and builds
+the rest. The front end is always built for the market.
+
+| Stage | DeeperPoint tool | Built for the market |
+|---|---|---|
+| I · Idea | None needed | The idea and the anchor story |
+| 0 to 6 · The wiki | [Wiki engine](../../plugins/deeperpoint-wiki/README.md) | The wiki |
+| 7 and 8 · Pin and hand over | CommonContext, ClientSynth, Cosolvent | Vocabulary, schema, routes, a checked population |
+| F · Front end | Cosolvent's API, which the screens call | The front end |
+| 9 · Assemble and deploy | Cosolvent | The running twin |
+| Installation | Cosolvent, CommonContext | A front end for daily use, accounts, terms |
 
 ---
 
@@ -68,9 +86,13 @@ flowchart LR
   S6 -.-> A("Ask · optional")
   A -. questions the wiki could not answer .-> S4
   S9 -. schema values and gates no page backs .-> S4
+  S9 --> IN[Installation, outline]
+  S6 -. without a twin: not recommended .-> IN
 ```
 
-Stage I and stages 0 to 9 are the critical path. **The front-end track runs beside stages 0 to 8**:
+Stage I and stages 0 to 9 are the critical path to a twin, and an installation normally follows it.
+A sponsor may go straight to an [installation](#installation--a-marketplace-for-real-participants),
+which is not recommended. **The front-end track runs beside stages 0 to 8**:
 it starts from the anchor story at the end of stage I and joins the twin at stage 9. **Ask is beside
 the path, not on it** (owner's ruling, 2026-11-21): it is valuable, and a twin can be built without
 it.
@@ -89,10 +111,11 @@ it.
 | 8 | Hand to the twin | Schema, population, route records, review | | Not written |
 | F | Front end, beside 0 to 8 | The seven screens in the market's words and look, walking the anchor story | First twin: three files. Second: three shapes in its first week, then about three weeks of logged changes | Done by hand, in two twins |
 | 9 | Assemble and deploy | The running twin | | Not written |
+| after 9 | Installation | A marketplace that real participants use | | Outline, not tried |
 | optional | Ask | A question page, and a list of what the wiki could not answer | About a week | Built, not yet measured |
 
-**There is no template to copy** (owner's ruling, 2026-11-30). A twin is assembled by an AI coding
-agent following this recipe, and the result is checked. What must behave identically in every twin
+**There is no template to copy** (owner's ruling, 2026-11-30). A twin or an installation is assembled
+by an AI coding agent following this recipe, and the result is checked. What must behave identically in every twin
 belongs in the engines. The checks are not written, and neither are stages 7 to 9.
 
 **Two ideas run through every stage.** Read them before stage 0.
@@ -170,9 +193,10 @@ taken for the second worked example.
    wiki inside the twin, and profiles and requests in the marketplace. If a general wiki for the
    field already exists, the market draws on it: stages 0 to 6 are run for the market wiki, and the
    general wiki gets new scan topics through its own stage 4.
-6. **Decide the grade.** A twin is for testing, teaching and demonstration; a production
-   marketplace is one where real people act on what it says, and its standards are stricter
-   (knowledge organization manual, section 7). Most first builds are twins.
+6. **Decide the grade.** A twin is for testing, teaching and demonstration; an installation (a
+   production marketplace) is one where real people act on what it says, and its standards are stricter
+   (knowledge organization manual, section 7). Most first builds are twins. A sponsor may go straight
+   to an [installation](#installation--a-marketplace-for-real-participants); that is not recommended.
 
 **Done when** the paragraph and the anchor story exist, the places the knowledge will live are
 named, and the sponsor has decided to build.
@@ -751,8 +775,8 @@ identifying shows before opt-in, and the release gate in the Mode 1 admin manual
 **Stops for the sponsor:** the walk; the framing and the title; the look; the first look at the
 running screens.
 
-**Not written:** how a twin's demonstration screens become a production marketplace's screens. A
-sponsor who takes a twin into production sets that (knowledge organization manual, section 7).
+**Not written:** tested steps for turning a twin's demonstration screens into an installation's. The
+[installation outline](#installation--a-marketplace-for-real-participants) lists what they have to add.
 
 ---
 
@@ -766,6 +790,72 @@ application in its first week (track F, step 4), so whether Mode 1 stays the fir
 twin is open. At twin grade the knowledge may hold unconfirmed items, visibly marked; a sponsor who
 takes the twin into production sets its own rules for every place it takes over (knowledge
 organization manual, section 7).
+
+---
+
+## Installation · a marketplace for real participants
+
+**State: outline, not tried.** No installation has been built. What follows is drawn from the rules
+every twin keeps, the [knowledge organization manual](knowledge-organization-manual.md), section 7,
+and the [developer notices](../../notices/). Treat each line as a question to settle for your market.
+
+**Mission.** A marketplace that real participants use, run by a sponsor who answers for it.
+
+**Before you start.** A sponsor has agreed to run the installation and pay for it. The recommended
+way in is through a twin that people whose market it is have seen.
+
+**Without a twin.** A sponsor may go straight to an installation. It is not recommended, though it may
+be reasonable for a small, contained community. The invented population and the twin's deployment fall
+away; the wiki, the vocabulary and schema, the routes and the front end are still needed. The matching,
+the screens and the rules then meet real people untried, so before opening, walk the anchor story from
+both sides with test entries on a separate instance, and keep those entries out of the installation.
+
+**What differs from a twin.** With no twin, read the last column as the requirement.
+
+| | Twin | Installation |
+|---|---|---|
+| Participants | Invented and marked | Real. No invented participant is loaded, and the two are never mixed |
+| Knowledge | May hold unconfirmed items, visibly marked | The sponsor sets its own rules for every place it takes over |
+| Engine | Demonstration mode on | `DEMO_MODE=off`, which refuses persona log-in and the demonstration's mirrored agreement |
+| Screens | Walk the anchor story | Serve daily use by people nobody is guiding |
+| Records | No real person's information | Personal and commercial information to protect, keep and delete |
+
+**Steps, in general terms.**
+
+1. **Write down who answers for what:** who runs it, who may see what, who handles a complaint, and
+   how it would be closed.
+2. **Raise the knowledge.** Go through the pages and routes marked unconfirmed, and decide which of
+   them the installation may act on.
+3. **Settle the vocabulary and schema.** They are costly to change once real data is in.
+4. **Set up the engine with no participants,** with the reference library loaded from the wiki.
+5. **Build the front end:** the screens of [track F](#track-f--the-front-end-beside-stages-0-to-8),
+   or the twin's if you built one, adding:
+   - sign-up, sign-in and account recovery;
+   - consent at each step of disclosure;
+   - a privacy notice, and how a person's information is kept, exported and deleted;
+   - uploads, and telling a participant when their words or documents go to a model;
+   - accessibility, and the languages participants use;
+   - screens for the operator: review, suspension, complaints;
+   - the handoff of the Deal Brief to each party's own professionals. Contracts, payments and
+     services are the sponsor's own.
+6. **Keep the rules.** The screens decide no match and no gate. Nothing identifying shows before both
+   sides opt in. An invented story is never evidence. A route is shown as existing, never as a person
+   qualifying.
+7. **Close the known gaps before a real person arrives.** On 2026-12-18 most of the engine's
+   participant paths still did not filter invented material, and the seal that hides a
+   counterparty's fields until opt-in did not cover every path
+   ([front-end developer reference](frontend-dev-reference.md), section 4). Ask the developers which
+   gaps are still open before you admit anyone.
+8. **Have it reviewed** for security and privacy by someone who did not build it, have a lawyer read
+   the terms, and open first to a small invited group.
+
+**Done when** (proposed) real participants can join, be matched and reach a Deal Brief without the
+builder's help, and the sponsor has accepted in writing each gap still open.
+
+**Stops for the sponsor:** whether to run it at all; whether to build a twin first; the terms; who is admitted; what knowledge it
+may act on.
+
+**Not written:** tested steps, hours and cost, and how an installation is run after it opens.
 
 ---
 
@@ -791,7 +881,7 @@ pick one up.
 | No guide for configuration or population | 8 | Written from the first twin that goes through them |
 | No assembly steps an agent can follow | 7 to 9, F | Stages 7 to 9 written so that an agent can assemble a twin from them, with no template to copy |
 | The invariants are checked by eye | F | A browser test that walks the fixed pair from both sides and fails on a screen without the synthetic mark, or with an identifying field before opt-in; further checks that the front end does no scoring or gating, and that invented material is never shown as evidence |
-| Demonstration and production screens are not related | F, 9 | Written from the first twin a sponsor takes into production |
+| The installation is only an outline | Installation | Written from the first twin a sponsor takes into an installation, screens included |
 
 ---
 
