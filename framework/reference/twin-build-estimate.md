@@ -3,7 +3,7 @@ title: Twin Build Estimate — Scope, Skills, Hours and Schedule
 status: draft
 category: reference
 owner: Mustafa Uzumeri
-updated: '2026-12-01'
+updated: '2026-12-18'
 summary: 'How to estimate what it takes to stand up a digital twin: the questions
   to answer, the roles and skills, a task catalogue keyed to the build recipe''s stages
   with hours by role, the order the tasks must run in, how to turn hours into a schedule
@@ -38,6 +38,24 @@ chart. An agent can follow it from start to finish; so can a person with a sprea
 > 100 hours, because the figures are no better than that. The hours for each task are left as they
 > are, so that a schedule can be built from them. Section 7 says how actual hours are recorded so
 > that the next estimate is better.
+
+---
+
+## DeeperPoint's headline figures
+
+DeeperPoint's own estimates (18 December 2026), for a market of moderate complexity. No build has
+logged its hours.
+
+| What is built | Hours |
+|---|---|
+| A demonstration wiki | 50 to 100 |
+| A first wiki to operate on | 200 to 400 |
+| A twin mockup with the market's front end, a developer working with AI | 100 to 200 |
+| A production market | Several hundred more, sponsor and developer, then maintenance and support with no end date |
+
+The two twins built so far work and are limited: each rests on a preliminary wiki of moderate depth,
+and neither is fit to carry real operations. The task catalogue in section 4 was written before these
+figures. Use it for the order of the work; where its totals differ, take the figures above.
 
 ---
 
