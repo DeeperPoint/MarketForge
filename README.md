@@ -14,6 +14,14 @@ sponsor.
 agent follows it, using DeeperPoint's tools where they fit and building the market's own front end on
 them. This page is the starting point for anyone considering a build.
 
+> **What this is.** DeeperPoint is an open research and development initiative. Its founder is retired
+> and pays for it himself. Nothing here is for sale: the recipe and the tools are free to take, under
+> the open licences listed [below](#how-a-twin-or-installation-is-put-together).
+>
+> **How far it has got.** The design has been tested on paper and in demonstration marketplaces with
+> invented participants, and one can be tried today. No marketplace with real participants has run,
+> and no organization has agreed to sponsor one.
+
 > **Work in progress.** The recipe is published while it is still being written. The wiki half has
 > been done on real builds; the twin half is largely unwritten; for an installation there is an
 > outline that nobody has followed. Every stage below says how far it has got and what is missing.
@@ -310,5 +318,5 @@ See [deeperpoint.com/contribute.html](https://deeperpoint.com/contribute.html).
   report. Open an issue first for anything larger than a correction.
 
 The documents are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code
-in this repository is MIT. See [`LICENSE`](LICENSE). The engines have their own licences, given above. DeeperPoint is a self-funded project with
+in this repository is MIT. See [`LICENSE`](LICENSE). The engines have their own licences, given above. DeeperPoint is a self-funded initiative with
 no investors and no board: [deeperpoint.com](https://deeperpoint.com).
