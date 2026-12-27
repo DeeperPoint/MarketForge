@@ -16,7 +16,9 @@ them. This page is the starting point for anyone considering a build.
 
 > **What this is.** DeeperPoint is an open research and development initiative. Its founder is retired
 > and pays for it himself. Nothing here is for sale: the recipe and the tools are free to take, under
-> the open licences listed [below](#how-a-twin-or-installation-is-put-together).
+> the open licences listed [below](#how-a-twin-or-installation-is-put-together). Building a
+> marketplace with them takes a sponsor's own time and money: see the
+> [estimating guide](framework/reference/twin-build-estimate.md).
 >
 > **How far it has got.** The design has been tested on paper and in demonstration marketplaces with
 > invented participants, and one can be tried today. No marketplace with real participants has run,
