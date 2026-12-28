@@ -3,7 +3,7 @@ title: Twin Build Estimate — Scope, Skills, Hours and Schedule
 status: draft
 category: reference
 owner: Mustafa Uzumeri
-updated: '2026-12-18'
+updated: '2026-12-19'
 summary: 'How to estimate what it takes to stand up a digital twin: the questions
   to answer, the roles and skills, a task catalogue keyed to the build recipe''s stages
   with hours by role, the order the tasks must run in, how to turn hours into a schedule
@@ -56,6 +56,15 @@ logged its hours.
 The two twins built so far work and are limited: each rests on a preliminary wiki of moderate depth,
 and neither is fit to carry real operations. The task catalogue in section 4 was written before these
 figures. Use it for the order of the work; where its totals differ, take the figures above.
+
+**Fine tuning and experiments are outside these figures.** The hours for a twin cover building it.
+Trying design choices on it afterwards (recipe, stage E) takes more of the sponsor's and the
+developer's time, and no one has measured how much.
+
+**Risk handling is outside these figures.** In a market where outside risks bind, protection pages
+(recipe, track R) add to the wiki's hours. Anything a market builds beyond recording the terms its
+parties agree, such as working out a term or connecting a provider, is not estimated here, and no
+market has built it.
 
 ---
 

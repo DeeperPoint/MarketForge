@@ -37,6 +37,8 @@ index.
 5. **Stage 8 · Hand to the twin.** The sponsor and the developer. **A one-way door:** the schema
    freezes here.
 6. **Stage 9 · Assemble and deploy.** An operator and a developer.
+7. **Stage E · Experiment and refine.** The sponsor and a developer. Repeated until the sponsor
+   decides to go ahead, change the design or stop.
 
 **Three facts decide most of your planning.**
 
@@ -155,11 +157,11 @@ hand, or not written. Each document's state is its own status.
 
 ### Stage 7 · Pin the export, and the market wiki
 
-**Stage state: not written.**
+**Stage state: built once, not yet in use; the market wiki is not written.**
 
 - **[The build recipe](framework/manuals/wiki-to-twin-recipe.md), stage 7.**
-  Developer · not written.
-  The intent: the twin reads a named commit of the export, and keeps its market wiki beside the pin.
+  Developer · built once.
+  The twin reads a named commit of the export, advances it only at a milestone, and rebuilds at the pin.
 - **[The knowledge organization manual](framework/manuals/knowledge-organization-manual.md), places
   1 to 3.** Both · draft.
   What belongs in the general wiki and what in the market wiki.
@@ -237,6 +239,24 @@ hand, or not written. Each document's state is its own status.
 > written. The template the Mode 1 manual describes (its gap M1-GAP-7) will not be built. Each twin
 > so far has forked an earlier front end.
 
+### Beside stages 0 to 8 · Track R, risk handling
+
+**Track state: outline; its protection pages tried once** (owner's rulings, 2026-12-19). For markets where something
+outside a deal, such as an exchange rate or a tariff, can stop two parties who have agreed.
+
+- **[The build recipe](framework/manuals/wiki-to-twin-recipe.md), track R.**
+  Sponsor and developer · outline.
+  Seven steps: name the risks that bind, write a protection page for each, write the page on
+  regulated services, decide how far the marketplace goes (four levels), give an agreed term its
+  eight fields, build any services to the rules, and show it in the twin.
+- **The protection page form (not yet published).**
+  Developer and sponsor · second version, revised after its first three pages.
+  The fields and fixed headings of the page that records how a trade carries one outside risk.
+
+> ⚠️ **Only the first level can be done with the tools as they are, and only in part.** A wiki can
+> hold the pages and a deal can be made to record a risk term. The marketplace engine does not yet
+> raise the question from the page. Levels 2 to 4 are built for each market, and none has been.
+
 ### Stage 9 · Assemble and deploy
 
 **Stage state: not written; the admin manuals govern it. The suite's rule has been Mode 1 first;
@@ -269,6 +289,15 @@ had no display since (the recipe, track F, step 4).
   Developer · canonical.
   The deal-assembly design: a deal is a chain of story versions the parties jointly witness, and the
   first template-complete milestone **is** the Deal Brief.
+
+### Stage E · Experiment and refine
+
+**Stage state: outline, not tried.**
+
+- **[The build recipe](framework/manuals/wiki-to-twin-recipe.md), stage E.**
+  Sponsor and developer · outline.
+  Changing the wiki, the invented participants, the rules and the screens, and comparing the results,
+  before a real participant depends on them.
 
 ### Beside the path · Ask
 
