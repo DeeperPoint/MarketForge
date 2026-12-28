@@ -3,8 +3,8 @@ title: MarketForge Build Recipe — from an idea to a twin or installation
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-12-18'
-summary: The build recipe for any new twin or installation, from the idea through its wikis to the running market. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stages 7 to 9 (pin, hand-over, deployment) are marked stubs until the twin wiring is finished. The installation section is an outline nobody has followed. Work in progress.
+updated: '2026-12-27'
+summary: The build recipe for any new twin or installation, from the idea through its wikis to the running market. Stage I (idea), stages 0 to 6 (charter to the closed lint) and the optional Ask section are written from two worked wikis; track F (the market's front end, beside stages 0 to 8) is written from two twins' screens; stage 7 (pin) is built once in the job-matching twin, not yet in use; stages 8 and 9 (hand-over, deployment) are marked stubs until the twin wiring is finished. Stage E (experiment and refine) and the installation section are outlines nobody has followed. Work in progress.
 ---
 
 <!-- Copyright (c) 2026 Mustafa Uzumeri. Licensed under CC BY 4.0; see LICENSE. -->
@@ -13,7 +13,7 @@ summary: The build recipe for any new twin or installation, from the idea throug
 
 > **Work in progress.** This recipe is a draft. It is being tried on real builds and will be
 > updated as the details are settled, so expect it to change. Every stage says how far it has got
-> (the table below); stages 7 to 9 are not written yet. Where it failed you, say so in an issue on
+> (the table below); stages 8 and 9 are not written yet. Where it failed you, say so in an issue on
 > this repository.
 
 **You have an idea for a market. MarketForge is the build recipe for any new twin or installation of it. The
@@ -50,9 +50,9 @@ kind.
 > is marked in each stage. Both are private repositories.
 >
 > Stage I, stages 0 to 6, the front-end track (F) and the optional Ask section are written. Track F
-> is drawn from the screens of two twins, not from the wikis. Stages 7 to 9 are stubs that state the
-> intent and, where there is one, name the document that still governs them. The installation section
-> is an outline.
+> is drawn from the screens of two twins, not from the wikis. Stage 7 is built once and not yet in use.
+> Stages 8 and 9 are stubs that state the intent and, where there is one, name the document that still governs them. Stage E
+> (experiment and refine) and the installation section are outlines.
 > [`../../BUILDING-A-TWIN.md`](../../BUILDING-A-TWIN.md) is the index of the whole suite: every
 > document, in the order the work happens, with its state.
 
@@ -61,7 +61,8 @@ kind.
 ## What the recipe puts together
 
 An AI coding agent follows the recipe, uses DeeperPoint's tools where they fit the market, and builds
-the rest. The front end is always built for the market.
+the rest. The market application layer, meaning the screens and any services particular to the
+market, is always built for the market.
 
 | Stage | DeeperPoint tool | Built for the market |
 |---|---|---|
@@ -69,7 +70,9 @@ the rest. The front end is always built for the market.
 | 0 to 6 · The wiki | [Wiki engine](../../plugins/deeperpoint-wiki/README.md) | The wiki |
 | 7 and 8 · Pin and hand over | CommonContext, ClientSynth, Cosolvent | Vocabulary, schema, routes, a checked population |
 | F · Front end | Cosolvent's API, which the screens call | The front end |
+| R · Risk handling | The wiki engine, for the protection pages; Cosolvent, for the terms a deal records | The protection pages; the market's own services, where the sponsor wants them |
 | 9 · Assemble and deploy | Cosolvent | The running twin |
+| E · Experiment and refine | The same tools, run again after each change | The sponsor's questions, a set of judged pairs, a record of what was tried |
 | Installation | Cosolvent, CommonContext | A front end for daily use, accounts, terms |
 
 ---
@@ -82,15 +85,19 @@ flowchart LR
   S4 --> S5[5 Publish to read] --> S6[6 Close the lint]
   S6 --> S7[7 Pin the export] --> S8[8 Hand to the twin] --> S9[9 Assemble and deploy]
   SI --> F[F Front end, beside 0 to 8] --> S9
+  SI --> R[R Risk handling, beside 0 to 8] --> S9
   S8 -. frozen schema, population .-> F
   S6 -.-> A("Ask · optional")
   A -. questions the wiki could not answer .-> S4
   S9 -. schema values and gates no page backs .-> S4
-  S9 --> IN[Installation, outline]
+  S9 --> SE[E Experiment and refine, outline]
+  SE -. change wiki, users, rules or screens .-> S4
+  SE --> IN[Installation, outline]
   S6 -. without a twin: not recommended .-> IN
 ```
 
-Stage I and stages 0 to 9 are the critical path to a twin, and an installation normally follows it.
+Stage I and stages 0 to 9 are the critical path to a twin. Stage E is where the sponsor and developer
+learn from it, and an installation normally follows.
 A sponsor may go straight to an [installation](#installation--a-marketplace-for-real-participants),
 which is not recommended. **The front-end track runs beside stages 0 to 8**:
 it starts from the anchor story at the end of stage I and joins the twin at stage 9. **Ask is beside
@@ -107,16 +114,18 @@ it.
 | 4 | Research in batches | A sourced corpus; a filled path register | First example: about 45 batches. Second: nine scans over two days | Proven in two wikis |
 | 5 | Publish to read | A read-only site from a one-way export | Day 4, then one command | Proven once |
 | 6 | Close the lint | A reviewed corpus, declared closed | One long day | Proven once; a second lint run, not declared closed |
-| 7 | Pin the export | A versioned copy the twin reads | | Not written |
+| 7 | Pin the export | A versioned copy the twin reads | | Built once, not yet in use |
 | 8 | Hand to the twin | Schema, population, route records, review | | Not written |
 | F | Front end, beside 0 to 8 | The seven screens in the market's words and look, walking the anchor story | First twin: three files. Second: three shapes in its first week, then about three weeks of logged changes | Done by hand, in two twins |
+| R | Risk handling, beside 0 to 8 | A protection page for each outside risk that binds; the sponsor's decision on how far the marketplace goes | | Outline, not tried |
 | 9 | Assemble and deploy | The running twin | | Not written |
-| after 9 | Installation | A marketplace that real participants use | | Outline, not tried |
+| E | Experiment and refine, after 9 | A design the sponsor has tried and changed; a record; a decision to go ahead, change or stop | Not measured, and not in the build estimates | Outline, not tried |
+| after E | Installation | A marketplace that real participants use | | Outline, not tried |
 | optional | Ask | A question page, and a list of what the wiki could not answer | About a week | Built, not yet measured |
 
 **There is no template to copy** (owner's ruling, 2026-11-30). A twin or an installation is assembled
 by an AI coding agent following this recipe, and the result is checked. What must behave identically in every twin
-belongs in the engines. The checks are not written, and neither are stages 7 to 9.
+belongs in the engines. The checks are not written, and neither are stages 8 and 9; stage 7 is built once.
 
 **Two ideas run through every stage.** Read them before stage 0.
 
@@ -423,6 +432,24 @@ flowchart LR
   D --> I[Ingest] --> V[Validate] --> L[Lint] --> Q
 ```
 
+**Start with the contract.** For a market wiki, make the first scan a search for the standard or
+model contract for this kind of deal (owner, 2026-12-19; tried once, late, on a wiki of Canadian
+farm exports). A contract lists most of what can affect such a deal, clause by clause.
+
+- **Where to look:** the trade's own association, its trade rules, model contracts from public
+  bodies, large buyers' published purchase terms, and arbitration decisions. If none exists, record
+  that: it is a sign of a thin market.
+- **Read the publisher's terms first.** A contract that opens freely may not be free to use. One
+  publisher of grain contracts bars their use on electronic trading platforms without written
+  permission. Describe clauses in the wiki's own words, with short quotations.
+- **Make one table from it,** clause by clause: what the clause settles, what applies if the
+  parties say nothing, and what it leaves open.
+- **Plan from the table.** Each clause is a candidate page. Each silence is a candidate protection
+  page (track R). The blanks the parties fill in are the terms a deal must record (stage 8).
+- **What it will not give:** what people do in practice, which needs someone in the trade; how
+  parties find and trust each other; and the rules that bind the marketplace itself, which are in
+  statutes. A standard form is also written for the established trade, sometimes by one side.
+
 **The loop.**
 
 1. **Name the batch.** One topic, one letter and number. The worked example ran about 45 (for
@@ -639,13 +666,65 @@ daily spending cap in service.
 
 ## Stage 7 · Pin the export
 
-**State: not written.** The intent: the twin reads the wiki's shareable export at a named commit,
-never the working tree, and records the pin in a provenance file. Where the market draws on a
-general wiki, the twin pins it and keeps its own market wiki beside the pin, built with stages 0 to
-6 at a smaller scale; what belongs in which is in the
+**State: built once, not yet in use.** The job-matching twin pins its general wiki's export, shows
+the pin on an admin page and rebuilds its reference library at it; the upgrade of its running demo
+was rehearsed on a copy of the server's layout. No pin has yet been advanced at a milestone, and
+the work is not yet merged. The market wiki beside the pin is still unwritten (below).
+
+**Mission.** The twin reads the wiki's shareable export at a named commit, never the working tree,
+and moves to a newer commit only at a milestone, by an explicit decision. Between milestones the
+wiki changes freely and the twin does not.
+
+**Why a pin, not a feed.** The owner's ruling (2026-12-07): the wiki "is frozen and only advanced in
+milestone events. I tend to think that is more reasonable than trying to make the updates
+continuous, but it will require some sort of back-end management tool". A twin that tracked the
+wiki continuously would change its answers under its testers, between one session and the next.
+
+**Steps.**
+
+1. **Pin by the repository itself.** The export becomes a git submodule of the twin at the chosen
+   commit. A lock file beside it records, for each source, the commit, the milestone's name, who
+   decided it and when. The two must agree; a check says so.
+2. **Name the milestone by hand.** A milestone is a decision, not a tag that appears: the person
+   who advances writes its name. Tags on the export are read where the export writes them.
+3. **Propose before advancing.** One command lists what a move would change: the pages added,
+   changed and removed between the pinned commit and the candidate, which of them the twin cites,
+   which schema values lose or gain their backing page, and which backend fields those values
+   feed. It changes nothing.
+4. **Advance by a reviewed change.** One command moves the submodule and the lock together and
+   writes the provenance file's pinned block. It goes in as a pull request; CI repeats the check
+   and refuses a lock and a submodule that disagree. The schema is not changed by a pin move: the
+   proposal shows what to revise in it, and revising it is stage 8.
+5. **Rebuild the running instance at the pin.** The reference library (and anything else built
+   from the pages) is rebuilt from the pinned commit, and every chunk is stamped with the pin and
+   the milestone. An admin page shows the pin, whether the running library is in step with it,
+   and offers the rebuild with its cost; it does not move pins. A rebuild already running refuses
+   a second.
+6. **Rehearse the first upgrade.** A deployed twin that predates pinning needs it once: a backup,
+   the pull, the submodule adopting the existing copy of the export, the rebuild, and the way back
+   to the old code on the upgraded database. Rehearse it on a copy of the server's layout, not on
+   a laptop's: the server's mounts differ.
+
+**Done when** the check passes locally and in CI, the admin page shows the running library in step
+with the pin, and every chunk carries the pin.
+
+**Stops for the sponsor:** each advance (step 4), and the milestone's name.
+
+**From the worked example.** The job-matching twin pins the general wiki's export at its milestone
+M4 (a commit of 2026-11-13). Its library of 1,345 chunks rebuilt at the pin in 47 seconds, for
+under a cent of embeddings. The rehearsal on a copy of the server's layout found two faults every
+local test had missed, both from the server mounting the repository elsewhere than a laptop:
+the admin page looked for the lock at the laptop's path, and the rebuild looked for its builder
+beside the running code, which the container image does not carry.
+
+**The market wiki beside the pin: not written.** Where the market draws on a general wiki, the
+twin pins it and keeps its own market wiki beside the pin, built with stages 0 to 6 at a smaller
+scale; what belongs in which is in the
 [knowledge organization manual](knowledge-organization-manual.md), places 1 to 3. One instance
 exists: the capacity-exchange twin pins the manufacturing wiki in `knowledge/PROVENANCE.md` and
-keeps its market wiki, chartered and still empty, in `knowledge/local/` (a private repository).
+keeps its market wiki, chartered and still empty, in `knowledge/local/` (a private repository). It
+has not adopted the steps above. Whether a population built for the twin is pinned the same way is
+open: the owner leans to "an explicit management decision" and is "open to other approaches".
 
 ## Stage 8 · Hand to the twin
 
@@ -667,6 +746,10 @@ second, a trades job-matching twin, went through three shapes in its first week 
 weeks of changes, each one logged. No standard stack or starting point is set (owner's ruling,
 2026-11-29), and there is no template (owner's ruling, 2026-11-30): the generic seven-screen
 template the Mode 1 admin manual describes (its gap M1-GAP-7) will not be built.
+
+**The front end is one half of the market application layer** (owner's ruling, 2026-12-19). The
+other half, where a market has one, is its own services:
+[track R](#track-r--risk-handling-beside-stages-0-to-8).
 
 **Mission.** Make the screens show this market: its people, its words, its look, and the anchor
 story walking through them, without the front end deciding anything the engine should decide.
@@ -744,7 +827,9 @@ add pages around them; the second twin has 22.
      who tries to sign up is stepped into a synthetic participant instead.
 
    And one rule for the code: **no scoring or gating logic in the front end.** The server decides;
-   a screen that disagrees with it is wrong.
+   a screen that disagrees with it is wrong. A market's own services (track R) may work out what is
+   particular to the market, such as the amount due under a term both parties agreed. They never
+   decide a match, a gate, consent or what a party may see.
 
 7. **Give the audience a seat.** The people most likely to watch, usually the sponsor's own
    organisation, should see their own work on screen. After its review noticed that the likely
@@ -780,6 +865,90 @@ running screens.
 
 ---
 
+## Track R · Risk handling, beside stages 0 to 8
+
+**State: outline; step 2 tried once.** Written on 2026-12-19 from one worked example on paper, a
+container of farm produce sold months before it ships (owner's rulings, 2026-12-19). Three protection pages
+have since been written for that market from public sources, and the form was revised from them. No
+practitioner has read them, and no market has built services of its own.
+
+**Mission.** See that a deal two parties have agreed is not abandoned because something outside it
+may move before it is carried out: an exchange rate, an input price, a freight rate, a tariff, a
+rule, the value of an asset.
+
+**Why it is a track of its own.** Risk handling cannot be built once for every market. The figures
+that matter, the protections a trade accepts and the providers who serve it are particular to each.
+Most of what a market needs, though, is knowledge of its own customs, and that belongs in its wiki,
+where the tools can use it. Only what has to act on one deal is built for the market. DeeperPoint's
+tools forecast nothing, hold no money, set no rate and carry out no term.
+
+**Where each part goes.**
+
+| | The wiki | The deal | The market application layer |
+|---|---|---|---|
+| True with no deal on the table? | Customs, protections, who carries which risk, providers | The values these parties agreed | |
+| Sourced, reviewed, true for months? | "This published rate is the accepted reference" | | Today's rate; the duty in force this morning |
+| Knowledge, or must it run exactly? | A clause described in words, with an example | The clause as agreed | The arithmetic, the reading, the notice |
+| A fact of the trade, or a choice? | A fact of the trade | The parties' choice | The sponsor's defaults |
+
+**Steps.**
+
+1. **Name the risks that bind** (after stage I). Read the trade's standard contract first, if it
+   has one (stage 4): what it leaves open is where to look. Ask the sponsor which outside movements have
+   stopped deals that were otherwise agreed, and at what size they start to matter. A market may
+   have none. If so, record that in the charter, and the track ends here.
+2. **Write a protection page for each** (stage 4), in the
+   protection page form (not yet published): who carries the risk by
+   custom, what follows if the contract is silent, which protections exist, what each needs and where
+   it stops working, the reference figure, customary sizes, history, the question to raise and the
+   providers. Research each as a scan. Expect the custom and the customary sizes to come from someone
+   in the trade: public documents gave almost none of either on the first three pages. The page says that
+   a protection exists and when it is customary. It never says that two parties should adopt it.
+3. **Write the page on regulated services.** Holding money, setting a rate and arranging cover are
+   licensed activities in most places. The sponsor needs to know where the line is before deciding
+   the next step.
+4. **Decide how far the marketplace goes** (the sponsor's decision). There are four levels, and a
+   market may stop at any of them.
+
+   | Level | What is added | Built in |
+   |---|---|---|
+   | 1. Wiki only | The protection pages. The risks are raised while a deal is assembled, and the terms the parties agree are recorded in the Deal Brief in words. The parties and their advisers do the rest | The wiki and the tools |
+   | 2. Calculator and reader | An agreed term worked out from a reading of its reference figure | The market application layer |
+   | 3. Watching, notices and replay | Readings through the life of the deal; both sides told when a band or a limit is crossed; a term run against past years | The market application layer |
+   | 4. Provider connections | What a bank, an insurer or a carrier needs, in the form each asks for | The market application layer, with licensed providers |
+
+   Level 1 needs no code written for the market. Go further only when the market shows it is wanted.
+5. **Give an agreed term the same eight fields, whatever the risk** (stage 8): the risk named, the
+   reference, the base value, the band with no adjustment, the sharing rule outside the band, the
+   limit and exit, the reading date, and who reads it. A term that is raised and declined is
+   recorded as declined. Until the marketplace engine raises these questions itself, name the term
+   among the fields the deal's instrument requires, so that no Deal Brief is finished without it.
+6. **If the market goes past level 1, build its services to these rules.**
+   - Arithmetic that parties rely on is ordinary code, never the output of a language model. AI
+     explains a term, drafts, reads a document and flags a possible change for a person to confirm.
+   - A service reads the deal through the engine and never overrides the engine on a match, a gate,
+     consent or what a party may see.
+   - Every reading is stored with its source and its date.
+   - The marketplace holds no money and sets no rate. A licensed provider does that.
+   - A term works from a figure published or documented on a named day and a formula agreed in
+     advance. A forecast, if one is shown at all, is labelled as one and is no part of any term.
+     The history on the protection page does the work a forecast would be asked to do.
+7. **Show it in the twin.** Add the question to the walk (track F, step 1), on the deal assembly
+   screen. If the replay of level 3 is built, a sponsor can watch a term run against a past year's
+   real figures, on a screen that says the participants are invented and the run is a simulation.
+
+**Done when** (proposed) every outside risk the sponsor named has a protection page or a recorded
+decision that it needs none, the sponsor has chosen a level, and the walk shows the question being
+raised and answered.
+
+**Stops for the sponsor:** which risks bind; what the custom is; how far the marketplace goes;
+which providers are named.
+
+**Not written:** tested steps for any of it. The marketplace engine does not yet raise questions
+from protection pages, and its wiki export does not yet carry the page type.
+
+---
+
 ## Stage 9 · Assemble and deploy
 
 **State: not written.** Until it is, the Mode 1 and Mode 2 admin manuals govern this stage. They
@@ -790,6 +959,63 @@ application in its first week (track F, step 4), so whether Mode 1 stays the fir
 twin is open. At twin grade the knowledge may hold unconfirmed items, visibly marked; a sponsor who
 takes the twin into production sets its own rules for every place it takes over (knowledge
 organization manual, section 7).
+
+---
+
+## Stage E · Experiment and refine
+
+**State: outline, not tried.** The developers of the first two twins have written tests of the code.
+Whether the matches, stories and screens make business sense has not been tested, and cannot be
+settled until a sponsor weighs in.
+
+**Mission.** Use the running twin to try design choices, before it is shown widely and before a real
+participant depends on it. DeeperPoint supplies the tools and this recipe. The sponsor decides which
+questions matter, what is good enough, and whether to go ahead.
+
+**Before you start.** A running twin (stage 9), a sponsor with time to give, and one or two people who
+know the trade.
+
+**What to vary.**
+
+- **The wiki:** alternative routes, model contracts, etiquette and culture. Add one kind of material
+  at a time, and try taking some out.
+- **The invented participants:** more fields, fewer fields, untidy profiles, people who withdraw,
+  larger and smaller populations. A real person must later answer every field you add.
+- **The market application layer:** screens, wording, the order of steps, match stories, and services
+  around the deal such as payment. A service starts as a stand-in that moves no money.
+- **The rules and the AI model:** who is matched, who is dropped, and at what cost.
+
+**Steps.**
+
+1. **Write the questions.** The sponsor lists what they would have to believe before going ahead, and
+   what would change their mind.
+2. **Have pairs judged first.** Someone who knows the trade marks a set of pairs good, poor, or good
+   but easy to miss, before seeing any result. Hold some back from the tuning.
+3. **Change one thing,** keep the earlier version, and compare the two on the same participants.
+4. **Repeat the run,** because AI output varies.
+5. **Look for harm:** a better average may drop a group of people.
+6. **Record** what changed, what happened, what it does not show, and what the sponsor decided.
+7. **Show it to a few people whose market it is.** They may look on, or act through an invented
+   participant. They never join as themselves or enter their own details.
+
+**Order.** Work with a small population you can discard until the wiki and the profile fields are
+settled. Changing a field after the full population is generated is costly.
+
+**What it cannot tell you.** The wiki informs the invented participants, AI writes them and AI matches
+them, so a better match shows that the software used a detail. It is not evidence that real people
+would supply it, join, pay or close deals.
+
+**Time and cost.** Not measured. The 100 to 200 hours estimated for a twin cover building it and
+exclude this stage.
+
+**Done when** (proposed) the sponsor's questions are answered or marked as ones only real people can
+answer, and the sponsor has recorded a decision. Deciding to stop is a good result.
+
+**Stops for the sponsor:** the questions; what is good enough; who sees the twin; whether to go ahead,
+change the design or stop.
+
+**Not written:** a menu of worked experiments, a tool for comparing two versions side by side, a
+session guide, and the form of the decision record.
 
 ---
 
@@ -836,6 +1062,8 @@ both sides with test entries on a separate instance, and keep those entries out 
    - uploads, and telling a participant when their words or documents go to a model;
    - accessibility, and the languages participants use;
    - screens for the operator: review, suspension, complaints;
+   - the market's own services, where the sponsor has chosen any
+     ([track R](#track-r--risk-handling-beside-stages-0-to-8), levels 2 to 4);
    - the handoff of the Deal Brief to each party's own professionals. Contracts, payments and
      services are the sponsor's own.
 6. **Keep the rules.** The screens decide no match and no gate. Nothing identifying shows before both
@@ -879,8 +1107,13 @@ pick one up.
 | The validator does not check citations | 6 | Line and heading anchors checked by the engine's validator; whether the cited lines support the sentence stays a lint question |
 | No method for a market wiki | 7 | A market wiki built beside a pinned general wiki, and the steps written from it |
 | No guide for configuration or population | 8 | Written from the first twin that goes through them |
-| No assembly steps an agent can follow | 7 to 9, F | Stages 7 to 9 written so that an agent can assemble a twin from them, with no template to copy |
+| No assembly steps an agent can follow | 8, 9, F | Stages 8 and 9 written so that an agent can assemble a twin from them, with no template to copy |
+| Stage 7 has not yet advanced a pin | 7 | The first advance at a milestone, and a second twin adopting the steps |
 | The invariants are checked by eye | F | A browser test that walks the fixed pair from both sides and fails on a screen without the synthetic mark, or with an identifying field before opt-in; further checks that the front end does no scoring or gating, and that invented material is never shown as evidence |
+| The protection pages are written from documents alone | R | The first three, for one farm export, read by someone in the trade who can say who carries each risk by custom and at what size |
+| The engine does not raise risk questions | R | Protection pages loaded as records, their questions put to both parties during deal assembly, and agreed or declined terms printed in the Deal Brief |
+| No market has services of its own | R | A first calculator and reader for one agreed term, built to the rules of track R, step 6 |
+| No experiment on a twin has been run with a sponsor | E | A worked experiment: the question, the judged pairs, the comparison and the decision |
 | The installation is only an outline | Installation | Written from the first twin a sponsor takes into an installation, screens included |
 
 ---
