@@ -3,7 +3,7 @@ title: Sponsor Guide — Building the Wiki That Powers Your Market
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-30'
+updated: '2026-12-19'
 summary: A guide for a market sponsor building the domain wiki their marketplace runs on — what to gather, how to curate it, the tooling, and how to know when it is done. v0, generalised from one twin; revised after each of the three. Tooling section rewritten against the wiki engine and the engines on 2026-11-29.
 ---
 
@@ -221,6 +221,22 @@ no end.
 That list is worth more than any document you will download, it exists nowhere else, and it is the
 direct input to §4. **Nobody but you can produce it.** The charter interview (§6.3) asks you for
 these cases first, one at a time, before anything else.
+
+### 3.4 A second list: where agreed deals die anyway
+
+Some deals fail after both sides have agreed on fit and price. Neither will commit, because
+something outside the deal may move before it is carried out: an exchange rate, a freight rate, a
+tariff, a rule.
+
+> List the times that happened. For each: what moved, or might have; who would have borne it; and
+> how people in your trade usually handle it.
+
+Each risk on that list becomes a **protection page** in the wiki
+([the form](protection-page-form.md)): who carries the risk by custom, the
+usual protections and where each stops working, the figure the trade accepts as a reference, and
+the sizes that are customary. You confirm the custom; documents often get it wrong. The page states
+what is customary and never tells two parties what they should agree. Many markets have no such
+list, and then they need no such pages.
 
 ---
 

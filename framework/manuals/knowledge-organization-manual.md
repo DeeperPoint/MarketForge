@@ -3,7 +3,7 @@ title: Knowledge Organization Manual
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-11-30'
+updated: '2026-12-19'
 summary: Where the knowledge behind a matching marketplace lives (general wikis, layers,
   market wikis, profiles, requests, vocabulary, the operational record), what each
   place is for, what may flow between them, and how each is built. A framework, revised
@@ -194,6 +194,10 @@ Cases already ruled, as tests of the sequence:
 | The document that grants a way round | 1 | R47, point 2 |
 | The record that a way round answers a market's gate | 3 | R47, point 2 |
 | A public document with a proprietary warning | 1, publisher withheld | R39 |
+| How a trade carries an outside risk: who bears it by custom, the usual protections, customary sizes, the accepted reference figure and its history | 1, or 3 if true of one kind of deal only, as a protection page | Owner, 2026-12-19 |
+| The term two parties agree against such a risk, or their decision to decline one | 5 | Owner, 2026-12-19 |
+| Today's value of a rate; the duty in force this morning | No place. A market's own service reads it live; the wiki holds where it is read and its history | Owner, 2026-12-19 |
+| The sponsor's default for a band or a limit in this marketplace | A setting, with the sponsor's rulings. It is a choice, and no page states it as a fact of the trade | Owner, 2026-12-19 |
 
 ## 4. What may flow between places — Proposed
 
