@@ -10,7 +10,9 @@ That is a **thin market**: willing buyers and willing sellers exist, a deal woul
 the deal does not happen. A **digital twin** of such a market is a working demonstration of a
 marketplace, filled with invented participants who are marked as invented. An **installation** is the
 marketplace that real participants use. A **sponsor** is the organization that wants the market to
-exist, pays for the build and runs it.
+exist, pays for the build and runs it. It may be a government or a non-profit providing a social
+service, an association acting for its members, or a company that wants a platform for its other
+services and products.
 
 **MarketForge is the build recipe for any new twin or installation.** A developer with an AI coding
 agent follows it, using DeeperPoint's tools where they fit and building on them the market's own
