@@ -249,7 +249,7 @@ outside a deal, such as an exchange rate or a tariff, can stop two parties who h
   Seven steps: name the risks that bind, write a protection page for each, write the page on
   regulated services, decide how far the marketplace goes (four levels), give an agreed term its
   eight fields, build any services to the rules, and show it in the twin.
-- **The protection page form (not yet published).**
+- **[The protection page form](framework/manuals/protection-page-form.md).**
   Developer and sponsor · second version, revised after its first three pages.
   The fields and fixed headings of the page that records how a trade carries one outside risk.
 

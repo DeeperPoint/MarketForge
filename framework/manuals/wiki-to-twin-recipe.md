@@ -898,7 +898,7 @@ tools forecast nothing, hold no money, set no rate and carry out no term.
    stopped deals that were otherwise agreed, and at what size they start to matter. A market may
    have none. If so, record that in the charter, and the track ends here.
 2. **Write a protection page for each** (stage 4), in the
-   protection page form (not yet published): who carries the risk by
+   [protection page form](protection-page-form.md): who carries the risk by
    custom, what follows if the contract is silent, which protections exist, what each needs and where
    it stops working, the reference figure, customary sizes, history, the question to raise and the
    providers. Research each as a scan. Expect the custom and the customary sizes to come from someone
@@ -1139,6 +1139,7 @@ pick one up.
 - [`knowledge-organization-manual.md`](knowledge-organization-manual.md) — where each kind of knowledge lives, and what may flow between the places
 - [`../reference/twin-build-estimate.md`](../reference/twin-build-estimate.md) — scope, skills, hours and a schedule, keyed to these stages
 - [`story-form.md`](story-form.md) — how a wiki writes its stories, real or constructed
+- [`protection-page-form.md`](protection-page-form.md) — the form of a protection page (track R)
 - [`../../plugins/deeperpoint-wiki/README.md`](../../plugins/deeperpoint-wiki/README.md) — the wiki engine: charter, scan, ingest, lint and query
 - [`../process/alternative-route-acquisition.md`](../process/alternative-route-acquisition.md) — the method for gates, which the path register generalizes
 - [`../specs/demo-mode-spec.md`](../specs/demo-mode-spec.md) — the seven screens, and what Mode 1 and Mode 2 are

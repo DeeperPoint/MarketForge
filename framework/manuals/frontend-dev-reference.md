@@ -3,7 +3,7 @@ title: Front-End Developer Reference — API Calls, Hooks and Invariants
 status: draft
 category: manuals
 owner: Mustafa Uzumeri
-updated: '2026-12-18'
+updated: '2026-12-19'
 summary: What a developer building a market front end needs from the Cosolvent API — the screen-to-call map, the server-side hooks, the invariants a front end can break, and the Mode 1/Mode 2 contract. v0.
 ---
 
@@ -13,6 +13,12 @@ summary: What a developer building a market front end needs from the Cosolvent A
 
 **For the developer building the face of a market.** Third in the guide series, and the first
 written for a developer rather than a sponsor or an operator.
+
+> **Scope (2026-12-19).** This reference covers the screens, which are one half of the market
+> application layer. A market may also build services of its own, such as working out a risk term
+> two parties have agreed. Those are covered by the build recipe's track R. The invariants in §4
+> bind them as they bind the screens: a service reads the deal through the API and never decides a
+> match, a gate, consent or what a party may see.
 
 | Guide | For | About |
 |---|---|---|

@@ -3,7 +3,7 @@ title: Market Variables — What a Market Instantiates, and Where Each Lives
 status: draft
 category: reference
 owner: Mustafa Uzumeri
-updated: '2026-11-17'
+updated: '2026-12-19'
 summary: The map from every variable a market instantiates to where it is defined, what derives from it, who decides it, and which guide covers the decision. An index, never a copy.
 ---
 
@@ -46,8 +46,10 @@ that look parallel are serial.
 | **8** | **Provenance tags** — `W` wiki / `D` demo-invented / `I` interpretive | schema element annotations | honesty of every claim above | whoever authors the element | [sponsor-wiki-guide §8](../manuals/sponsor-wiki-guide.md) |
 | **9** | **Runtime hooks** — `DEMO_MODE`, provider keys, feature flags | engine config / `.env` | what the API will answer at all | operator | [frontend-dev-reference §3](../manuals/frontend-dev-reference.md) |
 | **10** | **Presentation** — copy, theme, sponsor voice | the twin's `frontend/` | what a visitor reads | sponsor voice, dev implements | [frontend-dev-reference](../manuals/frontend-dev-reference.md) |
+| **11** | **Outside risks** — which bind, how the trade carries each, how far the marketplace goes | protection pages in the wiki; the level chosen, among the sponsor's rulings | the questions raised in deal assembly, the terms a deal records, the market's own services if any | **sponsor** | [recipe, track R](../manuals/wiki-to-twin-recipe.md#track-r--risk-handling-beside-stages-0-to-8); [protection page form](../manuals/protection-page-form.md) |
 
-**Groups 1–5 are the market. Groups 6–10 are how it behaves and how it looks.** The split matters:
+**Groups 1–5 are the market. Groups 6–10 are how it behaves and how it looks.** Group 11, added
+2026-12-19, is knowledge like group 2 and is listed last because nothing above depends on it. The split matters:
 1–5 are policy a sponsor owns; 9–10 are operational; and **6 is the densest judgment in the build**
 with no guide covering it.
 
@@ -65,6 +67,7 @@ and the boundary is population generation.
 | 6 matching policy | free | re-runs matching; cache regenerates. Moderate |
 | 8 provenance tags | free | free — they annotate, they do not generate |
 | 9 hooks · 10 presentation | free | free |
+| 11 outside risks | free | free — a page informs and generates nothing; a market can move to a higher level later |
 
 **So the expensive band is narrow and specific: groups 4 and 5.** That is where to spend
 disproportionate care before Phase 4, and it is the practical reason the metadata guide exists.

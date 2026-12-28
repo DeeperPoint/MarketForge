@@ -188,7 +188,7 @@ The [build recipe](framework/manuals/wiki-to-twin-recipe.md) is the procedure fo
   that belongs in its wiki. Anything that reads a live figure or acts on one is particular to the
   market and is built for it. DeeperPoint's tools forecast nothing, hold no money and set no rate.
 - **How.** [Recipe, track R](framework/manuals/wiki-to-twin-recipe.md#track-r--risk-handling-beside-stages-0-to-8) ·
-  the protection page form (not yet published).
+  [protection page form](framework/manuals/protection-page-form.md).
 - **Missing.** Protection pages that someone in a trade has read; the first four, for one farm export, rest on
   public documents. For three of the four, those documents did not establish who carries the risk
   by custom, so someone from the trade has to say. The marketplace engine does not yet raise questions from such pages. No market
