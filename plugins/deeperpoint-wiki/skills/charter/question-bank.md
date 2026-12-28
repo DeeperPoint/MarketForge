@@ -26,6 +26,7 @@ sponsor's thread when one opens.
 | K3 | **What do people in this market worry about that no rule mentions?** Put as numbered proposals to strike, correct and add to. | Soft issues |
 | K4 | **How are requirements written in this market, and what is each kind for?** Take two or three common requirements. For each: is it stated as the exact thing to supply, as the outcome needed, or as a process that must be controlled? What is it there to ensure? How else has it been met, and who had to agree? | Ways round; the form of requirement pages |
 | K5 | **Which numbers rule a deal in or out?** Which published figures do you trust, which do you know to be wrong, and how fast do they go stale? | Costs |
+| K7 | **Which standard contract, model contract or trade rules govern this kind of deal?** Who publishes it, which edition do people use, and which clauses do they change or strike out? **Fallback:** whose purchase order or terms of sale does everyone end up signing? | The first scan; the clause table; protections; the terms a deal must record |
 | K6 | **Who else knows this market from the inside** and would talk for half an hour? One from each side if possible. | Referrals; a second view on K1 to K5 |
 
 **What the first sitting taught about K4.** The sponsor's frame, which this question now follows:
@@ -90,6 +91,8 @@ is accepted only when the sponsor says so.
 
 Record each change with its date and the sitting that caused it.
 
+- 2026-12-19: K7 added (the standard contract), on the owner's observation that a contract accounts for most of what affects a deal and is the
+  first place to look. Put it early: its answer sets the first scan.
 - 2026-11-28: first draft.
 - 2026-11-28: D7 and D11 are now backed by a story form (MarketForge,
   `framework/manuals/story-form.md`), adopted in the first wiki (its R25). Offer that form as the

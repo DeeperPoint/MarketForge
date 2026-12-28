@@ -38,6 +38,8 @@ reviewing the note's argument or style.
    or pretend to be a browser. Mark those quotations "Could not check", and say whether the
    research agent's saved copy (in its scratch folder, if you are told where) contains them; that
    is recorded as a weaker check, not as confirmation.
+   Before fetching a page on a commercial, news or trade site, open its terms page and any copyright page it links to. If they bar robots, data mining, scripts or
+   scraping, do not fetch it: report the clause, because the source has to be withdrawn.
 7. If a source is a redline, draft or proof copy, say so in the table and mark every quotation
    from it "Confirmed in a redline/draft/proof copy" and not plain "Confirmed".
 8. Nothing private goes out: fetch the addresses in the note and nothing else. Do not put names

@@ -58,6 +58,11 @@ where they disagree with the statements above, use other terms, or draw the line
     request headers, pretend to be a browser, or otherwise get past it. Look for another public
     copy (the publisher's own mirror, a government or library copy, a web archive capture) or
     record the source as Blocked.
+    **The same holds for a site's terms.** Before opening a page on a commercial, news or trade site, open its terms
+    page **and any legal, copyright or intellectual property page it links to**, and its robots file. If any of them bars robots, scripts,
+    scraping, data mining or other automated access, do not open anything else there. List the
+    source under "What was not found, and what was blocked", with the clause in its own words, and look for the same facts
+    in a public source. (Owner, 2026-12-19, after three sources in one batch were withdrawn late.)
 11. **Do not quote from a redline, draft or proof copy** unless no clean copy can be had. If you
     must, say so beside every quotation taken from it, and say which words you could not be sure
     are current.
