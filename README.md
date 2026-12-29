@@ -14,9 +14,17 @@ exist, pays for the build and runs it. It may be a government or a non-profit pr
 service, an association acting for its members, or a company that wants a platform for its other
 services and products.
 
-**MarketForge is the build recipe for any new twin or installation.** A developer with an AI coding
+**MarketForge is a recipe for building a marketplace using AI as a key assembly and refinement tool.** It
+serves for any new twin or installation. A developer with an AI coding
 agent follows it, using DeeperPoint's tools where they fit and building on them the market's own
 application layer: its screens, and any services particular to the market. This page is the starting point for anyone considering a build.
+
+**Why a recipe, and not one product with settings?** A baker looking for a rare wheat and a work site looking for
+a welder need different questions, different rules and different screens. One product for every such market would
+have to foresee all of those differences, and we judge that it would fail in many or most real situations. So the
+tools are shared, and each marketplace is assembled for its own market. AI helps write down what the market knows, put
+the marketplace together, and improve it as the sponsor learns. People decide what the market needs and check the
+results. Each marketplace therefore needs a capable developer, somebody who knows the trade, and its own upkeep.
 
 > **What this is.** DeeperPoint is an open research and development initiative. Its founder is retired
 > and pays for it himself. Nothing here is for sale: the recipe and the tools are free to take, under
@@ -328,6 +336,14 @@ Before any of this, three tools help decide whether a market is worth building f
 ---
 
 ## Where it stands
+
+The initiative as a whole has three phases, which overlap:
+
+- **The parts:** nearly ready to use together.
+- **The recipe:** a prototype, with one twin running and a second close to ready.
+- **The tuning:** fitting a marketplace to its market is just beginning, and no experiment has been run.
+
+In detail:
 
 - **Working today:**
   - **Wiki engine:** the wiki method, done in three wikis. The charter and scan tools have been used
