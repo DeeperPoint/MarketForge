@@ -24,6 +24,12 @@ agent (Claude Code or an equivalent), git, Python, and access to someone who kno
 sponsor. The recipe is written so that one person with an agent can run stage I, stages 0 to 6, and
 Ask. That is how both worked examples were built.
 
+**AI is a key tool for both assembly and refinement.** There is no finished product to configure, because
+thin markets differ too much from one another for one set of options to foresee. You and your agent assemble this market's wiki,
+twin and marketplace from the shared tools, then change them as the sponsor learns what works (stage E). The agent
+drafts and builds. The sponsor decides what the market needs, and people who know the trade check what the agent
+produced before anyone relies on it.
+
 **Knowledge lives in more than one place.** A market usually draws on a **general wiki** for its
 field, which several markets share, and keeps a smaller **market wiki** inside its twin; what one
 participant is and wants lives in the marketplace, not in either wiki. The
