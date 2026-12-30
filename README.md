@@ -341,7 +341,7 @@ The initiative as a whole has three phases, which overlap:
 
 - **The parts:** nearly ready to use together.
 - **The recipe:** a prototype, with one twin running and a second close to ready.
-- **The tuning:** fitting a marketplace to its market is just beginning, and no experiment has been run.
+- **The fitting:** adjusting a marketplace to its market is just beginning, and no experiment has been run.
 
 In detail:
 
