@@ -170,9 +170,8 @@ The [build recipe](framework/manuals/wiki-to-twin-recipe.md) is the procedure fo
   - A stable way for wiki knowledge to reach the generated population. Both ends of the
     [generation contract](framework/integration-contracts/commoncontext-to-clientsynth.md) are
     built; for now temporary code and data transfers join them.
-  - A stable way to feed a wiki kept outside CommonContext's own folder into the reference library,
-    done for now by the same temporary means. CommonContext does not read the labels the wiki engine
-    writes.
+  - A stable way to feed a wiki into Cosolvent's reference library, done for now by the same temporary
+    means. The code that prepares the library does not read the labels the wiki engine writes.
   - No check that the schema's values and the wiki's vocabulary agree.
   - Proposing a starting schema from a wiki is untried; both twins' schemas were written by hand.
 
@@ -289,17 +288,15 @@ No general automated check of these rules exists yet. Writing the checks is open
 flowchart TB
   R["MarketForge build recipe<br/>what to do, in what order, with which part"]
   R --> W["Wiki engine<br/>the market's knowledge"]
-  R --> CC["CommonContext<br/>reference library"]
   R --> CS["ClientSynth<br/>invented participants, for twins"]
-  R --> CO["Cosolvent<br/>the marketplace engine"]
+  R --> CO["Cosolvent<br/>the marketplace engine<br/>and its reference library"]
   R --> MA
   subgraph MA["The market application layer · built for each market"]
     F["Screens<br/>in the market's words"]
     S["The market's own services<br/>where the sponsor wants them"]
   end
-  W --> CC
-  CC --> CS
-  CC --> CO
+  W --> CS
+  W --> CO
   CS --> CO
   F --> CO
   S <--> CO
@@ -323,9 +320,8 @@ and 9 and the checks are not yet written, and the installation is an outline.
 |---|---|---|
 | **MarketForge build recipe** | Says what to do, in what order and with which part, for a twin or an installation | [Recipe](framework/manuals/wiki-to-twin-recipe.md), CC BY 4.0 |
 | **Wiki engine** | Builds and keeps a wiki | [Plugin](plugins/deeperpoint-wiki), MIT |
-| **CommonContext** | Turns curated documents and wiki pages into a marketplace's reference library; can propose a schema | [Repository](https://github.com/DeeperPoint/CommonContext), MIT |
 | **ClientSynth** | Generates synthetic, marked populations | [Repository](https://github.com/DeeperPoint/ClientSynth), Apache 2.0 with added terms: synthetic and real participants are never mixed |
-| **Cosolvent** | The marketplace engine: matching, confidential intermediation, the match story and the Deal Brief | [Repository](https://github.com/DeeperPoint/Cosolvent), MIT |
+| **Cosolvent** | The marketplace engine: matching, confidential intermediation, the match story and the Deal Brief. It includes a reference library about the trade, prepared from the market's wiki and other curated documents | [Repository](https://github.com/DeeperPoint/Cosolvent), MIT. The code that prepares the library, and can propose a schema, is for now in [a repository of its own, CommonContext](https://github.com/DeeperPoint/CommonContext), MIT |
 | **The market application layer** | The screens participants use, in the market's words, and any services particular to the market. Its developer builds it, following the recipe, often by connecting licensed outside providers | The market's own; [`demo-ui`](demo-ui) is an example of the screens |
 
 Before any of this, three tools help decide whether a market is worth building for: the
@@ -348,14 +344,13 @@ In detail:
 - **Working today:**
   - **Wiki engine:** the wiki method, done in three wikis. The charter and scan tools have been used
     on two.
-  - **CommonContext:** turns curated documents into a marketplace's reference library and can
-    propose a schema.
   - **ClientSynth:** generates synthetic, marked populations, ahead of time rather than live.
-  - **Cosolvent:** the marketplace engine, a first usable beta.
+  - **Cosolvent:** the marketplace engine, a first usable beta. The code that turns curated documents
+    into its reference library works, and can propose a schema.
   - **MarketForge build recipe:** for a twin, covers the idea, the wiki, the front end and Ask;
     stage 7 is built once, stages 8 and 9 are not written. For an installation, an outline that nobody has followed.
-  - **Joining them:** temporary code and data transfers carry wiki knowledge to CommonContext and
-    to the generated population. Stable mechanisms are to replace these.
+  - **Joining them:** temporary code and data transfers carry wiki knowledge to Cosolvent's reference
+    library and to the generated population. Stable mechanisms are to replace these.
 - **Twins:** two built, a manufacturing capacity exchange and a job-matching market, with schemas
   written by hand and checked against a wiki. A third is at the idea stage.
 - **A demo you can try:** [job matching](https://jobmatch.cosolvent.com), with invented jobseekers
